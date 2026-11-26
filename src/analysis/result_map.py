@@ -11,7 +11,7 @@ What this script does:
     3. Joins both on the constituency number (WKR_NR in the shapefile = "Constituency number"
        in the results), separately for every election year.
     4. Writes ONE self-contained HTML page to data/processed/results_map.html with:
-         - a dropdown to select the election year (2013, 2017, 2021, 2025)
+         - a slider to select the election year (2013, 2017, 2021, 2025)
          - a switch between first votes and second votes
          - a map in which every constituency is coloured by the party with the most votes
          - a click on a constituency shows its exact results (first and second votes of all
@@ -73,7 +73,6 @@ NOT_A_PARTY = "Other"
 # Colours of the party labels (labels as defined in labels.py); unknown labels are grey
 PARTY_COLORS = {
     "CDU": "#000000",
-    "CSU": "#4a90d9",
     "SPD": "#e3000f",
     "Greens": "#46962b",
     "Linke": "#be3075",
@@ -247,6 +246,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .control { margin-bottom: 10px; }
   .control label { margin-right: 10px; }
   select { font-size: 14px; padding: 2px; }
+  .slider { padding: 0 10px; }
+  .slider input { display: block; width: 100%; margin: 6px 0 2px 0; }
+  .ticks { position: relative; height: 16px; font-size: 12px; color: #666; }
+  .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
   #legend { margin: 12px 0; font-size: 13px; }
   .legend-item { display: flex; align-items: center; margin: 2px 0; }
   .swatch { width: 14px; height: 14px; margin-right: 6px; border: 1px solid #888; }
@@ -264,8 +267,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <div id="side">
     <h1>Bundestag election results</h1>
     <div class="control">
-      <label for="year">Year:</label>
-      <select id="year"></select>
+      <label for="year">Year:</label> <b id="year-label"></b>
+      <div class="slider">
+        <input type="range" id="year" min="0" step="1">
+        <div class="ticks" id="year-ticks"></div>
+      </div>
     </div>
     <div class="control">
       <label for="area">State:</label>
@@ -424,14 +430,25 @@ function drawYear(fitBounds) {
 }
 
 // ---- Controls ----
-const yearSelect = document.getElementById("year");
-Object.keys(DATA).sort().forEach(y => {
-  const option = document.createElement("option");
-  option.value = y;
-  option.textContent = y;
-  yearSelect.appendChild(option);
+const yearSlider = document.getElementById("year");
+const yearLabel = document.getElementById("year-label");
+const yearTicks = document.getElementById("year-ticks");
+const years = Object.keys(DATA).sort();
+yearSlider.max = years.length - 1;
+
+// One label per year below the slider; 8px = half the width of the slider thumb
+years.forEach((y, i) => {
+  const tick = document.createElement("span");
+  const fraction = years.length > 1 ? i / (years.length - 1) : 0.5;
+  tick.style.left = `calc(8px + ${fraction} * (100% - 16px))`;
+  tick.textContent = y;
+  yearTicks.appendChild(tick);
 });
-currentYear = yearSelect.value = Object.keys(DATA).sort().slice(-1)[0];
+
+// The latest year is shown first
+yearSlider.value = years.length - 1;
+currentYear = years[yearSlider.value];
+yearLabel.textContent = currentYear;
 
 // State dropdown: first entry = nationwide results
 const areaSelect = document.getElementById("area");
@@ -448,8 +465,9 @@ areaSelect.addEventListener("change", () => {
   updateOutline();
 });
 
-yearSelect.addEventListener("change", () => {
-  currentYear = yearSelect.value;
+yearSlider.addEventListener("input", () => {
+  currentYear = years[yearSlider.value];
+  yearLabel.textContent = currentYear;
   drawYear(false);
 });
 document.querySelectorAll('input[name="vote"]').forEach(radio => {
