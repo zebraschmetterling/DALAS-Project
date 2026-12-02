@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Shows one dashboard (view.html#<name> loads <name>.html) below a bar with a
+     link back to the landing page, so the dashboard pages themselves stay unchanged. -->
+<style>
+  html, body { margin: 0; height: 100%; font-family: Arial, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  nav { flex: none; display: flex; gap: 18px; align-items: center; padding: 8px 16px; background: #222; font-size: 14px; }
+  nav a { color: #ddd; text-decoration: none; }
+  nav a:hover { color: #fff; }
+  nav a.home { font-weight: bold; color: #fff; margin-right: 12px; }
+  nav a.on { color: #fff; border-bottom: 2px solid #fff; }
+  iframe { flex: 1; border: 0; width: 100%; }
+</style>
+</head>
+<body>
+<nav>
+  <a class="home" href="index.html">&larr; All dashboards</a>
+  <a href="#results_map">Federal election results</a>
+  <a href="#strukturdaten">Social structure and the vote</a>
+  <a href="#age_voting">Voting by age and gender</a>
+  <a href="#events">Events and AfD polls</a>
+</nav>
+<iframe id="frame" title="Dashboard"></iframe>
+<script>
+  const TITLES = { results_map: "Federal election results", strukturdaten: "Social structure and the vote",
+                   age_voting: "Voting by age and gender", events: "Events and AfD polls" };
+  function show() {
+    const name = location.hash.slice(1);
+    if (!(name in TITLES)) { location.href = "index.html"; return; }
+    document.getElementById("frame").src = name + ".html";
+    document.title = TITLES[name];
+    document.querySelectorAll("nav a[href^='#']").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + name));
+  }
+  window.addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>

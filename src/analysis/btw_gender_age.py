@@ -67,7 +67,7 @@ PARTY_COLORS = {
     "CDU": "#000000",
     "SPD": "#e3000f",
     "Greens": "#46962b",
-    "Linke": "#be3075",
+    "Left": "#be3075",
     "FDP": "#ffed00",
     "AfD": "#009ee0",
     "BSW": "#7d2a68",
@@ -151,7 +151,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Bundestag election results by age group and gender</title>
+<title>Voting by age and gender</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 <style>
@@ -169,24 +169,46 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
   #chart { height: 600px; }
   #gender-chart { height: 240px; }
+  .help { font-size: 13px; line-height: 1.4; color: #333; background: #f3f6fa; border: 1px solid #d6e0ea;
+          border-radius: 4px; padding: 8px 10px; margin: 8px 0; }
+  .help p { margin: 0 0 4px 0; } .help p:last-child { margin: 0; }
+  /* election slider and party filter side by side */
+  .controls-row { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+  .controls-row .control { flex: 0 0 420px; }
+  .controls-row .control.party-filter { flex: 1 1 auto; }   /* party list uses the rest of the row */
+  #parties { display: flex; flex-wrap: nowrap; gap: 6px 14px; align-items: center; margin-top: 6px; font-size: 14px; }
+  #parties label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
+  #parties .swatch { display: inline-block; width: 12px; height: 12px; border: 1px solid #888; }
+  #parties .all { font-weight: bold; margin-right: 6px; }
 </style>
 </head>
 <body>
 <div id="app">
-  <h1>Bundestag election results by age group and gender</h1>
-  <div class="muted">Vote share of the parties in percent. Bars per age group: all = all genders, m = men, w = women.</div>
-  <div class="control">
-    <label for="election">Election:</label> <b id="election-label"></b>
-    <div class="slider">
-      <input type="range" id="election" min="0" step="1">
-      <div class="ticks" id="election-ticks"></div>
+  <h1>Voting by age and gender</h1>
+  <div class="help">
+    <p>Second-vote shares (the vote for a party) of every age group in the chosen federal election, with one bar each
+    for all voters, men and women. The chart at the bottom compares men and women over all ages.</p>
+  </div>
+  <div class="controls-row">
+    <div class="control">
+      <label for="election">Election:</label> <b id="election-label"></b>
+      <div class="slider">
+        <input type="range" id="election" min="0" step="1">
+        <div class="ticks" id="election-ticks"></div>
+      </div>
+    </div>
+    <div class="control party-filter">
+      <b>Parties:</b>
+      <div id="parties"></div>
     </div>
   </div>
   <div id="chart"></div>
 
-  <h2>Men and women over all age groups</h2>
-  <div class="muted">Vote share of the parties in percent, colours as in the chart above.</div>
+  <h2>Men and women, all ages combined</h2>
+  <div class="muted">Second-vote share of the parties in percent, colours as in the chart above.</div>
   <div id="gender-chart"></div>
+  <p class="muted" style="font-size:12px;margin-top:16px">Source: Federal Returning Officer (Die Bundeswahlleiterin),
+    representative election statistics: second votes by gender and age group.</p>
 </div>
 
 <script>
@@ -212,10 +234,15 @@ function textColorOf(background) {
 }
 
 // "2025-02-23" -> "23.02.2025"
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function formatDate(date) {
   const [y, m, d] = date.split("-");
-  return `${d}.${m}.${y}`;
+  return `${+d} ${MONTHS[+m - 1]} ${y}`;
 }
+
+// Gender codes of the data ("w" = weiblich) shown as English words
+const GENDER_LABELS = { all: "all", m: "men", w: "women" };
+const genderLabel = g => GENDER_LABELS[g] || g;
 
 // "18-24" -> "18-24", ">=70" -> "≥70"
 function formatAge(age) {
@@ -250,18 +277,19 @@ function draw(date) {
   const { positions, groups } = barPositions(election.ages);
 
   // Age group and gender of every bar, shown in the hover text
-  const customdata = election.ages.map((age, i) => [formatAge(age), election.genders[i]]);
+  const customdata = election.ages.map((age, i) => [formatAge(age), genderLabel(election.genders[i])]);
 
   // One trace per party; all traces are stacked on top of each other
   const traces = Object.entries(election.shares).map(([party, values]) => ({
     type: "bar",
     name: party,
+    visible: shownParties.has(party),
     x: positions,
     y: values,
     customdata: customdata,
     width: 0.9,
     marker: { color: colorOf(party), line: { color: "#ffffff", width: 0.5 } },
-    texttemplate: "%{y:.1f}",   // formatted with the decimal comma from layout.separators
+    texttemplate: "%{y:.1f}",   // formatted with the decimal point from layout.separators
     textposition: "inside",
     insidetextanchor: "middle",
     textangle: 0,
@@ -271,14 +299,14 @@ function draw(date) {
 
   const layout = {
     barmode: "stack",
-    separators: ",.",            // German decimal comma
-    margin: { t: 10, r: 10, b: 90, l: 55 },
-    yaxis: { title: { text: "Vote share (%)" }, ticksuffix: " %", rangemode: "tozero" },
+    separators: ".,",            // English decimal point
+    margin: { t: 10, r: 10, b: 60, l: 55 },
+    yaxis: { title: { text: "Second-vote share (%)" }, ticksuffix: " %", rangemode: "tozero" },
     // The gender is written below every bar, the age group below the three bars (annotations)
     xaxis: {
       tickmode: "array",
       tickvals: positions,
-      ticktext: election.genders,
+      ticktext: election.genders.map(genderLabel),
       showgrid: false,
       zeroline: false,
       range: [-0.75, positions[positions.length - 1] + 0.75],
@@ -294,7 +322,7 @@ function draw(date) {
       showarrow: false,
       font: { size: 13 },
     })),
-    legend: { orientation: "h", y: -0.16, yanchor: "top", traceorder: "normal" },
+    showlegend: false,   // the party checkboxes above the chart are the legend
     uniformtext: { minsize: 10, mode: "show" },   // show the value in every segment, even small ones
   };
 
@@ -309,8 +337,9 @@ function drawGenderTotals(date) {
     type: "bar",
     orientation: "h",
     name: party,
+    visible: shownParties.has(party),
     x: values,
-    y: totals.genders,
+    y: totals.genders.map(genderLabel),
     width: 0.7,
     marker: { color: colorOf(party), line: { color: "#ffffff", width: 0.5 } },
     texttemplate: "%{x:.1f}",
@@ -323,7 +352,7 @@ function drawGenderTotals(date) {
 
   const layout = {
     barmode: "stack",
-    separators: ",.",
+    separators: ".,",
     margin: { t: 10, r: 10, b: 40, l: 55 },
     xaxis: { ticksuffix: " %", rangemode: "tozero" },
     yaxis: { autorange: "reversed", tickfont: { size: 13 } },   // 'm' on top, 'w' below
@@ -333,6 +362,27 @@ function drawGenderTotals(date) {
 
   Plotly.react("gender-chart", traces, layout, { responsive: true, displaylogo: false });
 }
+
+// ---- Party filter: one checkbox per party (with its colour) plus "All" ----
+const ALL_PARTIES = Object.keys(DATA[Object.keys(DATA).sort().pop()].shares);
+const shownParties = new Set(ALL_PARTIES);
+const partyBox = document.getElementById("parties");
+partyBox.innerHTML = '<label class="all"><input type="checkbox" id="party-all" checked> All</label>' +
+  ALL_PARTIES.map(p => `<label><input type="checkbox" class="party" value="${p}" checked>` +
+                       `<span class="swatch" style="background:${colorOf(p)}"></span>${p}</label>`).join("");
+const allBox = document.getElementById("party-all");
+const partyBoxes = [...partyBox.querySelectorAll("input.party")];
+allBox.addEventListener("change", () => {
+  partyBoxes.forEach(b => { b.checked = allBox.checked; });
+  shownParties.clear();
+  if (allBox.checked) ALL_PARTIES.forEach(p => shownParties.add(p));
+  drawAll(dates[electionSlider.value]);
+});
+partyBoxes.forEach(b => b.addEventListener("change", () => {
+  if (b.checked) shownParties.add(b.value); else shownParties.delete(b.value);
+  allBox.checked = shownParties.size === ALL_PARTIES.length;
+  drawAll(dates[electionSlider.value]);
+}));
 
 function drawAll(date) {
   draw(date);
@@ -392,6 +442,7 @@ def write_html(data: dict[str, dict]) -> None:
 def main() -> None:
     print(f"Reading data from {INPUT_FILE}")
     data = pd.read_csv(INPUT_FILE, dtype={DATE_COLUMN: str, GENDER_COLUMN: str, AGE_COLUMN: str})
+    data = data.rename(columns={"Linke": "Left"})  # English party name on the page
 
     # Every column after Datum | Geschlecht | Alter is a party
     key_columns = [DATE_COLUMN, GENDER_COLUMN, AGE_COLUMN]

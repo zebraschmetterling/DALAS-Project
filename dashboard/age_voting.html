@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Bundestag election results by age group and gender</title>
+<title>Voting by age and gender</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
 <style>
@@ -20,32 +20,54 @@
   .ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
   #chart { height: 600px; }
   #gender-chart { height: 240px; }
+  .help { font-size: 13px; line-height: 1.4; color: #333; background: #f3f6fa; border: 1px solid #d6e0ea;
+          border-radius: 4px; padding: 8px 10px; margin: 8px 0; }
+  .help p { margin: 0 0 4px 0; } .help p:last-child { margin: 0; }
+  /* election slider and party filter side by side */
+  .controls-row { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+  .controls-row .control { flex: 0 0 420px; }
+  .controls-row .control.party-filter { flex: 1 1 auto; }   /* party list uses the rest of the row */
+  #parties { display: flex; flex-wrap: nowrap; gap: 6px 14px; align-items: center; margin-top: 6px; font-size: 14px; }
+  #parties label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; white-space: nowrap; }
+  #parties .swatch { display: inline-block; width: 12px; height: 12px; border: 1px solid #888; }
+  #parties .all { font-weight: bold; margin-right: 6px; }
 </style>
 </head>
 <body>
 <div id="app">
-  <h1>Bundestag election results by age group and gender</h1>
-  <div class="muted">Vote share of the parties in percent. Bars per age group: all = all genders, m = men, w = women.</div>
-  <div class="control">
-    <label for="election">Election:</label> <b id="election-label"></b>
-    <div class="slider">
-      <input type="range" id="election" min="0" step="1">
-      <div class="ticks" id="election-ticks"></div>
+  <h1>Voting by age and gender</h1>
+  <div class="help">
+    <p>Second-vote shares (the vote for a party) of every age group in the chosen federal election, with one bar each
+    for all voters, men and women. The chart at the bottom compares men and women over all ages.</p>
+  </div>
+  <div class="controls-row">
+    <div class="control">
+      <label for="election">Election:</label> <b id="election-label"></b>
+      <div class="slider">
+        <input type="range" id="election" min="0" step="1">
+        <div class="ticks" id="election-ticks"></div>
+      </div>
+    </div>
+    <div class="control party-filter">
+      <b>Parties:</b>
+      <div id="parties"></div>
     </div>
   </div>
   <div id="chart"></div>
 
-  <h2>Men and women over all age groups</h2>
-  <div class="muted">Vote share of the parties in percent, colours as in the chart above.</div>
+  <h2>Men and women, all ages combined</h2>
+  <div class="muted">Second-vote share of the parties in percent, colours as in the chart above.</div>
   <div id="gender-chart"></div>
+  <p class="muted" style="font-size:12px;margin-top:16px">Source: Federal Returning Officer (Die Bundeswahlleiterin),
+    representative election statistics: second votes by gender and age group.</p>
 </div>
 
 <script>
 // ---- Data (written by btw_gender_age.py) ----
 // {date: {ages: [...], genders: [...], shares: {party: [...]},
 //         totals: {genders: ["m", "w"], shares: {party: [...]}}}}
-const DATA = {"2013-09-22": {"ages": ["18-24", "18-24", "18-24", "25-34", "25-34", "25-34", "35-44", "35-44", "35-44", "45-59", "45-59", "45-59", "60-69", "60-69", "60-69", ">=70", ">=70", ">=70"], "genders": ["all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w"], "shares": {"CDU": [31.6, 29.7, 33.7, 36.5, 34.4, 38.7, 40.4, 38.4, 42.6, 38.3, 36.4, 40.1, 43.1, 39.2, 46.7, 51.9, 47.9, 55.1], "SPD": [24.5, 25.2, 23.8, 21.9, 22.1, 21.8, 21.7, 22.1, 21.4, 26.3, 27.2, 25.3, 28.4, 29.7, 27.2, 28.3, 29.8, 27.1], "Greens": [11.9, 8.7, 15.3, 10.7, 8.6, 12.8, 11.2, 9.5, 12.9, 10.4, 9.0, 11.8, 5.8, 5.3, 6.3, 3.3, 3.0, 3.6], "FDP": [4.9, 5.7, 4.0, 4.7, 5.4, 4.1, 4.9, 5.6, 4.1, 4.4, 5.0, 3.7, 4.9, 5.6, 4.2, 5.2, 5.9, 4.6], "Linke": [7.4, 7.3, 7.5, 8.6, 8.7, 8.5, 8.0, 8.3, 7.8, 9.8, 10.1, 9.4, 10.1, 11.1, 9.0, 6.7, 7.7, 5.9], "AfD": [5.3, 6.7, 3.9, 5.4, 6.7, 4.2, 5.5, 6.9, 4.1, 5.4, 6.4, 4.3, 4.6, 5.8, 3.5, 2.8, 3.7, 2.1], "Other": [14.3, 16.7, 11.8, 12.1, 14.1, 10.0, 8.2, 9.4, 7.1, 5.6, 5.8, 5.3, 3.1, 3.3, 3.0, 1.8, 2.0, 1.7]}, "totals": {"genders": ["m", "w"], "shares": {"CDU": [38.6, 44.3], "SPD": [26.6, 25.0], "Greens": [7.3, 9.6], "FDP": [5.5, 4.1], "Linke": [9.1, 8.1], "AfD": [5.9, 3.6], "Other": [7.1, 5.4]}}}, "2017-09-24": {"ages": ["18-24", "18-24", "18-24", "25-34", "25-34", "25-34", "35-44", "35-44", "35-44", "45-59", "45-59", "45-59", "60-69", "60-69", "60-69", ">=70", ">=70", ">=70"], "genders": ["all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w"], "shares": {"CDU": [25.0, 22.6, 27.5, 26.8, 23.5, 30.0, 30.5, 27.1, 33.7, 30.4, 27.7, 33.1, 33.3, 29.2, 37.1, 44.6, 39.7, 48.4], "SPD": [18.4, 18.2, 18.6, 17.1, 16.4, 17.7, 15.6, 14.9, 16.4, 19.9, 20.0, 19.7, 23.3, 24.1, 22.6, 25.2, 26.2, 24.4], "Greens": [14.6, 11.4, 17.8, 11.1, 8.8, 13.3, 11.0, 9.2, 12.7, 10.5, 8.8, 12.1, 6.8, 6.0, 7.6, 3.8, 3.3, 4.2], "FDP": [13.2, 16.7, 9.7, 11.4, 13.5, 9.3, 11.4, 12.6, 10.2, 10.3, 10.9, 9.7, 10.3, 10.6, 10.0, 10.1, 10.7, 9.5], "Linke": [10.5, 10.5, 10.4, 10.9, 11.5, 10.4, 9.1, 9.4, 8.8, 9.3, 9.3, 9.2, 10.5, 11.2, 9.9, 6.8, 7.7, 6.1], "AfD": [8.0, 10.0, 6.0, 12.8, 16.1, 9.6, 15.4, 19.7, 11.2, 15.1, 19.2, 11.1, 13.2, 16.7, 9.9, 8.3, 11.3, 5.9], "Other": [10.4, 10.7, 10.0, 9.8, 10.0, 9.6, 7.0, 7.1, 7.0, 4.6, 4.0, 5.1, 2.6, 2.2, 2.9, 1.4, 1.1, 1.5]}, "totals": {"genders": ["m", "w"], "shares": {"CDU": [29.2, 36.4], "SPD": [20.5, 20.5], "Greens": [7.6, 10.2], "FDP": [11.8, 9.7], "Linke": [9.7, 8.8], "AfD": [16.3, 9.2], "Other": [4.9, 5.1]}}}, "2021-09-26": {"ages": ["18-24", "18-24", "18-24", "25-34", "25-34", "25-34", "35-44", "35-44", "35-44", "45-59", "45-59", "45-59", "60-69", "60-69", "60-69", ">=70", ">=70", ">=70"], "genders": ["all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w"], "shares": {"CDU": [10.8, 10.8, 10.7, 13.6, 13.4, 13.7, 18.7, 18.1, 19.2, 23.0, 23.3, 22.7, 26.3, 25.7, 26.9, 38.4, 36.9, 39.6], "SPD": [15.6, 14.6, 16.5, 17.4, 16.3, 18.5, 19.2, 17.6, 20.8, 25.4, 24.0, 26.8, 31.7, 30.8, 32.5, 34.2, 33.9, 34.4], "Greens": [24.0, 19.7, 28.3, 22.9, 19.8, 25.9, 18.7, 17.1, 20.2, 14.6, 13.2, 16.0, 11.8, 11.1, 12.4, 6.6, 6.4, 6.8], "FDP": [20.5, 26.2, 14.8, 14.9, 17.8, 12.0, 12.4, 13.7, 11.2, 11.3, 11.9, 10.7, 9.0, 9.3, 8.8, 7.7, 8.0, 7.5], "Linke": [7.8, 6.7, 8.9, 6.6, 6.9, 6.4, 4.8, 5.0, 4.6, 4.1, 4.1, 4.1, 4.8, 5.1, 4.7, 3.9, 4.3, 3.5], "AfD": [6.4, 7.7, 5.0, 10.0, 11.9, 8.0, 14.1, 17.4, 10.8, 12.8, 16.2, 9.5, 10.7, 13.3, 8.3, 6.0, 7.9, 4.5], "Other": [15.0, 14.2, 15.7, 14.6, 13.9, 15.3, 12.1, 11.1, 13.2, 8.7, 7.3, 10.1, 5.7, 4.8, 6.7, 3.2, 2.6, 3.8]}, "totals": {"genders": ["m", "w"], "shares": {"CDU": [23.3, 24.8], "SPD": [24.5, 26.9], "Greens": [13.5, 16.0], "FDP": [12.8, 10.2], "Linke": [5.0, 4.8], "AfD": [13.0, 7.8], "Other": [7.9, 9.6]}}}, "2025-02-23": {"ages": ["18-24", "18-24", "18-24", "25-34", "25-34", "25-34", "35-44", "35-44", "35-44", "45-59", "45-59", "45-59", "60-69", "60-69", "60-69", ">=70", ">=70", ">=70"], "genders": ["all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w"], "shares": {"CDU": [13.0, 15.5, 10.4, 16.1, 17.1, 15.2, 22.7, 23.1, 22.4, 28.7, 29.5, 27.9, 31.6, 32.4, 30.8, 41.4, 41.3, 41.6], "SPD": [11.3, 11.2, 11.4, 11.0, 10.1, 12.0, 11.2, 9.8, 12.6, 13.7, 12.2, 15.3, 19.5, 17.9, 21.0, 24.9, 23.5, 26.1], "Greens": [11.8, 11.1, 12.5, 15.9, 14.6, 17.2, 14.4, 13.2, 15.7, 12.2, 10.9, 13.5, 11.0, 9.8, 12.2, 7.0, 6.5, 7.5], "FDP": [5.6, 7.5, 3.8, 5.2, 6.3, 4.0, 4.1, 4.5, 3.6, 4.0, 4.2, 3.9, 3.7, 3.9, 3.5, 4.5, 4.9, 4.2], "Linke": [27.3, 17.6, 37.1, 17.6, 14.0, 21.2, 8.7, 7.6, 9.8, 5.9, 4.9, 6.9, 5.1, 4.8, 5.4, 4.5, 4.5, 4.5], "AfD": [19.0, 25.2, 12.6, 20.8, 25.6, 16.0, 27.1, 31.9, 22.2, 25.7, 30.4, 21.0, 21.0, 24.5, 17.5, 11.5, 13.7, 9.7], "Other": [12.1, 12.0, 12.3, 13.4, 12.2, 14.6, 11.8, 9.9, 13.7, 9.7, 7.8, 11.5, 8.2, 6.7, 9.7, 6.1, 5.6, 6.5]}, "totals": {"genders": ["m", "w"], "shares": {"CDU": [28.8, 28.2], "SPD": [14.9, 17.9], "Greens": [10.7, 12.5], "FDP": [4.8, 3.8], "Linke": [7.3, 10.2], "AfD": [25.1, 16.7], "Other": [8.3, 10.7]}}}};
-const COLORS = {"CDU": "#000000", "SPD": "#e3000f", "Greens": "#46962b", "Linke": "#be3075", "FDP": "#ffed00", "AfD": "#009ee0", "BSW": "#7d2a68", "Other": "#999999"};        // {party label: colour}
+const DATA = {"2013-09-22": {"ages": ["18-24", "18-24", "18-24", "25-34", "25-34", "25-34", "35-44", "35-44", "35-44", "45-59", "45-59", "45-59", "60-69", "60-69", "60-69", ">=70", ">=70", ">=70"], "genders": ["all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w"], "shares": {"CDU": [31.6, 29.7, 33.7, 36.5, 34.4, 38.7, 40.4, 38.4, 42.6, 38.3, 36.4, 40.1, 43.1, 39.2, 46.7, 51.9, 47.9, 55.1], "SPD": [24.5, 25.2, 23.8, 21.9, 22.1, 21.8, 21.7, 22.1, 21.4, 26.3, 27.2, 25.3, 28.4, 29.7, 27.2, 28.3, 29.8, 27.1], "Greens": [11.9, 8.7, 15.3, 10.7, 8.6, 12.8, 11.2, 9.5, 12.9, 10.4, 9.0, 11.8, 5.8, 5.3, 6.3, 3.3, 3.0, 3.6], "FDP": [4.9, 5.7, 4.0, 4.7, 5.4, 4.1, 4.9, 5.6, 4.1, 4.4, 5.0, 3.7, 4.9, 5.6, 4.2, 5.2, 5.9, 4.6], "Left": [7.4, 7.3, 7.5, 8.6, 8.7, 8.5, 8.0, 8.3, 7.8, 9.8, 10.1, 9.4, 10.1, 11.1, 9.0, 6.7, 7.7, 5.9], "AfD": [5.3, 6.7, 3.9, 5.4, 6.7, 4.2, 5.5, 6.9, 4.1, 5.4, 6.4, 4.3, 4.6, 5.8, 3.5, 2.8, 3.7, 2.1], "Other": [14.3, 16.7, 11.8, 12.1, 14.1, 10.0, 8.2, 9.4, 7.1, 5.6, 5.8, 5.3, 3.1, 3.3, 3.0, 1.8, 2.0, 1.7]}, "totals": {"genders": ["m", "w"], "shares": {"CDU": [38.6, 44.3], "SPD": [26.6, 25.0], "Greens": [7.3, 9.6], "FDP": [5.5, 4.1], "Left": [9.1, 8.1], "AfD": [5.9, 3.6], "Other": [7.1, 5.4]}}}, "2017-09-24": {"ages": ["18-24", "18-24", "18-24", "25-34", "25-34", "25-34", "35-44", "35-44", "35-44", "45-59", "45-59", "45-59", "60-69", "60-69", "60-69", ">=70", ">=70", ">=70"], "genders": ["all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w"], "shares": {"CDU": [25.0, 22.6, 27.5, 26.8, 23.5, 30.0, 30.5, 27.1, 33.7, 30.4, 27.7, 33.1, 33.3, 29.2, 37.1, 44.6, 39.7, 48.4], "SPD": [18.4, 18.2, 18.6, 17.1, 16.4, 17.7, 15.6, 14.9, 16.4, 19.9, 20.0, 19.7, 23.3, 24.1, 22.6, 25.2, 26.2, 24.4], "Greens": [14.6, 11.4, 17.8, 11.1, 8.8, 13.3, 11.0, 9.2, 12.7, 10.5, 8.8, 12.1, 6.8, 6.0, 7.6, 3.8, 3.3, 4.2], "FDP": [13.2, 16.7, 9.7, 11.4, 13.5, 9.3, 11.4, 12.6, 10.2, 10.3, 10.9, 9.7, 10.3, 10.6, 10.0, 10.1, 10.7, 9.5], "Left": [10.5, 10.5, 10.4, 10.9, 11.5, 10.4, 9.1, 9.4, 8.8, 9.3, 9.3, 9.2, 10.5, 11.2, 9.9, 6.8, 7.7, 6.1], "AfD": [8.0, 10.0, 6.0, 12.8, 16.1, 9.6, 15.4, 19.7, 11.2, 15.1, 19.2, 11.1, 13.2, 16.7, 9.9, 8.3, 11.3, 5.9], "Other": [10.4, 10.7, 10.0, 9.8, 10.0, 9.6, 7.0, 7.1, 7.0, 4.6, 4.0, 5.1, 2.6, 2.2, 2.9, 1.4, 1.1, 1.5]}, "totals": {"genders": ["m", "w"], "shares": {"CDU": [29.2, 36.4], "SPD": [20.5, 20.5], "Greens": [7.6, 10.2], "FDP": [11.8, 9.7], "Left": [9.7, 8.8], "AfD": [16.3, 9.2], "Other": [4.9, 5.1]}}}, "2021-09-26": {"ages": ["18-24", "18-24", "18-24", "25-34", "25-34", "25-34", "35-44", "35-44", "35-44", "45-59", "45-59", "45-59", "60-69", "60-69", "60-69", ">=70", ">=70", ">=70"], "genders": ["all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w"], "shares": {"CDU": [10.8, 10.8, 10.7, 13.6, 13.4, 13.7, 18.7, 18.1, 19.2, 23.0, 23.3, 22.7, 26.3, 25.7, 26.9, 38.4, 36.9, 39.6], "SPD": [15.6, 14.6, 16.5, 17.4, 16.3, 18.5, 19.2, 17.6, 20.8, 25.4, 24.0, 26.8, 31.7, 30.8, 32.5, 34.2, 33.9, 34.4], "Greens": [24.0, 19.7, 28.3, 22.9, 19.8, 25.9, 18.7, 17.1, 20.2, 14.6, 13.2, 16.0, 11.8, 11.1, 12.4, 6.6, 6.4, 6.8], "FDP": [20.5, 26.2, 14.8, 14.9, 17.8, 12.0, 12.4, 13.7, 11.2, 11.3, 11.9, 10.7, 9.0, 9.3, 8.8, 7.7, 8.0, 7.5], "Left": [7.8, 6.7, 8.9, 6.6, 6.9, 6.4, 4.8, 5.0, 4.6, 4.1, 4.1, 4.1, 4.8, 5.1, 4.7, 3.9, 4.3, 3.5], "AfD": [6.4, 7.7, 5.0, 10.0, 11.9, 8.0, 14.1, 17.4, 10.8, 12.8, 16.2, 9.5, 10.7, 13.3, 8.3, 6.0, 7.9, 4.5], "Other": [15.0, 14.2, 15.7, 14.6, 13.9, 15.3, 12.1, 11.1, 13.2, 8.7, 7.3, 10.1, 5.7, 4.8, 6.7, 3.2, 2.6, 3.8]}, "totals": {"genders": ["m", "w"], "shares": {"CDU": [23.3, 24.8], "SPD": [24.5, 26.9], "Greens": [13.5, 16.0], "FDP": [12.8, 10.2], "Left": [5.0, 4.8], "AfD": [13.0, 7.8], "Other": [7.9, 9.6]}}}, "2025-02-23": {"ages": ["18-24", "18-24", "18-24", "25-34", "25-34", "25-34", "35-44", "35-44", "35-44", "45-59", "45-59", "45-59", "60-69", "60-69", "60-69", ">=70", ">=70", ">=70"], "genders": ["all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w", "all", "m", "w"], "shares": {"CDU": [13.0, 15.5, 10.4, 16.1, 17.1, 15.2, 22.7, 23.1, 22.4, 28.7, 29.5, 27.9, 31.6, 32.4, 30.8, 41.4, 41.3, 41.6], "SPD": [11.3, 11.2, 11.4, 11.0, 10.1, 12.0, 11.2, 9.8, 12.6, 13.7, 12.2, 15.3, 19.5, 17.9, 21.0, 24.9, 23.5, 26.1], "Greens": [11.8, 11.1, 12.5, 15.9, 14.6, 17.2, 14.4, 13.2, 15.7, 12.2, 10.9, 13.5, 11.0, 9.8, 12.2, 7.0, 6.5, 7.5], "FDP": [5.6, 7.5, 3.8, 5.2, 6.3, 4.0, 4.1, 4.5, 3.6, 4.0, 4.2, 3.9, 3.7, 3.9, 3.5, 4.5, 4.9, 4.2], "Left": [27.3, 17.6, 37.1, 17.6, 14.0, 21.2, 8.7, 7.6, 9.8, 5.9, 4.9, 6.9, 5.1, 4.8, 5.4, 4.5, 4.5, 4.5], "AfD": [19.0, 25.2, 12.6, 20.8, 25.6, 16.0, 27.1, 31.9, 22.2, 25.7, 30.4, 21.0, 21.0, 24.5, 17.5, 11.5, 13.7, 9.7], "Other": [12.1, 12.0, 12.3, 13.4, 12.2, 14.6, 11.8, 9.9, 13.7, 9.7, 7.8, 11.5, 8.2, 6.7, 9.7, 6.1, 5.6, 6.5]}, "totals": {"genders": ["m", "w"], "shares": {"CDU": [28.8, 28.2], "SPD": [14.9, 17.9], "Greens": [10.7, 12.5], "FDP": [4.8, 3.8], "Left": [7.3, 10.2], "AfD": [25.1, 16.7], "Other": [8.3, 10.7]}}}};
+const COLORS = {"CDU": "#000000", "SPD": "#e3000f", "Greens": "#46962b", "Left": "#be3075", "FDP": "#ffed00", "AfD": "#009ee0", "BSW": "#7d2a68", "Other": "#999999"};        // {party label: colour}
 const DEFAULT_COLOR = "#cccccc";
 
 function colorOf(party) {
@@ -63,10 +85,15 @@ function textColorOf(background) {
 }
 
 // "2025-02-23" -> "23.02.2025"
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function formatDate(date) {
   const [y, m, d] = date.split("-");
-  return `${d}.${m}.${y}`;
+  return `${+d} ${MONTHS[+m - 1]} ${y}`;
 }
+
+// Gender codes of the data ("w" = weiblich) shown as English words
+const GENDER_LABELS = { all: "all", m: "men", w: "women" };
+const genderLabel = g => GENDER_LABELS[g] || g;
 
 // "18-24" -> "18-24", ">=70" -> "≥70"
 function formatAge(age) {
@@ -101,18 +128,19 @@ function draw(date) {
   const { positions, groups } = barPositions(election.ages);
 
   // Age group and gender of every bar, shown in the hover text
-  const customdata = election.ages.map((age, i) => [formatAge(age), election.genders[i]]);
+  const customdata = election.ages.map((age, i) => [formatAge(age), genderLabel(election.genders[i])]);
 
   // One trace per party; all traces are stacked on top of each other
   const traces = Object.entries(election.shares).map(([party, values]) => ({
     type: "bar",
     name: party,
+    visible: shownParties.has(party),
     x: positions,
     y: values,
     customdata: customdata,
     width: 0.9,
     marker: { color: colorOf(party), line: { color: "#ffffff", width: 0.5 } },
-    texttemplate: "%{y:.1f}",   // formatted with the decimal comma from layout.separators
+    texttemplate: "%{y:.1f}",   // formatted with the decimal point from layout.separators
     textposition: "inside",
     insidetextanchor: "middle",
     textangle: 0,
@@ -122,14 +150,14 @@ function draw(date) {
 
   const layout = {
     barmode: "stack",
-    separators: ",.",            // German decimal comma
-    margin: { t: 10, r: 10, b: 90, l: 55 },
-    yaxis: { title: { text: "Vote share (%)" }, ticksuffix: " %", rangemode: "tozero" },
+    separators: ".,",            // English decimal point
+    margin: { t: 10, r: 10, b: 60, l: 55 },
+    yaxis: { title: { text: "Second-vote share (%)" }, ticksuffix: " %", rangemode: "tozero" },
     // The gender is written below every bar, the age group below the three bars (annotations)
     xaxis: {
       tickmode: "array",
       tickvals: positions,
-      ticktext: election.genders,
+      ticktext: election.genders.map(genderLabel),
       showgrid: false,
       zeroline: false,
       range: [-0.75, positions[positions.length - 1] + 0.75],
@@ -145,7 +173,7 @@ function draw(date) {
       showarrow: false,
       font: { size: 13 },
     })),
-    legend: { orientation: "h", y: -0.16, yanchor: "top", traceorder: "normal" },
+    showlegend: false,   // the party checkboxes above the chart are the legend
     uniformtext: { minsize: 10, mode: "show" },   // show the value in every segment, even small ones
   };
 
@@ -160,8 +188,9 @@ function drawGenderTotals(date) {
     type: "bar",
     orientation: "h",
     name: party,
+    visible: shownParties.has(party),
     x: values,
-    y: totals.genders,
+    y: totals.genders.map(genderLabel),
     width: 0.7,
     marker: { color: colorOf(party), line: { color: "#ffffff", width: 0.5 } },
     texttemplate: "%{x:.1f}",
@@ -174,7 +203,7 @@ function drawGenderTotals(date) {
 
   const layout = {
     barmode: "stack",
-    separators: ",.",
+    separators: ".,",
     margin: { t: 10, r: 10, b: 40, l: 55 },
     xaxis: { ticksuffix: " %", rangemode: "tozero" },
     yaxis: { autorange: "reversed", tickfont: { size: 13 } },   // 'm' on top, 'w' below
@@ -184,6 +213,27 @@ function drawGenderTotals(date) {
 
   Plotly.react("gender-chart", traces, layout, { responsive: true, displaylogo: false });
 }
+
+// ---- Party filter: one checkbox per party (with its colour) plus "All" ----
+const ALL_PARTIES = Object.keys(DATA[Object.keys(DATA).sort().pop()].shares);
+const shownParties = new Set(ALL_PARTIES);
+const partyBox = document.getElementById("parties");
+partyBox.innerHTML = '<label class="all"><input type="checkbox" id="party-all" checked> All</label>' +
+  ALL_PARTIES.map(p => `<label><input type="checkbox" class="party" value="${p}" checked>` +
+                       `<span class="swatch" style="background:${colorOf(p)}"></span>${p}</label>`).join("");
+const allBox = document.getElementById("party-all");
+const partyBoxes = [...partyBox.querySelectorAll("input.party")];
+allBox.addEventListener("change", () => {
+  partyBoxes.forEach(b => { b.checked = allBox.checked; });
+  shownParties.clear();
+  if (allBox.checked) ALL_PARTIES.forEach(p => shownParties.add(p));
+  drawAll(dates[electionSlider.value]);
+});
+partyBoxes.forEach(b => b.addEventListener("change", () => {
+  if (b.checked) shownParties.add(b.value); else shownParties.delete(b.value);
+  allBox.checked = shownParties.size === ALL_PARTIES.length;
+  drawAll(dates[electionSlider.value]);
+}));
 
 function drawAll(date) {
   draw(date);

@@ -15,7 +15,7 @@ Read `README.md` for the layout, `docs/data_model.md` for the target tables, `do
 ## Transparency
 - Every preprocessing or modelling choice goes into `docs/decisions.md` under today's date, with the reason.
 - Every new source goes into `docs/sources.md` with URL, scrape date, row count, script.
-- No hand-entered data. Every value in `data/` is scraped or parsed from a source; event rows carry `quelle`, `quelle_url`, `quelle_permalink`, `abgerufen_am`, the raw text and the raw date fragment. If a value cannot be parsed, leave it empty and flag it, never fill it in from memory.
+- No hand-entered data. Every value in `data/` is scraped or parsed from a source; event rows carry `quelle`, `quelle_url`, `quelle_permalink`, `abgerufen_am`, the raw text and the raw date fragment. If a value cannot be parsed, leave it empty and flag it, never fill it in from memory. Exception (agreed 2026-11-25): event dates the source does not give may be scraped from another page (`src/scraping/event_dates_external.py`), never entered by hand or from memory; such rows get `date_origin = external` and the permalink in `date_external_url` (interim file only).
 - When something is skipped, approximated, or left NaN, say so in the docstring and in the decisions log.
 - Do not silently fix data. If a source has an error, keep the source value and document the correction as a separate step.
 

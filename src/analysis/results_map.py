@@ -5,7 +5,7 @@ as the normal map or as a population cartogram ("land doesn't vote, people do").
 What this script does:
     1. Reads the processed election results   data/processed/btw_results.csv
        (constituency rows for the map, 'federal' and 'state' rows for the side panel)
-    2. Reads the structural data              data/processed/btw_strukturdaten.csv
+    2. Reads the structural data              data/processed/btw_structure_data.csv
        (population of every constituency)
     3. Reads the constituency boundaries      data/interim/wahlkreise_karte/
        (one shapefile per election year; the year is detected from the file or folder name)
@@ -66,7 +66,7 @@ import shapely
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 RESULTS_INPUT = PROJECT_ROOT / "data" / "processed" / "btw_results.csv"
-STRUCTURE_INPUT = PROJECT_ROOT / "data" / "processed" / "btw_strukturdaten.csv"
+STRUCTURE_INPUT = PROJECT_ROOT / "data" / "processed" / "btw_structure_data.csv"
 
 SHAPES_DIR = PROJECT_ROOT / "data" / "interim" / "wahlkreise_karte"
 
@@ -96,11 +96,42 @@ SECOND_VOTE_PREFIX = "Second vote "
 NOT_A_PARTY = "Other"
 
 # Colours of the party labels (labels as in btw_results.csv); unknown labels are grey
+# English names shown on the dashboards (the processed tables keep the German labels).
+# Also used by strukturdaten_dashboard.py.
+ENGLISH_PARTY_NAMES = {"Linke": "Left"}
+STATE_NAMES_EN = {
+    "Baden-Württemberg": "Baden-Württemberg", "Bayern": "Bavaria", "Berlin": "Berlin", "Brandenburg": "Brandenburg",
+    "Bremen": "Bremen", "Hamburg": "Hamburg", "Hessen": "Hesse", "Mecklenburg-Vorpommern": "Mecklenburg-Western Pomerania",
+    "Niedersachsen": "Lower Saxony", "Nordrhein-Westfalen": "North Rhine-Westphalia", "Rheinland-Pfalz": "Rhineland-Palatinate",
+    "Saarland": "Saarland", "Sachsen": "Saxony", "Sachsen-Anhalt": "Saxony-Anhalt",
+    "Schleswig-Holstein": "Schleswig-Holstein", "Thüringen": "Thuringia",
+}
+
+
+def state_en(name):
+    """English name of a German state (unknown names are returned unchanged)."""
+    return STATE_NAMES_EN.get(name, name)
+
+
+def english_party_columns(table: pd.DataFrame) -> pd.DataFrame:
+    """Rename party columns such as 'Second vote Linke' to 'Second vote Left' (and party names in
+    the 'Direct mandate' column), so the dashboard shows English party names."""
+    renamed = {}
+    for column in table.columns:
+        for german, english in ENGLISH_PARTY_NAMES.items():
+            if column == german or column.endswith(" " + german):
+                renamed[column] = column[: len(column) - len(german)] + english
+    table = table.rename(columns=renamed)
+    if "Direct mandate" in table.columns:
+        table["Direct mandate"] = table["Direct mandate"].replace(ENGLISH_PARTY_NAMES)
+    return table
+
+
 PARTY_COLORS = {
     "CDU": "#000000",
     "SPD": "#e3000f",
     "Greens": "#46962b",
-    "Linke": "#be3075",
+    "Left": "#be3075",
     "FDP": "#ffed00",
     "AfD": "#009ee0",
     "BSW": "#7d2a68",
@@ -516,7 +547,7 @@ def build_year(year: int, results: pd.DataFrame, structure: dict[int, pd.DataFra
         properties = {
             "number": int(row[KEY]),
             "name": clean(row["Constituency"]),
-            "state": clean(row["State"]),
+            "state": state_en(clean(row["State"])),
             "region": region_of_state(clean(row["State"]), row.get(REGION_COLUMN)),
             "population": clean(row["population"]),
             "turnout": clean(row["Voter turnout"]),
@@ -551,11 +582,12 @@ def build_year(year: int, results: pd.DataFrame, structure: dict[int, pd.DataFra
         region = region_of_state(name, fallback_regions.get(name))
         if region is None:
             print(f"WARNING: [{year}] No West / East region for state '{name}'")
-        states[name] = build_area(row, name, region, state_population.get(name), parties)
+        # shown under its English name; the outlines are looked up with the German name of the data
+        area = states[state_en(name)] = build_area(row, state_en(name), region, state_population.get(name), parties)
         if name in outlines.index:
-            states[name]["outline"] = to_km_geojson(outlines.loc[name])
+            area["outline"] = to_km_geojson(outlines.loc[name])
         if name in normal_outlines.index:
-            states[name]["normal_outline"] = to_km_geojson(normal_outlines.loc[name])
+            area["normal_outline"] = to_km_geojson(normal_outlines.loc[name])
 
     return {
         "map": {"type": "FeatureCollection", "features": features},
@@ -574,7 +606,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Federal election results per constituency</title>
+<title>Federal election results</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -582,7 +614,19 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   html, body { height: 100%; margin: 0; font-family: Arial, sans-serif; }
   #app { display: flex; height: 100%; }
   #map { flex: 1; background: #f4f4f4; }
+  /* left: filters and colour key (how the map is drawn); right: the results (the data) */
+  #controls { width: 300px; padding: 14px; overflow-y: auto; border-right: 1px solid #ccc; box-sizing: border-box;
+              /* spread the blocks over the full height of the panel (no empty space at the bottom) */
+              display: flex; flex-direction: column; justify-content: space-between; font-size: 15px; }
+  #controls > * { margin-top: 0; margin-bottom: 0; }
+  #controls .control { font-size: 15px; }
+  /* thin grey line between the blocks of the left panel, indented on both sides */
+  #controls hr.sep { border: 0; border-top: 1px solid #ddd; margin: 0 14px; }
   #side { width: 340px; padding: 14px; overflow-y: auto; border-left: 1px solid #ccc; box-sizing: border-box; }
+  .help { font-size: 13px; line-height: 1.4; color: #333; background: #f3f6fa; border: 1px solid #d6e0ea;
+          border-radius: 4px; padding: 8px 10px; margin-bottom: 14px; }
+  .help p { margin: 0 0 4px 0; } .help p:last-child { margin: 0; }
+  .help ul { margin: 0 0 4px 0; padding-left: 18px; }
   h1 { font-size: 18px; margin: 0 0 12px 0; }
   .control { margin-bottom: 10px; }
   .control label { margin-right: 10px; white-space: nowrap; }
@@ -606,19 +650,27 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   #details th:first-child, #details td:first-child { text-align: left; }
   #details td.sel { font-weight: bold; }
   .muted { color: #666; font-size: 13px; }
+  .source { font-size: 12px; margin-top: 18px; }
   /* Small screens: map on top, side panel below */
   @media (max-width: 700px) {
     #app { flex-direction: column; }
     #map { flex: none; height: 60vh; }
+    #controls { width: 100%; border-right: none; border-bottom: 1px solid #ccc; }
     #side { width: 100%; border-left: none; border-top: 1px solid #ccc; }
   }
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="map"></div>
-  <div id="side">
+  <div id="controls">
+    <div><!-- title and help stay together; the blocks below are spread over the panel -->
     <h1>Federal election results</h1>
+    <div class="help" style="margin-bottom:0">
+    <p>The winning party in each of the 299 constituencies (voting districts) for the year, map type, state and vote
+      type chosen below. Click a party in the key to colour the map by its vote share, or a constituency to see its results on the right.</p>
+  </div>
+    </div>
+    <hr class="sep">
     <div class="control">
       <label for="year">Year:</label> <b id="year-label"></b>
       <div class="slider">
@@ -626,23 +678,34 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <div class="ticks" id="year-ticks"></div>
       </div>
     </div>
+    <hr class="sep">
     <div class="control">
       <label><input type="radio" name="view" value="normal" checked> Normal map</label>
       <label><input type="radio" name="view" value="cartogram"> Population cartogram</label>
     </div>
+    <hr class="sep">
     <div class="control">
       <label for="area">State:</label>
       <select id="area"></select>
     </div>
+    <hr class="sep">
     <div class="control">
-      <label><input type="radio" name="vote" value="first" checked> First votes</label>
-      <label><input type="radio" name="vote" value="second"> Second votes</label>
+      <label><input type="radio" name="vote" value="first"> First votes</label>
+      <label><input type="radio" name="vote" value="second" checked> Second votes</label>
     </div>
-    <div class="muted"><span id="caption">Colour = winner of the constituency (first votes: direct mandate).</span>
+    <hr class="sep">
+    <div><!-- colour key: caption and party list as one block -->
+    <div class="muted"><span id="caption"></span>
       <span id="area-caption"><br>Area = population: every constituency is resized so that its area is
       proportional to the number of people living there (population cartogram).</span></div>
     <div id="legend"></div>
+    </div>
+  </div>
+  <div id="map"></div>
+  <div id="side">
     <div id="details"></div>
+    <p class="muted source">Source: Federal Returning Officer (Die Bundeswahlleiterin): election results, constituency
+      boundaries and population.</p>
   </div>
 </div>
 
@@ -655,7 +718,7 @@ const DEFAULT_COLOR = "__DEFAULT_COLOR__";
 
 // ---- State ----
 let currentYear = null;
-let currentVote = "first";
+let currentVote = "second";  // second votes by default: they measure party support (see the landing page)
 let layer = null;
 let selectedNumber = null;
 let outlineLayer = null;         // outline of the selected state
@@ -666,7 +729,9 @@ let partyMax = 0;                 // best share of the selected party in any con
 
 // Flat coordinate system (1 unit = 1 km): a web map projection would distort the areas
 const map = L.map("map", { crs: L.CRS.Simple, zoomSnap: 0.25, minZoom: -4, maxZoom: 4, attributionControl: false });
-const WINNER_CAPTION = document.getElementById("caption").textContent;
+const winnerCaption = () => currentVote === "first"
+  ? "Colour = winner of the constituency's first votes (direct mandate)."
+  : "Colour = party with the most second votes in the constituency.";
 const GRADIENT_START = [247, 247, 247];   // colour of a 0 % result
 
 function colorOf(party) {
@@ -756,7 +821,7 @@ function updateLegend() {
          <div style="margin-top:4px"><span class="link" data-party="${selectedParty}">Show winners again</span></div>`;
     return;
   }
-  caption.textContent = WINNER_CAPTION;
+  caption.textContent = winnerCaption();
 
   const counts = {};
   currentMap().features.forEach(f => {
@@ -772,11 +837,11 @@ function updateLegend() {
 }
 
 function fmt(value) {
-  return value === null || value === undefined ? "-" : value.toFixed(2).replace(".", ",") + " %";
+  return value === null || value === undefined ? "-" : value.toFixed(2) + " %";
 }
 
 function fmtPeople(value) {
-  return value === null || value === undefined ? "-" : Math.round(value).toLocaleString("de-DE");
+  return value === null || value === undefined ? "-" : Math.round(value).toLocaleString("en-GB");
 }
 
 // Results table (first and second votes of all parties), sorted by the selected vote type
@@ -940,10 +1005,11 @@ document.querySelectorAll('input[name="view"]').forEach(radio => {
     drawYear(true);
   });
 });
-document.getElementById("side").addEventListener("click", event => {
+// Party names are clickable in the colour key (left panel) and in the results table (right panel)
+["controls", "side"].forEach(id => document.getElementById(id).addEventListener("click", event => {
   const target = event.target.closest("[data-party]");
   if (target) selectParty(target.dataset.party);
-});
+}));
 document.querySelectorAll('input[name="vote"]').forEach(radio => {
   radio.addEventListener("change", () => {
     currentVote = radio.value;
@@ -995,7 +1061,7 @@ def write_html(data: dict[int, dict]) -> None:
 
 def main() -> None:
     print(f"Reading results from {RESULTS_INPUT}")
-    results = pd.read_csv(RESULTS_INPUT)
+    results = english_party_columns(pd.read_csv(RESULTS_INPUT))
     results["Year"] = pd.to_datetime(results["Date"]).dt.year
     results[KEY] = to_number(results[KEY])
 

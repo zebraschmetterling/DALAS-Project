@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AfD and the German federal elections, 2013–2025</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Landing page of the dashboard: one box per dashboard. Each box links to
+     view.html#<name>, which shows dashboard/<name>.html with a back bar.
+     The preview images are made by src/analysis/make_previews.py. -->
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; color: #222; background: #f6f6f6; }
+  /* header and grid use almost the full width: small, equal margins left and right */
+  header, .grid { box-sizing: border-box; }
+  header { padding: 28px 2.5% 8px 2.5%; }
+  h1 { font-size: 28px; margin: 0 0 8px 0; }
+  header p { margin: 0; color: #555; font-size: 17px; max-width: 1000px; }
+  /* four boxes in one row on wide screens (smaller previews), two on medium, one on small screens */
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; padding: 24px 2.5% 40px 2.5%; }
+  /* notes below the intro: plain text like the subtitle, no box */
+  .notes { box-sizing: border-box; margin: 18px 2.5% 0 2.5%; padding: 2px 0 2px 16px; border-left: 4px solid #e0a800;
+           color: #222; font-size: 17px; line-height: 1.5; max-width: 1200px; }
+  .notes p { margin: 0; font-weight: bold; font-size: 19px; }
+  .notes ul { margin: 4px 0 0 0; padding-left: 22px; }
+  .card h2 { font-size: 21px; margin: 0 0 10px 0; }
+  .card a.box { display: block; border: 1px solid #ccc; border-radius: 6px; overflow: hidden; background: #fff;
+                box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: box-shadow 0.15s, transform 0.15s; }
+  .card a.box:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.18); transform: translateY(-2px); }
+  .card img { display: block; width: 100%; aspect-ratio: 14 / 9; object-fit: cover; object-position: top left; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 650px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>AfD and the German federal elections, 2013–2025</h1>
+  <p>Four interactive dashboards on election results, the social structure of the constituencies, voting by age and gender, and events next to AfD polls. Click a preview to open a dashboard; every dashboard explains itself at the top.</p>
+</header>
+
+<div class="notes">
+  <p>Important things to note before opening a dashboard:</p>
+  <ul>
+    <li>Several dashboards distinguish between first and second votes. In a German federal election every voter has two votes:
+        the <b>first vote</b> (Erststimme) is for a local candidate, and the candidate with the most first votes wins the
+        constituency's seat (the <i>direct mandate</i>); the <b>second vote</b> (Zweitstimme) is for a party and decides how many
+        seats each party gets in parliament overall, so it is the better measure of a party's support.</li>
+  </ul>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h2>Federal election results</h2>
+    <a class="box" href="view.html#results_map"><img src="previews/results_map.png" alt="Preview: map of election results"></a>
+  </div>
+  <div class="card">
+    <h2>Social structure and the vote</h2>
+    <a class="box" href="view.html#strukturdaten"><img src="previews/strukturdaten.png" alt="Preview: structural data and vote share maps"></a>
+  </div>
+  <div class="card">
+    <h2>Voting by age and gender</h2>
+    <a class="box" href="view.html#age_voting"><img src="previews/age_voting.png" alt="Preview: vote shares by age group and gender"></a>
+  </div>
+  <div class="card">
+    <h2>Events and AfD polls</h2>
+    <a class="box" href="view.html#events"><img src="previews/events.png" alt="Preview: AfD poll line with events"></a>
+  </div>
+</div>
+</body>
+</html>

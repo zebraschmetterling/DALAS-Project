@@ -2,7 +2,7 @@
 Preprocess the structural data of the Bundestag constituencies (Strukturdaten für die Wahlkreise).
 
 Reads : data/interim/btw_strukturdaten.csv   (written by src/scraping/btw_strukturdaten.py)
-Writes: data/processed/btw_strukturdaten.csv
+Writes: data/processed/btw_structure_data.csv
 Run   : python src/preprocessing/btw_strukturdaten.py   (works from any working directory)
 
 One row per election and constituency (4 elections x 299 Wahlkreise = 1196 rows). The key columns are the
@@ -55,7 +55,7 @@ from labels import get_bundesland_classification
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 INPUT_FILE = PROJECT_ROOT / "data" / "interim" / "btw_strukturdaten.csv"
-OUTPUT_FILE = PROJECT_ROOT / "data" / "processed" / "btw_strukturdaten.csv"
+OUTPUT_FILE = PROJECT_ROOT / "data" / "processed" / "btw_structure_data.csv"
 
 # Number of constituencies in every Bundestag election since 2002
 CONSTITUENCIES_PER_ELECTION = 299
@@ -70,7 +70,7 @@ ABITUR_INCL_FHR_FROM = 2017
 # and a district (Kreis, Region) whose values are shown in each of its constituencies
 AREA_WIDE_FOOTNOTES = ["bildet mehrere Wahlkreise", "die gleichen Werte ausgewiesen"]
 
-# Same region names as in src/analysis/result_map.py
+# Same region names as in src/analysis/results_map.py
 REGION_NAMES = {"W": "West", "E": "East"}
 
 # Interim (German) column name -> processed (English) column name, in output order

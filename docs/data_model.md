@@ -263,7 +263,7 @@ Target tables in `data/processed/`, built by `src/preprocessing/` from the Part 
 Each table keeps its natural grain. Joins happen inside the analysis, not in storage.
 All party tables carry every party, not only the AfD, so shifts between parties (e.g. AfD to BSW in 2024) stay visible.
 Everything in this part is processing and is not part of deliverable 1: the weekly poll series with house-effect adjustment,
-event salience from the tagesschau archive (currently prototyped in `data/interim/event_salience_*.csv`), the international/national
+event salience from the tagesschau archive (test output archived in `data/interim/not_used/event_salience_*.csv`), the international/national
 classification of events, and sentiment (demoted to optional, see decisions 2026-10-12).
 
 ### Diagram
@@ -361,11 +361,11 @@ erDiagram
 |---|---|---|---|
 | `polls_weekly` | one row per ISO week | `surveys_bund.csv`, `regierungszufriedenheit.csv`, `controls_monthly.csv` | Q1 outcome (all parties) and controls |
 | `events` | one row per event | `events_wikipedia_jahr.csv` (the other three event scrapers were evaluated and dropped, decisions 2026-10-20) | Q1 treatments |
-| `event_salience` | one row per event and week | `events`, `tagesschau_archiv.csv`, `tagesschau_sentiment.csv` | Q1 exposure. Built by `build_event_salience.py`, currently in `data/interim/event_salience_weekly.csv` plus a per-event summary `event_salience_summary.csv` (terms used, peak_share, baseline_share, salience, flag); candidate for processed |
+| `event_salience` | one row per event and week | `events`, `tagesschau_archiv.csv`, `tagesschau_sentiment.csv` | Q1 exposure. Built by `build_event_salience.py`, test output archived in `data/interim/not_used/event_salience_weekly.csv` plus a per-event summary `event_salience_summary.csv` (terms used, peak_share, baseline_share, salience, flag); candidate for processed |
 | `topics_weekly` | one row per ISO week | `tagesschau_archiv.csv` via `burst.py` | Q1 second, coarser treatment set: topics that dominated German news in a week but have no Wikipedia event, e.g. domestic debates. Not yet built |
 | `votes_by_group` | one row per election, level, group type, group, party | `btw_gender_age.csv`, `btw_education.csv`, `ltw_age.csv`, `ltw_gender.csv`, `ltw_education.csv`, `tagesschau_umfrage-{alter,werwas,afd}.csv` | Q2 descriptive trend, flows between parties within a group |
 | `election_results` | one row per election, level, bundesland, party | `btw_results.csv`, `ltw_results.csv` | ground truth vs polls; Q1 and Q2 context |
-| `btw_strukturdaten` | one row per election and constituency (1196) | `btw_strukturdaten.csv` via `src/preprocessing/btw_strukturdaten.py` | Q2 regression, map. Built. English column names; keys `Date`, `State`, `Constituency number`, `Constituency` as in processed `btw_results.csv` (join on Date + Constituency number, valid within one election only); `Region` (East/West); vehicle columns dropped; flags `Abitur incl. Fachhochschulreife` (definition break 2013 vs. 2017+) and `Area-wide values` (values repeated across the constituencies of a city or district); income and GDP empty for 2013 (decisions 2026-11-20) |
+| `btw_strukturdaten` | one row per election and constituency (1196) | `btw_structure_data.csv` via `src/preprocessing/btw_strukturdaten.py` | Q2 regression, map. Built. English column names; keys `Date`, `State`, `Constituency number`, `Constituency` as in processed `btw_results.csv` (join on Date + Constituency number, valid within one election only); `Region` (East/West); vehicle columns dropped; flags `Abitur incl. Fachhochschulreife` (definition break 2013 vs. 2017+) and `Area-wide values` (values repeated across the constituencies of a city or district); income and GDP empty for 2013 (decisions 2026-11-20) |
 | `wahlkreise` | one row per Wahlkreis and election | `btw_wahlkreise.csv` (Erst- und Zweitstimmen, Direktmandat), `btw_strukturdaten.csv` (join on constituency name after dash normalisation, or number) | Q2 regression, map, direct mandates |
 
 ### Notes

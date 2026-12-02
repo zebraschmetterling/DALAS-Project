@@ -1,19 +1,24 @@
 """
 Interactive dashboard: structural data of the constituencies vs. the second-vote share of a party.
 
-Reads : data/processed/btw_strukturdaten.csv   (src/preprocessing/btw_strukturdaten.py)
+Reads : data/processed/btw_structure_data.csv   (src/preprocessing/btw_strukturdaten.py)
         data/processed/btw_results.csv         (src/preprocessing/btw_results.py, rows with Level == 'constituency')
         data/interim/wahlkreise_karte/wahlkreise_<year>.shp   (src/scraping/wahlkreise_karte.py)
 Writes: dashboard/strukturdaten.html   (one self-contained page; Leaflet and Plotly are loaded from the internet)
 Run   : python src/analysis/strukturdaten_dashboard.py
 
+Shown variables (since 2026-12-02, to keep the page simple): disposable income, GDP, unemployment rate,
+population density and foreign nationals. The age and education compositions, the derived education share and the
+quintile chart described below are no longer shown; the code for compositions is kept but COMPOSITIONS is empty.
+
 Page layout (all views show one election year at a time):
     - Controls: year, party, structural variable (and, for a composition, the part shown).
     - Two linked maps (zoom and pan are synchronised): left = structural variable per constituency,
       right = the party's second-vote share per constituency. Hover shows both values, a click selects the
-      constituency in both maps, in the scatter and in the detail panel.
-    - Scatter: one point per constituency, x = structural variable, y = party share, coloured East / West,
-      with the Pearson r for all constituencies, the West and the East.
+      constituency in both maps, in the scatter and in the detail panel; a click on the map background
+      (outside every constituency) clears the selection.
+    - Scatter: one point per constituency, x = structural variable, y = party share, coloured East / West
+      (no correlation coefficient is shown, decided 2026-12-02 to keep the page simple).
     - Compositions ("Age (composition)", "Education (composition)"): the map and the scatter show the selected
       part; the detail panel shows the full composition of the selected constituency, and an extra chart shows
       the average composition of the constituencies grouped into five equal groups (quintiles) by party share.
@@ -21,10 +26,11 @@ Page layout (all views show one election year at a time):
 Choices (also in docs/decisions.md, 2026-11-20):
     - Constituencies are joined on year + constituency number, separately for every election. Numbers are only
       valid within one election, so the selection is cleared when the year changes.
-    - Skewed variables (population density, area, GDP) are coloured and plotted on a log10 scale, and their
-      Pearson r is computed on the log10 values, i.e. on what the scatter shows.
+    - Skewed variables (population density, area, GDP) are coloured and plotted on a log10 scale.
     - Colour scales run from the 2nd to the 98th percentile of the year, so a few extreme constituencies
       (e.g. inner Berlin, Wolfsburg) do not flatten the scale; values outside get the end colours.
+    - The age composition uses one colour scale for all its parts instead: from the minimum to the maximum value of
+      any age group in the year (2026-11-25), so the colours of e.g. "Age 18-24" and "Age 35-59" mean the same share.
     - "School leavers other qualifications pct" is derived as 100 - without qualification - with Abitur
       (Haupt- and Realschulabschluss), only for the education composition, and labelled as derived.
     - The quintile chart averages the composition weighted by population, because constituencies differ
@@ -40,9 +46,9 @@ import geopandas as gpd
 import pandas as pd
 import shapely
 
-# PARTY_COLORS and clean() are reused from the results map (src/analysis/result_map.py)
+# PARTY_COLORS and clean() are reused from the results map (src/analysis/results_map.py)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from result_map import PARTY_COLORS, clean  # noqa: E402
+from results_map import PARTY_COLORS, clean, english_party_columns, state_en  # noqa: E402
 
 
 # --------------------------------------------------------------------------------------
@@ -50,7 +56,7 @@ from result_map import PARTY_COLORS, clean  # noqa: E402
 # --------------------------------------------------------------------------------------
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-STRUKTUR_INPUT = PROJECT_ROOT / "data" / "processed" / "btw_strukturdaten.csv"
+STRUKTUR_INPUT = PROJECT_ROOT / "data" / "processed" / "btw_structure_data.csv"
 RESULTS_INPUT = PROJECT_ROOT / "data" / "processed" / "btw_results.csv"
 SHAPES_DIR = PROJECT_ROOT / "data" / "interim" / "wahlkreise_karte"
 OUTPUT_FILE = PROJECT_ROOT / "dashboard" / "strukturdaten.html"
@@ -63,47 +69,19 @@ DEFAULT_PARTY = "AfD"
 # Coordinates are rounded to 0.0001 degrees (about 10 m) to keep the HTML file small
 COORDINATE_PRECISION = 0.0001
 
-DERIVED_EDUCATION = "School leavers other qualifications pct"
-
-# Structural variables offered in the selector: (column, label, group, log scale)
+# Structural variables offered in the selector: (column, label, group, log scale).
+# Only five, to keep the page simple (decided 2026-12-02); the other columns of the table are not shown.
 VARIABLES = [
-    ("Population density per km2", "Population density (inhabitants per km²)", "Population", True),
-    ("Area km2", "Area (km²)", "Population", True),
-    ("Population (1000)", "Population (1000)", "Population", False),
-    ("Foreigners pct", "Foreigners (%)", "Population", False),
-    ("Net migration per 1000 inhabitants", "Net migration (per 1000 inhabitants)", "Population", False),
-    ("Age under 18 pct", "Age under 18 (%)", "Age", False),
-    ("Age 18-24 pct", "Age 18-24 (%)", "Age", False),
-    ("Age 25-34 pct", "Age 25-34 (%)", "Age", False),
-    ("Age 35-59 pct", "Age 35-59 (%)", "Age", False),
-    ("Age 60-74 pct", "Age 60-74 (%)", "Age", False),
-    ("Age 75+ pct", "Age 75+ (%)", "Age", False),
-    ("School leavers without qualification pct", "School leavers without qualification (%)", "Education", False),
-    ("School leavers with Abitur pct", "School leavers with Abitur (%)", "Education", False),
-    (DERIVED_EDUCATION, "School leavers with other qualifications (%, derived)", "Education", False),
     ("Disposable income EUR per inhabitant", "Disposable income (EUR per inhabitant)", "Economy", False),
     ("GDP EUR per inhabitant", "GDP (EUR per inhabitant)", "Economy", True),
-    ("Employees per 1000 inhabitants", "Employees (per 1000 inhabitants)", "Labour", False),
-    ("Employees in manufacturing pct", "Employees in manufacturing (%)", "Labour", False),
-    ("Unemployment rate pct", "Unemployment rate (%)", "Labour", False),
-    ("SGB II recipients per 1000 inhabitants", "SGB II recipients (per 1000 inhabitants)", "Labour", False),
+    ("Unemployment rate pct", "Unemployment rate (%)", "Economy", False),
+    ("Population density per km2", "Population density (inhabitants per km²)", "Population", True),
+    ("Foreigners pct", "Foreign nationals (%)", "Population", False),
 ]
 
-# Compositions: parts that add up to 100 %, with one colour per part
-COMPOSITIONS = {
-    "comp:age": {
-        "label": "Age (composition)",
-        "group": "Age",
-        "parts": ["Age under 18 pct", "Age 18-24 pct", "Age 25-34 pct", "Age 35-59 pct", "Age 60-74 pct", "Age 75+ pct"],
-        "colors": ["#c7e9b4", "#7fcdbb", "#41b6c4", "#1d91c0", "#225ea8", "#0c2c84"],
-    },
-    "comp:education": {
-        "label": "Education (composition)",
-        "group": "Education",
-        "parts": ["School leavers without qualification pct", DERIVED_EDUCATION, "School leavers with Abitur pct"],
-        "colors": ["#d95f02", "#bdbdbd", "#1b9e77"],
-    },
-}
+# Compositions (parts that add up to 100 %, e.g. age groups) are supported by the page but none is shown
+# since 2026-12-02 (only the five variables above)
+COMPOSITIONS = {}
 
 DEFAULT_VARIABLE = "Population density per km2"
 
@@ -115,12 +93,8 @@ DEFAULT_VARIABLE = "Population density per km2"
 def load_tables() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
     """Read the structural data and the constituency results; return both plus the party labels."""
     struktur = pd.read_csv(STRUKTUR_INPUT)
-    # Derived education part (see the docstring): everything between "without" and "Abitur"
-    struktur[DERIVED_EDUCATION] = (
-        100 - struktur["School leavers without qualification pct"] - struktur["School leavers with Abitur pct"]
-    ).round(1)
 
-    results = pd.read_csv(RESULTS_INPUT)
+    results = english_party_columns(pd.read_csv(RESULTS_INPUT))  # "Linke" -> "Left" for the page
     results = results[results["Level"] == "constituency"].copy()
     results["Constituency number"] = results["Constituency number"].astype(int)
     parties = [
@@ -151,7 +125,7 @@ def build_year(year: int, struktur: pd.DataFrame, results: pd.DataFrame, parties
             "properties": {
                 "number": number,
                 "name": clean(s["Constituency"]),
-                "state": clean(s["State"]),
+                "state": state_en(clean(s["State"])),
                 "region": clean(s["Region"]),
                 "area_wide": bool(s["Area-wide values"]),
                 "population": clean(s["Population (1000)"]),
@@ -175,7 +149,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Structural data and election results per constituency</title>
+<title>Social structure and the vote</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -202,17 +176,26 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .charts { padding: 0 16px; }
   #scatter, #quintiles { width: 100%; height: 420px; }
   #notes { margin: 8px 16px 20px 16px; font-size: 12px; color: #555; }
+  .help { font-size: 13px; line-height: 1.4; color: #333; background: #f3f6fa; border: 1px solid #d6e0ea;
+          border-radius: 4px; padding: 8px 10px; margin: 0 0 10px 0; }
+  .help p { margin: 0 0 4px 0; } .help p:last-child { margin: 0; }
   .muted { color: #666; }
   @media (max-width: 800px) { .maps { flex-direction: column; } .map { height: 380px; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>Structural data and second-vote share per constituency</h1>
+  <h1>Social structure and the vote</h1>
+  <div class="help">
+    <p>Left: a feature of the people in each constituency (voting district), here disposable income, GDP, unemployment rate, population density or the share of foreign nationals.
+    Right: a party's share of second votes (the vote for a party) there; darker = higher. The scatter plot below shows one dot per
+    constituency, coloured by whether it lies in East or West Germany (Berlin counts as East).
+    Click a constituency or a dot to highlight it everywhere.</p>
+  </div>
   <div class="controls">
     <label>Year <select id="year"></select></label>
     <label>Party <select id="party"></select></label>
-    <label>Structural variable <select id="variable"></select></label>
+    <label>Feature <select id="variable"></select></label>
     <label id="part-label" style="display:none">Part shown <select id="part"></select></label>
   </div>
 </header>
@@ -248,8 +231,8 @@ const VARS = {};
 CONFIG.variables.forEach(v => VARS[v.key] = v);
 const MISSING_COLOR = "#e0e0e0";
 const REGION_COLORS = { West: "#4c78a8", East: "#e45756" };
-// Sequential palette for the structural variable (light -> dark)
-const VAR_RAMP = ["#f7fbff", "#c6dbef", "#6baed6", "#2171b5", "#08306b"];
+// Sequential palette for the structural variable (light -> dark); it starts at a light blue, not white, so low values stay visible
+const VAR_RAMP = ["#c6dbef", "#9ecae1", "#6baed6", "#2171b5", "#08306b"];
 
 // ---- State ----
 let year, party, variable, part = null, selected = null;
@@ -268,14 +251,6 @@ function rampColor(ramp, t) {
 function quantile(sorted, q) {
   const pos = (sorted.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
   return sorted[lo] + (sorted[hi] - sorted[lo]) * (pos - lo);
-}
-function pearson(xs, ys) {
-  const n = xs.length;
-  if (n < 3) return null;
-  const mx = xs.reduce((a, b) => a + b, 0) / n, my = ys.reduce((a, b) => a + b, 0) / n;
-  let sxy = 0, sxx = 0, syy = 0;
-  for (let i = 0; i < n; i++) { const dx = xs[i] - mx, dy = ys[i] - my; sxy += dx * dy; sxx += dx * dx; syy += dy * dy; }
-  return sxy / Math.sqrt(sxx * syy);
 }
 function fmt(v, digits = 1) { return v === null || v === undefined ? "–" : v.toLocaleString("en", { maximumFractionDigits: digits }); }
 
@@ -339,7 +314,8 @@ function drawLayers(fit) {
     style,
     onEachFeature: (f, lyr) => {
       lyr.bindTooltip(() => tooltip(f), { sticky: true });
-      lyr.on("click", () => select(f.properties.number));
+      // stopPropagation: otherwise the click also reaches the map and clears the selection again
+      lyr.on("click", e => { L.DomEvent.stopPropagation(e); select(f.properties.number); });
     },
   });
   layerLeft = L.geoJSON(DATA[year], opts(styleLeft)).addTo(mapLeft);
@@ -357,10 +333,20 @@ function legend(id, scale, back, unit) {
 
 function updateMaps() {
   const v = VARS[shownVar()];
-  scaleLeft = makeScale(features().map(f => { const x = varValue(f); return x === null ? null : transform(x); }), VAR_RAMP);
+  const comp = CONFIG.compositions[variable];
+  if (comp && comp.shared_scale) {
+    // Age composition: one scale for all parts, from the lowest to the highest value of any part in this year,
+    // so the colours of different parts can be compared directly
+    const all = features().flatMap(f => comp.parts.map(k => f.properties.v[k]))
+      .filter(x => x !== null && x !== undefined && isFinite(x));
+    scaleLeft = all.length ? { lo: Math.min(...all), hi: Math.max(...all), ramp: VAR_RAMP } : null;
+  } else {
+    scaleLeft = makeScale(features().map(f => { const x = varValue(f); return x === null ? null : transform(x); }), VAR_RAMP);
+  }
   const partyColor = CONFIG.party_colors[party] || "#666666";
-  // Light grey -> party colour -> darker party colour, so high shares stand out for light party colours too
-  scaleRight = makeScale(features().map(partyValue), ["#f7f7f7", partyColor, mix(partyColor, "#000000", 0.45)]);
+  // Light tint of the party colour (not white, so low shares stay visible) -> party colour -> darker party colour,
+  // so high shares stand out for light party colours too
+  scaleRight = makeScale(features().map(partyValue), [mix(partyColor, "#ffffff", 0.75), partyColor, mix(partyColor, "#000000", 0.45)]);
   layerLeft.setStyle(styleLeft);
   layerRight.setStyle(styleRight);
   document.getElementById("left-title").textContent = `${v.label}${v.log ? " – log scale" : ""}, ${year}`;
@@ -401,13 +387,12 @@ function updateDetails() {
 // ---- Scatter ----
 function updateScatter() {
   const v = VARS[shownVar()];
-  const traces = [], rs = {};
-  const all = { x: [], y: [] };
+  const traces = [];
+  let n = 0;  // constituencies with both values
   ["West", "East"].forEach(region => {
     const fs = features().filter(f => f.properties.region === region && varValue(f) !== null && partyValue(f) !== null);
     const xs = fs.map(varValue), ys = fs.map(partyValue);
-    rs[region] = pearson(xs.map(transform), ys);
-    all.x.push(...xs.map(transform)); all.y.push(...ys);
+    n += fs.length;
     traces.push({
       type: "scatter", mode: "markers", name: region, x: xs, y: ys,
       customdata: fs.map(f => f.properties.number),
@@ -420,12 +405,9 @@ function updateScatter() {
       },
     });
   });
-  const rAll = pearson(all.x, all.y);
-  const rText = r => r === null ? "–" : r.toFixed(2);
-  const title = all.x.length === 0
+  const title = n === 0
     ? `${v.label}: no data for ${year}`
-    : `Pearson r: all ${rText(rAll)} | West ${rText(rs.West)} | East ${rText(rs.East)}` +
-      (v.log ? " (computed on log10 values)" : "");
+    : `${v.label} and ${party} second-vote share, one dot per constituency, ${year}`;
   Plotly.react("scatter", traces, {
     title: { text: title, font: { size: 14 } },
     xaxis: { title: v.label, type: v.log ? "log" : "linear" },
@@ -472,16 +454,14 @@ function updateQuintiles() {
 // ---- Notes ----
 function updateNotes() {
   const notes = [
-    "Constituencies are compared within one election only: boundaries and numbers change between elections, so the selection is cleared when the year changes.",
-    "Colour scales run from the 2nd to the 98th percentile of the year; more extreme constituencies get the end colour. Grey = no data.",
     "Some constituencies of large cities and districts show city- or district-wide values for some variables (marked in the tooltip).",
   ];
   const sv = shownVar();
   if (sv.startsWith("School leavers")) notes.push("Education: shares of the school leavers of one year, not of the adult population – a proxy for the regional education environment. 'Other qualifications' is derived as 100 − without qualification − Abitur.");
-  if (sv === "School leavers with Abitur pct" || variable === "comp:education") notes.push("2013: Abitur without Fachhochschulreife; from 2017 including Fachhochschulreife. Do not compare 2013 with later years.");
+  if (sv === "School leavers with Abitur pct" || variable === "comp:education") notes.push("2013: Abitur only; from 2017 also including the Fachhochschulreife (entrance qualification for universities of applied sciences). Do not compare 2013 with later years.");
   if ((sv.startsWith("Disposable") || sv.startsWith("GDP")) && year === "2013") notes.push("Disposable income and GDP are not published in the 2013 structural data.");
   document.getElementById("notes").innerHTML = "<b>Notes</b><ul>" + notes.map(n => `<li>${n}</li>`).join("") + "</ul>" +
-    "Sources: Die Bundeswahlleiterin (Strukturdaten, results, constituency boundaries).";
+    "Sources: Federal Returning Officer (Die Bundeswahlleiterin): structural data, election results, constituency boundaries.";
 }
 
 // ---- Controls ----
@@ -491,9 +471,13 @@ const varSel = document.getElementById("variable"), partSel = document.getElemen
 Object.keys(DATA).sort().forEach(y => yearSel.add(new Option(y, y)));
 CONFIG.parties.forEach(p => partySel.add(new Option(p, p)));
 
-// Variable selector, grouped; each group lists its composition first
+// Variable selector, grouped; each group lists its composition first.
+// Parts of a composition are not listed on their own: they are picked in the part selector.
+// All groups are created first, in the order of the variables, so groups made only of parts keep their place.
 const groups = {};
-CONFIG.variables.forEach(v => (groups[v.group] = groups[v.group] || []).push([v.key, v.label]));
+CONFIG.variables.forEach(v => groups[v.group] = []);
+const compParts = new Set(Object.values(CONFIG.compositions).flatMap(c => c.parts));
+CONFIG.variables.filter(v => !compParts.has(v.key)).forEach(v => groups[v.group].push([v.key, v.label]));
 Object.entries(CONFIG.compositions).forEach(([key, c]) => groups[c.group].unshift([key, c.label]));
 Object.entries(groups).forEach(([g, items]) => {
   const og = document.createElement("optgroup");
@@ -527,6 +511,8 @@ updatePartSelector();
 drawLayers(true);
 refresh();
 
+// A click on the map background (outside every constituency) clears the selection
+[mapLeft, mapRight].forEach(m => m.on("click", () => select(null)));
 // A click on a scatter point selects that constituency
 document.getElementById("scatter").on("plotly_click", ev => select(ev.points[0].customdata));
 </script>
@@ -545,7 +531,7 @@ def write_html(data: dict[int, dict], parties: list[str]) -> None:
         "default_party": DEFAULT_PARTY,
         "default_variable": DEFAULT_VARIABLE,
     }
-    # "</" is escaped so the JSON can never end the surrounding <script> tag (as in result_map.py)
+    # "</" is escaped so the JSON can never end the surrounding <script> tag (as in results_map.py)
     data_json = json.dumps(data, ensure_ascii=False, allow_nan=False).replace("</", "<\\/")
     config_json = json.dumps(config, ensure_ascii=False).replace("</", "<\\/")
     html = HTML_TEMPLATE.replace("__DATA__", data_json).replace("__CONFIG__", config_json)
