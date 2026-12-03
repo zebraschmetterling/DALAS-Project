@@ -21,13 +21,23 @@
            color: #222; font-size: 17px; line-height: 1.5; max-width: 1200px; }
   .notes p { margin: 0; font-weight: bold; font-size: 19px; }
   .notes ul { margin: 4px 0 0 0; padding-left: 22px; }
+  /* party overview below the dashboards: one small box per party, top border in the party's dashboard colour */
+  .parties { box-sizing: border-box; padding: 0 2.5% 40px 2.5%; }
+  .parties h2 { font-size: 21px; margin: 0 0 12px 0; }
+  .party-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .party { background: #fff; border: 1px solid #ccc; border-top: 5px solid; border-radius: 6px; padding: 10px 14px 12px 14px;
+           box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .party h3 { font-size: 18px; margin: 0; }
+  .party .full { color: #777; font-size: 14px; margin: 1px 0 6px 0; }
+  .party p { margin: 0; font-size: 15px; line-height: 1.4; }
+  .parties .muted { color: #777; font-size: 14px; margin: 10px 0 0 0; }
   .card h2 { font-size: 21px; margin: 0 0 10px 0; }
   .card a.box { display: block; border: 1px solid #ccc; border-radius: 6px; overflow: hidden; background: #fff;
                 box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: box-shadow 0.15s, transform 0.15s; }
   .card a.box:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.18); transform: translateY(-2px); }
   .card img { display: block; width: 100%; aspect-ratio: 14 / 9; object-fit: cover; object-position: top left; }
-  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 650px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 1100px) { .grid, .party-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 650px) { .grid, .party-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -64,5 +74,47 @@
     <a class="box" href="view.html#events"><img src="previews/events.png" alt="Preview: AfD poll line with events"></a>
   </div>
 </div>
+
+<section class="parties">
+  <h2>What the parties stand for</h2>
+  <div class="party-grid">
+    <div class="party" style="border-top-color:#009ee0">
+      <h3>AfD</h3>
+      <div class="full">right-wing populist</div>
+      <p>Strict limits on immigration and asylum, scepticism towards the EU, against current climate policy.</p>
+    </div>
+    <div class="party" style="border-top-color:#000000">
+      <h3>CDU</h3>
+      <div class="full">centre-right</div>
+      <p>Social market economy, law and order, traditional values, close ties to the EU and NATO.</p>
+    </div>
+    <div class="party" style="border-top-color:#e3000f">
+      <h3>SPD</h3>
+      <div class="full">centre-left</div>
+      <p>Workers' rights, a higher minimum wage, secure pensions and a strong welfare state.</p>
+    </div>
+    <div class="party" style="border-top-color:#46962b">
+      <h3>Greens</h3>
+      <div class="full">green, left-liberal</div>
+      <p>Climate and environmental protection, renewable energy, a socially liberal and pro-European policy.</p>
+    </div>
+    <div class="party" style="border-top-color:#be3075">
+      <h3>Left</h3>
+      <div class="full">democratic socialist</div>
+      <p>Social justice, higher taxes on the rich, rent caps, against arms exports and military build-up.</p>
+    </div>
+    <div class="party" style="border-top-color:#ffed00">
+      <h3>FDP</h3>
+      <div class="full">liberal</div>
+      <p>Free markets, lower taxes, less bureaucracy, civil liberties and digitalisation.</p>
+    </div>
+    <div class="party" style="border-top-color:#7d2a68">
+      <h3>BSW</h3>
+      <div class="full">left-conservative</div>
+      <p>Left-wing economic policy, strict limits on immigration, against arms deliveries to Ukraine.</p>
+    </div>
+  </div>
+  <p class="muted">"Other" in the dashboards is not a party but all smaller parties added together.</p>
+</section>
 </body>
 </html>

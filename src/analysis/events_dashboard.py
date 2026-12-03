@@ -43,11 +43,11 @@ OUTPUT_FILE = PROJECT_ROOT / "dashboard" / "events.html"
 # left out. Colours as PARTY_COLORS in results_map.py, except FDP yellow, darkened so the line
 # stays visible on white.
 PARTIES = [
-    ("CDU/CSU", "#000000", ["CDU/CSU", "Union", "CDU"]),
+    ("CDU", "#000000", ["CDU/CSU", "Union", "CDU"]),
     ("SPD", "#e3000f", ["SPD"]),
     ("Greens", "#46962b", ["GRÜNE", "Grüne", "Gruene", "Greens"]),
     ("FDP", "#d4b500", ["FDP"]),
-    ("Linke", "#be3075", ["LINKE", "Linke", "Die Linke"]),
+    ("Left", "#be3075", ["LINKE", "Linke", "Die Linke", "Left"]),
     ("AfD", "#009ee0", ["AfD"]),
     ("BSW", "#7d2a68", ["BSW"]),
     ("FW", "#f29200", ["FW", "Freie Wähler"]),
