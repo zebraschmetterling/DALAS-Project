@@ -805,8 +805,8 @@ function styleOf(feature) {
   };
 }
 
-// Legend: only the parties that win at least one constituency in the current view,
-// or the gradient scale of the selected party
+// Legend: the parties that win at least one constituency in the current view, followed by the parties
+// that got votes in this year but won no constituency (0), or the gradient scale of the selected party
 function updateLegend() {
   document.getElementById("area-caption").style.display = currentView === "cartogram" ? "" : "none";
   const caption = document.getElementById("caption");
@@ -828,8 +828,16 @@ function updateLegend() {
     const w = winnerOf(f);
     if (w) counts[w] = (counts[w] || 0) + 1;
   });
+  // Parties with votes in this year but without a won constituency ("Other" is not a party)
+  const federal = DATA[currentYear].federal;
+  const nationwide = p => (federal ? federal[currentVote][p] : null) ?? -1;
+  currentMap().features.forEach(f => {
+    Object.entries(f.properties[currentVote]).forEach(([party, share]) => {
+      if (share !== null && share !== undefined && party !== "Other" && !(party in counts)) counts[party] = 0;
+    });
+  });
   const html = Object.keys(counts)
-    .sort((a, b) => counts[b] - counts[a])
+    .sort((a, b) => counts[b] - counts[a] || nationwide(b) - nationwide(a))
     .map(p => `<div class="legend-item" data-party="${p}"><span class="swatch" style="background:${colorOf(p)}"></span>${p} (${counts[p]})</div>`)
     .join("");
   document.getElementById("legend").innerHTML = html +

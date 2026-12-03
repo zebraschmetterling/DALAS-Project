@@ -8,4 +8,5 @@ pdfplumber
 torch
 transformers
 numpy
-geopandasdeep-translator
+geopandas
+deep-translator
