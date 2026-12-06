@@ -1,4 +1,6 @@
 """
+Generated with Claude
+
 Scrape Landtag (state parliament) polls from wahlrecht.de into one table.
 
 What this script does

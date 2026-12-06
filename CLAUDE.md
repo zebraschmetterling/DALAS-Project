@@ -6,10 +6,8 @@ Read `README.md` for the layout, `docs/data_model.md` for the target tables, `do
 ## Code
 - Keep code as simple as possible. Prefer plain pandas and the standard library over clever abstractions.
 - Every script gets a short module docstring: what it reads, what it writes, how to run it.
-- Comment the non-obvious steps so either of us can explain any line.
 - One scraper per source in `src/scraping/`, writing one CSV to `data/interim/`. Raw downloads go to `data/raw/` and are never edited by hand.
 - Downloads are cached: skip the request if the raw file already exists.
-- Use the standard party column names from `docs/data_model.md`.
 - Dates as ISO strings (`YYYY-MM-DD`), numbers as plain floats, no percent signs or thousands separators in interim CSVs.
 
 ## Transparency

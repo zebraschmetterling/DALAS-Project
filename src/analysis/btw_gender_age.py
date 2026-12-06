@@ -1,4 +1,6 @@
 """
+Generated with Claude
+
 Dashboard of the German federal election (Bundestagswahl) results by age group and gender.
 
 What this script does:

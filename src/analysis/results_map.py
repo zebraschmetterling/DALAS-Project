@@ -1,4 +1,6 @@
 """
+Generated with Claude
+
 Interactive map of the German federal election (Bundestagswahl) results per constituency, shown either
 as the normal map or as a population cartogram ("land doesn't vote, people do").
 

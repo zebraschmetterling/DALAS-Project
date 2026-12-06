@@ -35,11 +35,6 @@ share?
 - `reports/`         deliverables
 
 
-**Brauchen wir das noch?**
-- `notebooks/`       exploration only; nothing in the report depends on a notebook.
-- `docs/data_model.md` target tables of the processed layer (Mermaid ER diagram).
-- `docs/project_brief.md` the teacher's project description and deliverable requirements.
-
 ## Launch the dashboard
 ```bash
 python run_dashboard.py

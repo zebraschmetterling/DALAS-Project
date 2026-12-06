@@ -1,4 +1,6 @@
 """
+Generated with Claude
+
 Preprocess German federal election (Bundestagswahl) results.
 
 This script reads two interim data files:
