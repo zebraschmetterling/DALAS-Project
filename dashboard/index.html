@@ -2,119 +2,105 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>AfD and the German federal elections, 2013–2025</title>
+<title>The AfD, German Federal Elections, Voters and Key Events</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Landing page of the dashboard: one box per dashboard. Each box links to
      view.html#<name>, which shows dashboard/<name>.html with a back bar.
      The preview images are made by src/analysis/make_previews.py. -->
 <style>
   body { margin: 0; font-family: Arial, sans-serif; color: #222; background: #f6f6f6; }
-  /* header and grid use almost the full width: small, equal margins left and right */
-  header, .grid { box-sizing: border-box; }
-  header { padding: 28px 2.5% 8px 2.5%; }
-  h1 { font-size: 28px; margin: 0 0 8px 0; }
-  header p { margin: 0; color: #555; font-size: 17px; max-width: 1000px; }
+  /* one centred column for the whole page; compact vertical spacing so the dashboards show on the first screen */
+  main { box-sizing: border-box; max-width: 1400px; margin: 0 auto; padding: 32px 4% 48px 4%; }
+  section { margin-top: 32px; }
+  h1 { font-size: 30px; margin: 0 0 12px 0; }
+  header p { margin: 0; color: #555; font-size: 18px; line-height: 1.5; }
+  section > h2 { font-size: 22px; margin: 0 0 16px 0; }
   /* four boxes in one row on wide screens (smaller previews), two on medium, one on small screens */
-  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; padding: 24px 2.5% 40px 2.5%; }
-  /* notes below the intro: plain text like the subtitle, no box */
-  .notes { box-sizing: border-box; margin: 18px 2.5% 0 2.5%; padding: 2px 0 2px 16px; border-left: 4px solid #e0a800;
-           color: #222; font-size: 17px; line-height: 1.5; max-width: 1200px; }
-  .notes p { margin: 0; font-weight: bold; font-size: 19px; }
-  .notes ul { margin: 4px 0 0 0; padding-left: 22px; }
-  /* party overview below the dashboards: one small box per party, top border in the party's dashboard colour */
-  .parties { box-sizing: border-box; padding: 0 2.5% 40px 2.5%; }
-  .parties h2 { font-size: 21px; margin: 0 0 12px 0; }
-  .party-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .party { background: #fff; border: 1px solid #ccc; border-top: 5px solid; border-radius: 6px; padding: 10px 14px 12px 14px;
-           box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-  .party h3 { font-size: 18px; margin: 0; }
-  .party .full { color: #777; font-size: 14px; margin: 1px 0 6px 0; }
-  .party p { margin: 0; font-size: 15px; line-height: 1.4; }
-  .parties .muted { color: #777; font-size: 14px; margin: 10px 0 0 0; }
-  .card h2 { font-size: 21px; margin: 0 0 10px 0; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+  /* short note on first and second votes: plain text with a coloured line on the left, no box */
+  .notes { margin-top: 24px; padding: 4px 0 4px 18px; border-left: 4px solid #e0a800;
+           font-size: 17px; line-height: 1.6; }
+  .notes p { margin: 0; }
+  /* party overview: compact boxes placed along one left-right bar, alternately above and below it.
+     The section is a 100-column grid; each box spans 16 columns (narrow, so the text wraps and the boxes grow taller), and its coloured connector (--x) points at the party's spot on the bar. */
+  /* grey line that separates the dashboards from the party overview */
+  .parties { border-top: 1px solid #ccc; padding-top: 32px; }
+  .spectrum { display: grid; grid-template-columns: repeat(100, minmax(0, 1fr)); grid-template-rows: auto auto auto; }
+  .party { position: relative; background: #fff; border: 1px solid #ccc; border-top: 4px solid var(--c); border-radius: 6px;
+           padding: 10px 12px 12px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .party.top { grid-row: 1; align-self: end; margin-bottom: 18px; }
+  .party.bottom { grid-row: 3; align-self: start; margin-top: 18px; }
+  .party::after { content: ""; position: absolute; left: var(--x); width: 3px; margin-left: -1.5px; height: 18px; background: var(--c); }
+  .party.top::after { top: 100%; margin-top: 1px; }
+  .party.bottom::after { bottom: 100%; margin-bottom: 5px; }
+  .party h3 { font-size: 16px; margin: 0; }
+  .party h3 span { color: #777; font-size: 13px; font-weight: normal; }
+  .party p { margin: 2px 0 0 0; font-size: 13px; line-height: 1.35; }
+  .spectrum .bar { grid-row: 2; grid-column: 1 / 101; height: 22px; border-radius: 4px; background: #444; color: #fff;
+                   font-size: 13px; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; }
+  .parties .muted { color: #777; font-size: 14px; margin: 24px 0 0 0; max-width: 760px; }
+  /* narrow screens: no room for the bar, so the boxes stack in left-to-right order */
+  @media (max-width: 900px) {
+    .spectrum { display: flex; flex-direction: column; gap: 10px; }
+    .spectrum .bar, .party::after { display: none; }
+    .party.top, .party.bottom { margin: 0; }
+  }
+  .card h3 { font-size: 18px; margin: 0 0 12px 0; }
   .card a.box { display: block; border: 1px solid #ccc; border-radius: 6px; overflow: hidden; background: #fff;
                 box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: box-shadow 0.15s, transform 0.15s; }
   .card a.box:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.18); transform: translateY(-2px); }
-  .card img { display: block; width: 100%; aspect-ratio: 14 / 9; object-fit: cover; object-position: top left; }
-  @media (max-width: 1100px) { .grid, .party-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 650px) { .grid, .party-grid { grid-template-columns: 1fr; } }
+  .card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 650px) { .grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
+<main>
 <header>
-  <h1>AfD and the German federal elections, 2013–2025</h1>
-  <p>Four interactive dashboards on election results, the social structure of the constituencies, voting by age and gender, and events next to polls. Click a preview to open a dashboard; every dashboard explains itself at the top.</p>
+  <h1>The AfD, German Federal Elections, Voters and Key Events</h1>
+  <p>Four interactive dashboards on the AfD and the other parties from 2013 to 2025: federal election results, who votes for them, and the political events next to the polls. Pick a dashboard below; the overview at the bottom shows what each party stands for.</p>
 </header>
 
 <div class="notes">
-  <p>Important things to note before opening a dashboard:</p>
-  <ul>
-    <li>Several dashboards distinguish between first and second votes. In a German federal election every voter has two votes:
-        the <b>first vote</b> (Erststimme) is for a local candidate, and the candidate with the most first votes wins the
-        constituency's seat (the <i>direct mandate</i>); the <b>second vote</b> (Zweitstimme) is for a party and decides how many
-        seats each party gets in parliament overall, so it is the better measure of a party's support.</li>
-  </ul>
+  <p>Every voter has two votes. The <b>first vote</b> (Erststimme) elects a local candidate; the <b>second vote</b> (Zweitstimme) decides how many seats each party gets, so it is the better measure of a party's support.</p>
 </div>
 
-<div class="grid">
+<section>
+  <h2>Open a dashboard</h2>
+  <div class="grid">
   <div class="card">
-    <h2>Federal election results</h2>
+    <h3>Federal election results</h3>
     <a class="box" href="view.html#results_map"><img src="previews/results_map.png" alt="Preview: map of election results"></a>
   </div>
   <div class="card">
-    <h2>Social structure and the vote</h2>
+    <h3>Social structure and the vote</h3>
     <a class="box" href="view.html#strukturdaten"><img src="previews/strukturdaten.png" alt="Preview: structural data and vote share maps"></a>
   </div>
   <div class="card">
-    <h2>Voting by age and gender</h2>
+    <h3>Voting by age and gender</h3>
     <a class="box" href="view.html#age_voting"><img src="previews/age_voting.png" alt="Preview: vote shares by age group and gender"></a>
   </div>
   <div class="card">
-    <h2>Events and polls</h2>
+    <h3>Events and polls</h3>
     <a class="box" href="view.html#events"><img src="previews/events.png" alt="Preview: AfD poll line with events"></a>
   </div>
 </div>
+</section>
 
 <section class="parties">
   <h2>What the parties stand for</h2>
-  <div class="party-grid">
-    <div class="party" style="border-top-color:#009ee0">
-      <h3>AfD</h3>
-      <div class="full">right-wing populist</div>
-      <p>Strict limits on immigration and asylum, scepticism towards the EU, against current climate policy.</p>
-    </div>
-    <div class="party" style="border-top-color:#000000">
-      <h3>CDU</h3>
-      <div class="full">centre-right</div>
-      <p>Social market economy, law and order, traditional values, close ties to the EU and NATO.</p>
-    </div>
-    <div class="party" style="border-top-color:#e3000f">
-      <h3>SPD</h3>
-      <div class="full">centre-left</div>
-      <p>Workers' rights, a higher minimum wage, secure pensions and a strong welfare state.</p>
-    </div>
-    <div class="party" style="border-top-color:#46962b">
-      <h3>Greens</h3>
-      <div class="full">green, left-liberal</div>
-      <p>Climate and environmental protection, renewable energy, a socially liberal and pro-European policy.</p>
-    </div>
-    <div class="party" style="border-top-color:#be3075">
-      <h3>Left</h3>
-      <div class="full">democratic socialist</div>
-      <p>Social justice, higher taxes on the rich, rent caps, against arms exports and military build-up.</p>
-    </div>
-    <div class="party" style="border-top-color:#ffed00">
-      <h3>FDP</h3>
-      <div class="full">liberal</div>
-      <p>Free markets, lower taxes, less bureaucracy, civil liberties and digitalisation.</p>
-    </div>
-    <div class="party" style="border-top-color:#7d2a68">
-      <h3>BSW</h3>
-      <div class="full">left-conservative</div>
-      <p>Left-wing economic policy, strict limits on immigration, against arms deliveries to Ukraine.</p>
-    </div>
+  <div class="spectrum">
+    <div class="party top" style="--c:#be3075;--x:37%;grid-column:1 / 17"><h3>Left <span>democratic socialist</span></h3><p>Tax the rich, rent caps, no arms exports.</p></div>
+    <div class="party bottom" style="--c:#7d2a68;--x:50%;grid-column:10 / 26"><h3>BSW <span>left-conservative</span></h3><p>Left economics, strict migration limits, no arms to Ukraine.</p></div>
+    <div class="party top" style="--c:#46962b;--x:50%;grid-column:27 / 43"><h3>Greens <span>green, left-liberal</span></h3><p>Climate protection, renewables, pro-EU.</p></div>
+    <div class="party bottom" style="--c:#e3000f;--x:50%;grid-column:35 / 51"><h3>SPD <span>centre-left</span></h3><p>Workers' rights, minimum wage, pensions, welfare state.</p></div>
+    <div class="party top" style="--c:#ffed00;--x:50%;grid-column:50 / 66"><h3>FDP <span>liberal</span></h3><p>Free markets, low taxes, less bureaucracy.</p></div>
+    <div class="party bottom" style="--c:#000000;--x:50%;grid-column:60 / 76"><h3>CDU <span>centre-right</span></h3><p>Social market economy, law and order, EU and NATO.</p></div>
+    <div class="party top" style="--c:#009ee0;--x:50%;grid-column:85 / 101"><h3>AfD <span>right-wing populist</span></h3><p>Strict immigration limits, EU-sceptic, against climate policy.</p></div>
+    <div class="bar"><span>left</span><span>centre</span><span>right</span></div>
   </div>
-  <p class="muted">"Other" in the dashboards is not a party but all smaller parties added together.</p>
+  <p class="muted">Positions are a rough simplification on the economic left–right axis. "Other" in the dashboards means all smaller parties combined.</p>
 </section>
+</main>
 </body>
 </html>

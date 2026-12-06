@@ -47,9 +47,11 @@ python run_dashboard.py
 Serves `dashboard/` locally and opens the landing page in the browser (standard library only; the pages load Plotly and Leaflet from the internet).
 
 ## Setup
-Uses the course venv in `../.venv`:
+The dashboard needs no setup (see above). To rerun the scraping, preprocessing and analysis scripts in `src/`,
+create a virtual environment in the project folder and install the requirements:
 ```bash
-cd "<path>/DALAS-Project"
-source ../.venv/bin/activate
+cd DALAS-Project
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
