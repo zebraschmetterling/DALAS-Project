@@ -82,7 +82,7 @@ BASE_URL = "https://www.forschungsgruppe.de/Wahlen/Wahlanalysen/"
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 RAW_DIR = (SCRIPT_DIR / "../../data/raw/Kurzanalysen_ForschergruppeWahlen").resolve()
-INTERIM_DIR = (SCRIPT_DIR / "../../data/interim").resolve()
+INTERIM_DIR = (SCRIPT_DIR / "../../data/interim/not_used").resolve()
 
 # Chart extracted by this script and the resulting table.
 CHART_TITLE = "Wahlentscheidung in den Altersgruppen"

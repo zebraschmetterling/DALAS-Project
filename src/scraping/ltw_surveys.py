@@ -111,7 +111,7 @@ _MONTH_NUMBERS = {
 OVERVIEW_URL = "https://www.wahlrecht.de/umfragen/landtage/"
 ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = ROOT / "data" / "raw" / "ltw_surveys"
-OUTPUT_CSV = ROOT / "data" / "interim" / "ltw_surveys.csv"
+OUTPUT_CSV = ROOT / "data" / "interim" / "not_used" /"ltw_surveys.csv"
 
 # Output schema. "Gruene" is written as "Grüne" — the umlaut is the column
 # name requested for the table, not a transliteration. Further party

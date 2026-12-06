@@ -5,7 +5,7 @@ Course project for DALAS (Sorbonne, exchange semester 2026/27).
 By Jan Rothweiler and Rebecca Prechtl
 
 
-## Research questions
+## Research question
 Since its founding in February 2013 the AfD has gone from a party below the 5 % threshold to the second-largest
 party in the 2025 federal election. We ask what explains this growth, split into two questions that use different
 parts of the dataset.
@@ -22,17 +22,17 @@ share?
     - `raw/`        untouched downloads
     - `interim/`    one CSV per source; 
     
-        `not_used/` holds files of sources that were evaluated and dropped.
+      `not_used/` holds files of sources that were evaluated and dropped.
     - `processed/`  the merged and cleaned datasets the analysis and dashboard use
 - `src/` 
-    - `scraping/`    one module per source, some cleaning and cut-offs already done at this stage to reduce unnecessary data
+    - `scraping/`    one module per source, some cleaning and cut-offs already done at this stage to reduce unnecessary data. For some scripts: Set RELOAD flag to False to use already existing data from `data/raw`, setting the flag to True might fetch new data
     - `preprocessing/` cleaning, date parsing, merging the data
     - `analysis/`    creates dashboard and will be used for the analysis
 - `docs/`
     - `sources.md`   every data source with URL, scrape date, row count.
     - `decisions.md` every preprocessing / modelling choice and why.
 - `dashboard/`       contains all html files for the dashboard
-- `reports/`         deliverable 1
+- `reports/`         deliverables
 
 
 **Brauchen wir das noch?**

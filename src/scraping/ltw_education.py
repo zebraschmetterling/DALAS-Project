@@ -69,7 +69,7 @@ BASE_URL = "https://www.forschungsgruppe.de/Wahlen/Wahlanalysen/"
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 RAW_DIR = (SCRIPT_DIR / "../../data/raw/Kurzanalysen_ForschergruppeWahlen").resolve()
-INTERIM_DIR = (SCRIPT_DIR / "../../data/interim").resolve()
+INTERIM_DIR = (SCRIPT_DIR / "../../data/interim/not_used").resolve()
 OUTPUT_CSV = INTERIM_DIR / "ltw_education.csv"
 
 # Oldest election year that is downloaded and parsed (inclusive).

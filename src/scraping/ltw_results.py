@@ -63,7 +63,7 @@ RELOAD = True
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 RAW_DIR = (SCRIPT_DIR / "../../data/raw").resolve()
-INTERIM_DIR = (SCRIPT_DIR / "../../data/interim").resolve()
+INTERIM_DIR = (SCRIPT_DIR / "../../data/interim/not_used").resolve()
 OUTPUT_CSV = INTERIM_DIR / "ltw_results.csv"
 
 # Only elections on or after this date (ISO format) are written to the CSV

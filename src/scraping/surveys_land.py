@@ -28,7 +28,7 @@ import bs4
 import pandas as pd
 
 URL = "https://www.wahlrecht.de/umfragen/laender.htm"
-OUTPUT_DIR = Path(__file__).resolve().parents[2] / "data" / "interim"
+OUTPUT_DIR = Path(__file__).resolve().parents[2] / "data" / "interim" / "not_used"
 RAW_DIR = Path(__file__).resolve().parents[2] / "data" / "raw" / "surveys_land"
 
 # False: use the HTML file cached in data/raw (download only if missing)
