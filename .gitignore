@@ -2,7 +2,6 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .DS_Store
-data/raw/
 reports/**/*.aux
 reports/**/*.log
 reports/**/*.out
