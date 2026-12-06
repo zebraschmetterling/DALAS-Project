@@ -36,10 +36,20 @@ share?
 
 
 ## Launch the dashboard
+From inside the `DALAS-Project` folder (Python 3, no packages needed; use `python3` if `python` is not found):
 ```bash
 python run_dashboard.py
 ```
 Serves `dashboard/` locally and opens the landing page in the browser (standard library only; the pages load Plotly and Leaflet from the internet).
+
+## Data in the submitted zip
+The submission is limited to 5 MB, so the zip contains the code, the dashboard and the processed datasets in
+`data/processed/`, but not the raw and interim data (about 865 MB, mostly the tagesschau.de article archive) and
+not `data/processed/tagesschau_archiv.csv` (20 MB, not used by the dashboard). The dashboard pages have their data
+built in, so they work without these files; rerunning the scraping and preprocessing scripts needs them.
+
+The full project is on GitHub: https://github.com/zebraschmetterling/DALAS-Project.
+The repository contains the code and most raw downloads; the tagesschau.de archive is too large for GitHub and is available on request.
 
 ## Setup
 The dashboard needs no setup (see above). To rerun the scraping, preprocessing and analysis scripts in `src/`,
