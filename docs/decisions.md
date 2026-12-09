@@ -194,3 +194,8 @@ Every preprocessing or modelling choice, with the reason, so it can be defended 
 
 ## 2026-12-06
 - Data for regional elections is not used because regional parties make comparison difficult.
+
+
+## 2026-12-08
+- Scrapers of dropped sources moved to src/scraping/not_used/ (geopol_timeline, taschenhirn, wikipedia_crises_en, ltw_age, ltw_education, ltw_gender, ltw_results, ltw_surveys), and their raw downloads to data/raw/not_used/ (geopol, taschenhirn_21jh.html, wikipedia_crises_en, ltw_surveys, ltw_erg_gesamt.pdf, the LTW_* Kurzanalyse PDFs), matching data/interim/not_used/ where their CSVs already were. Paths inside the scripts were adjusted, so they still run and write to data/interim/not_used/. Pipelines that are built but not shown on the dashboard (monthly controls, tagesschau archive, event salience) stay in place because they may be used in the analysis.
+- Scripts that rate the tagesschau archive texts moved to src/preprocessing/not_used/ (burst, event_salience, build_event_salience, build_event_salience_llm, sentiment, prompts/event_terms.md), with tagesschau_sentiment.csv to data/interim/not_used/ and the simulated LLM terms to data/raw/not_used/llm_event_terms/. Rating the archive texts will most likely be redone with an LLM; it is not needed for the current dashboards. Paths and imports were adjusted (run as python -m src.preprocessing.not_used.<name>); the scripts now write to data/interim/not_used/. tagesschau_archiv_clean.py stays, because it only cleans the archive.

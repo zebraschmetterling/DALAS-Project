@@ -1,0 +1,89 @@
+{"event_id": 2, "was": ["ratsvorsitz", "ratspräsident"], "wo_wer": ["irland"], "typ": "international", "begruendung": "The Council presidency is an EU-internal rotation held by Ireland, with no direct German role."}
+{"event_id": 3, "was": ["bundespräsident", "wahl"], "wo_wer": ["maurer", "schweiz"], "typ": "international", "begruendung": "The election of the Swiss federal president happens abroad without German involvement."}
+{"event_id": 4, "was": ["militäreinsatz", "einsatz", "offensive", "intervention"], "wo_wer": ["mali"], "typ": "international", "begruendung": "A French military operation in Mali, with no German participation at this point."}
+{"event_id": 5, "was": ["landtagswahl", "wahl"], "wo_wer": ["niedersachsen"], "typ": "national", "begruendung": "State election held in Germany (Lower Saxony)."}
+{"event_id": 6, "was": ["volksbefragung", "wehrpflicht"], "wo_wer": ["österreich"], "typ": "international", "begruendung": "A referendum in Austria without direct German involvement."}
+{"event_id": 7, "was": ["parlamentswahl", "wahl", "knesset"], "wo_wer": ["israel"], "typ": "international", "begruendung": "Parliamentary election in Israel without direct German involvement."}
+{"event_id": 8, "was": ["gründung", "parteigründung", "neugründung"], "wo_wer": ["afd"], "typ": "national", "begruendung": "Founding of a German political party in Oberursel."}
+{"event_id": 9, "was": ["bildungsministerin", "minister", "nachfolge"], "wo_wer": ["wanka", "schavan"], "typ": "national", "begruendung": "German federal cabinet change (Minister of Education and Research)."}
+{"event_id": 10, "was": ["parlamentswahl", "wahl"], "wo_wer": ["italien"], "typ": "international", "begruendung": "Parliamentary election in Italy without direct German involvement."}
+{"event_id": 11, "was": ["staatspräsident", "präsident", "amtsübernahme"], "wo_wer": ["xi", "china"], "typ": "international", "begruendung": "Leadership change in China without direct German involvement."}
+{"event_id": 12, "was": ["nationalfeiertag", "jahrestag"], "wo_wer": ["irak"], "typ": "international", "begruendung": "Iraqi national holiday marking the anniversary of Saddam Hussein's fall, abroad without German involvement."}
+{"event_id": 13, "was": ["anschlag", "explosion", "bombenanschlag"], "wo_wer": ["boston"], "typ": "international", "begruendung": "Terror attack at the Boston Marathon in the USA, without direct German involvement."}
+{"event_id": 14, "was": ["wiederwahl", "staatspräsident"], "wo_wer": ["napolitano"], "typ": "international", "begruendung": "Re-election of the Italian head of state, abroad without German involvement."}
+{"event_id": 15, "was": ["thronwechsel", "thronbesteigung", "könig"], "wo_wer": ["niederlande", "willem-alexander"], "typ": "international", "begruendung": "Accession of a new Dutch king abroad without direct German involvement."}
+{"event_id": 16, "was": ["kommunalwahl", "wahl"], "wo_wer": ["schleswig-holstein"], "typ": "national", "begruendung": "Municipal elections held in the German state of Schleswig-Holstein."}
+{"event_id": 17, "was": ["proteste", "demonstration"], "wo_wer": ["türkei", "erdoğan", "erdogan"], "typ": "international", "begruendung": "Protests in Turkey against its government, without direct German involvement."}
+{"event_id": 18, "was": ["präsidentschaftswahl", "präsidentenwahl", "wahl"], "wo_wer": ["iran", "rohani", "ruhani"], "typ": "international", "begruendung": "Presidential election in Iran without direct German involvement."}
+{"event_id": 19, "was": ["proteste", "demonstration"], "wo_wer": ["brasilien"], "typ": "international", "begruendung": "Nationwide protests in Brazil without direct German involvement."}
+{"event_id": 20, "was": ["gleichgeschlecht", "homo-ehe", "homoehe", "ehe-urteil", "urteil"], "wo_wer": ["usa", "supreme"], "typ": "international", "begruendung": "US Supreme Court ruling on same-sex marriage, abroad without German involvement."}
+{"event_id": 21, "was": ["beitritt", "eu-beitritt", "aufnahme"], "wo_wer": ["kroatien"], "typ": "international_mit_deutschland", "begruendung": "Croatia joins the EU, and Germany as a member had to ratify the accession treaty."}
+{"event_id": 22, "was": ["ratsvorsitz", "ratspräsident"], "wo_wer": ["litauen"], "typ": "international", "begruendung": "The Council presidency is an EU-internal rotation held by Lithuania, with no direct German role."}
+{"event_id": 23, "was": ["militärputsch", "putsch", "absetzung"], "wo_wer": ["ägypten", "mursi", "morsi"], "typ": "international", "begruendung": "Military coup in Egypt without direct German involvement."}
+{"event_id": 24, "was": ["thronwechsel", "thronbesteigung", "könig"], "wo_wer": ["belgien", "philippe"], "typ": "international", "begruendung": "Accession of a new Belgian king abroad without direct German involvement."}
+{"event_id": 25, "was": ["geburt", "baby"], "wo_wer": ["george", "royal"], "typ": "international", "begruendung": "The birth of a British royal heir takes place in the UK with no direct German involvement."}
+{"event_id": 26, "was": ["unruh", "massaker"], "wo_wer": ["ägypt", "kairo"], "typ": "international", "begruendung": "Unrest in Egypt with no direct German involvement."}
+{"event_id": 27, "was": ["giftgas", "chemiewaffen", "angriff"], "wo_wer": ["ghuta", "ghouta", "syrien", "damaskus"], "typ": "international", "begruendung": "Attacks in the Syrian civil war abroad with no direct German involvement."}
+{"event_id": 28, "was": ["ministerpräsident", "rücktritt"], "wo_wer": ["woidke", "brandenburg"], "typ": "national", "begruendung": "A change of state premier in the German state of Brandenburg."}
+{"event_id": 29, "was": ["parlamentswahl"], "wo_wer": ["australi"], "typ": "international", "begruendung": "A parliamentary election in Australia with no direct German involvement."}
+{"event_id": 30, "was": ["landtagswahl"], "wo_wer": ["bayern", "seehofer"], "typ": "national", "begruendung": "A state election within Germany (Bavaria)."}
+{"event_id": 31, "was": ["anschlag", "überfall", "geisel"], "wo_wer": ["nairobi", "kenia", "westgate"], "typ": "international", "begruendung": "A terror attack in Nairobi, Kenya with no direct German involvement."}
+{"event_id": 32, "was": ["bundestagswahl"], "wo_wer": ["merkel", "steinbrück"], "typ": "national", "begruendung": "The German federal election."}
+{"event_id": 33, "was": ["landtagswahl"], "wo_wer": ["hessen", "bouffier"], "typ": "national", "begruendung": "A state election within Germany (Hesse)."}
+{"event_id": 34, "was": ["nationalratswahl"], "wo_wer": ["österreich"], "typ": "international", "begruendung": "A national election in Austria with no direct German involvement."}
+{"event_id": 35, "was": ["shutdown", "haushaltsstreit"], "wo_wer": ["usa", "obama"], "typ": "international", "begruendung": "A US government budget dispute with no direct German involvement."}
+{"event_id": 36, "was": ["referendum", "senat"], "wo_wer": ["irland", "seanad"], "typ": "international", "begruendung": "A referendum in Ireland with no direct German involvement."}
+{"event_id": 37, "was": ["konstituier"], "wo_wer": ["bundestag"], "typ": "national", "begruendung": "The constitution of the new German Bundestag."}
+{"event_id": 38, "was": ["parlamentswahl", "abgeordnetenhaus"], "wo_wer": ["tschechi"], "typ": "international", "begruendung": "A parliamentary election in the Czech Republic with no direct German involvement."}
+{"event_id": 39, "was": ["klimakonferenz", "klimagipfel"], "wo_wer": ["warschau", "polen"], "typ": "international", "begruendung": "A UN climate conference held in Warsaw with no direct German involvement."}
+{"event_id": 40, "was": ["proteste", "maidan"], "wo_wer": ["ukrain", "kiew"], "typ": "international", "begruendung": "Protests in Ukraine with no direct German involvement."}
+{"event_id": 41, "was": ["rettungsschirm", "hilfsprogramm"], "wo_wer": ["irland"], "typ": "international_mit_deutschland", "begruendung": "Ireland's exit from the eurozone bailout, which Germany co-financed through the EU rescue mechanisms."}
+{"event_id": 42, "was": ["koalition"], "wo_wer": ["österreich", "faymann", "spindelegger"], "typ": "international", "begruendung": "Government formation in Austria with no direct German involvement."}
+{"event_id": 43, "was": ["koalition"], "wo_wer": ["merkel", "gabriel"], "typ": "national", "begruendung": "The formation of the German grand coalition government."}
+{"event_id": 44, "was": ["koalition"], "wo_wer": ["hessen", "bouffier"], "typ": "national", "begruendung": "A coalition agreement for a German state (Hesse)."}
+{"event_id": 45, "was": ["machtkampf", "kämpfe"], "wo_wer": ["südsudan", "juba"], "typ": "international", "begruendung": "Internal power struggles in South Sudan with no direct German involvement."}
+{"event_id": 46, "was": ["anschlag", "attentat"], "wo_wer": ["wolgograd"], "typ": "international", "begruendung": "Bombings in Volgograd, Russia with no direct German involvement."}
+{"event_id": 48, "was": ["schornstein", "kaminkehr"], "wo_wer": ["handwerk"], "typ": "national", "begruendung": "A German domestic law on the chimney sweep trade entering into force."}
+{"event_id": 49, "was": ["esm", "stabilitätsmechan"], "wo_wer": ["euro"], "typ": "international_mit_deutschland", "begruendung": "EU stability mechanism whose decisions bind Germany as a major contributor."}
+{"event_id": 50, "was": ["rundfunkgebühr", "rundfunkbeitr"], "wo_wer": ["gez", "ard", "zdf"], "typ": "national", "begruendung": "German broadcast fee regulation changed within Germany."}
+{"event_id": 51, "was": ["fernbus"], "wo_wer": ["deutschland"], "typ": "national", "begruendung": "German domestic transport law change."}
+{"event_id": 52, "was": ["fusion", "fusionier"], "wo_wer": ["american", "airways"], "typ": "international", "begruendung": "US airline merger plans with no direct German involvement."}
+{"event_id": 53, "was": ["banknote", "geldschein"], "wo_wer": ["euro"], "typ": "international_mit_deutschland", "begruendung": "Eurozone-wide ECB banknote introduction that binds Germany."}
+{"event_id": 54, "was": ["insolvenz"], "wo_wer": ["alpine"], "typ": "international", "begruendung": "Austrian construction group insolvency without direct German involvement."}
+{"event_id": 55, "was": ["übernahme", "übernimm"], "wo_wer": ["douglas", "advent"], "typ": "national", "begruendung": "Takeover of a German company, handled within Germany's economy."}
+{"event_id": 56, "was": ["insolvenz"], "wo_wer": ["praktiker"], "typ": "national", "begruendung": "Insolvency of a German retail chain."}
+{"event_id": 57, "was": ["übernahme", "übernimm"], "wo_wer": ["telefónica", "e-plus"], "typ": "national", "begruendung": "Acquisition affecting a German mobile operator in Germany."}
+{"event_id": 58, "was": ["verkauf", "verkauft", "regionalzeitung"], "wo_wer": ["funke", "springer"], "typ": "national", "begruendung": "Sale of German regional newspapers between German media companies."}
+{"event_id": 59, "was": ["vorstand"], "wo_wer": ["kaeser", "siemens"], "typ": "national", "begruendung": "Leadership change at a German company."}
+{"event_id": 60, "was": ["insolvenz"], "wo_wer": ["loewe"], "typ": "national", "begruendung": "Insolvency of a German TV manufacturer."}
+{"event_id": 61, "was": ["fusion", "vollzug"], "wo_wer": ["american", "airways"], "typ": "international", "begruendung": "US airline merger taking effect without direct German involvement."}
+{"event_id": 62, "was": ["übernahme", "übernimm"], "wo_wer": ["n24", "springer"], "typ": "national", "begruendung": "German media group takeover of a German news channel."}
+{"event_id": 63, "was": ["übernahme", "übernimm"], "wo_wer": ["man", "volkswagen"], "typ": "national", "begruendung": "Takeover of a German truck maker by a German carmaker."}
+{"event_id": 64, "was": ["brand", "nachtclub"], "wo_wer": ["brasilien", "santa"], "typ": "international", "begruendung": "Nightclub fire in Brazil without direct German involvement."}
+{"event_id": 65, "was": ["kälte", "winterschäd"], "wo_wer": ["deutschland"], "typ": "national", "begruendung": "Unusually cold weather and its damage within Germany."}
+{"event_id": 66, "was": ["erdbeben"], "wo_wer": ["sichuan", "china"], "typ": "international", "begruendung": "Earthquake in China without direct German involvement."}
+{"event_id": 67, "was": ["einsturz", "textilfabrik"], "wo_wer": ["bangladesch", "rana"], "typ": "international", "begruendung": "Factory collapse in Bangladesh; no direct German victims or actors stated."}
+{"event_id": 68, "was": ["tornado"], "wo_wer": ["oklahoma", "moore"], "typ": "international", "begruendung": "Tornado in the USA without direct German involvement."}
+{"event_id": 69, "was": ["hochwasser"], "wo_wer": ["deutschland", "mitteleuropa"], "typ": "national", "begruendung": "Flooding primarily affecting Germany within Central Europe."}
+{"event_id": 70, "was": ["monsun", "erdrutsch", "überschwemm"], "wo_wer": ["indien", "himalaya"], "typ": "international", "begruendung": "Monsoon disaster in India without direct German involvement."}
+{"event_id": 71, "was": ["zugunglück", "eisenbahnunglück", "zugunfall"], "wo_wer": ["santiago", "spanien"], "typ": "international", "begruendung": "Rail accident in Spain without direct German involvement."}
+{"event_id": 72, "was": ["waldbrand"], "wo_wer": ["kalifornien"], "typ": "international", "begruendung": "The Rim Fire is in California, with no direct German involvement."}
+{"event_id": 73, "was": ["erdbeben"], "wo_wer": ["pakistan", "belutschistan"], "typ": "international", "begruendung": "The earthquake is in Pakistan, with no direct German involvement."}
+{"event_id": 74, "was": ["schiffsunglück", "schiffbruch", "366"], "wo_wer": ["lampedusa"], "typ": "international", "begruendung": "The boat sinking is off Lampedusa in Italy, with no direct German involvement."}
+{"event_id": 75, "was": ["bootsunglück", "268"], "wo_wer": ["lampedusa"], "typ": "international", "begruendung": "The boat disaster is off Lampedusa in Italy, with no direct German involvement."}
+{"event_id": 76, "was": ["taifun", "haiyan"], "wo_wer": ["philippinen"], "typ": "international", "begruendung": "Typhoon Haiyan hit the Philippines, with no direct German involvement."}
+{"event_id": 77, "was": ["supermarkt", "einsturz"], "wo_wer": ["riga", "lettland"], "typ": "international", "begruendung": "The supermarket collapse is in Riga, Latvia, with no direct German involvement."}
+{"event_id": 968, "was": ["wahlwiederholung", "wiederholungswahl", "abgeordnetenhaus"], "wo_wer": ["berlin", "wegner"], "typ": "national", "begruendung": "The repeat election for the Berlin House of Representatives takes place in Germany."}
+{"event_id": 969, "was": ["präsidentschaftswahl", "parlamentswahl"], "wo_wer": ["nigeria", "tinubu"], "typ": "international", "begruendung": "The presidential and parliamentary elections are in Nigeria, with no direct German involvement."}
+{"event_id": 970, "was": ["hochseeabkommen", "hochsee"], "wo_wer": ["uno", "un"], "typ": "international", "begruendung": "The UN high seas agreement is a multilateral deal without a specific German decision or actor."}
+{"event_id": 971, "was": ["parlamentswahl"], "wo_wer": ["estland"], "typ": "international", "begruendung": "The parliamentary election is in Estonia, with no direct German involvement."}
+{"event_id": 972, "was": ["amok"], "wo_wer": ["hamburg"], "typ": "national", "begruendung": "The attack happened in Hamburg, Germany."}
+{"event_id": 973, "was": ["wasserkonferenz"], "wo_wer": ["york", "uno"], "typ": "international", "begruendung": "The UN water conference is held in New York, with no direct German involvement."}
+{"event_id": 974, "was": ["volksentscheid", "klimaneutral"], "wo_wer": ["berlin"], "typ": "national", "begruendung": "The referendum took place in Berlin, Germany."}
+{"event_id": 975, "was": ["staatsbesuch"], "wo_wer": ["charles", "britisch"], "typ": "national", "begruendung": "The state visit takes place in Germany and includes a speech to the Bundestag."}
+{"event_id": 1021, "was": ["erdbeben"], "wo_wer": ["türk", "syri"], "typ": "international", "begruendung": "The earthquakes hit Turkey and Syria, with no direct German involvement in the event itself."}
+{"event_id": 1022, "was": ["zyklon", "gabrielle"], "wo_wer": ["neuseeland"], "typ": "international", "begruendung": "Cyclone Gabrielle hit New Zealand, with no direct German involvement."}
+{"event_id": 1023, "was": ["zyklon", "freddy"], "wo_wer": ["mosambik", "malawi"], "typ": "international", "begruendung": "Cyclone Freddy hit southeastern Africa, with no direct German involvement."}
+{"event_id": 1024, "was": ["erdbeben"], "wo_wer": ["badachschan", "afghan"], "typ": "international", "begruendung": "The earthquake is in Afghanistan, with no direct German involvement."}
+{"event_id": 1025, "was": ["waldbrand"], "wo_wer": ["kanada"], "typ": "international", "begruendung": "The wildfires are in Canada, with no direct German involvement."}
+{"event_id": 1036, "was": ["zugunglück", "eisenbahnunglück", "zugunfall"], "wo_wer": ["griech", "thessalien"], "typ": "international", "begruendung": "The train accident is in Greece, with no direct German involvement."}

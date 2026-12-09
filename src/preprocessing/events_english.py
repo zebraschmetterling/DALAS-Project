@@ -6,7 +6,7 @@ Write an English copy of the processed events table for the instructor.
 It starts from data/processed/events_rated.csv (events.csv plus the LLM
 importance `rating` and its English `explanation`, from events_importance.py),
 so the English file carries the rating as well; both columns are copied
-unchanged.
+unchange
 
 Column names are renamed to English. The German text columns (kategorie,
 abschnitt, text, stichworte) are machine-translated with the

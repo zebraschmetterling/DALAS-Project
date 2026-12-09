@@ -27,7 +27,7 @@ Processing decisions (reasons in docs/decisions.md, 2026-11-20). Values are neve
           Duisburg, Düsseldorf, Essen, Frankfurt am Main, Hamburg, Hannover, Köln, Leipzig, München, Stuttgart;
         * a district spans several constituencies ("... daher sind in den Wahlkreisen ... die gleichen Werte
           ausgewiesen"): Region Hannover, Städteregion Aachen, Rhein-Sieg-Kreis, Kreis Mettmann,
-          Kreis Recklinghausen.
+          Kreis Recklinghausen. 
       About 50 constituencies per election (40-41 city, 10-11 district). Which variables are repeated differs
       by footnote, so the flag means "some values of this row are area-wide", not all of them. Other footnotes
       (e.g. "Spalte 1: Ohne den Kölner Stadtbezirk Mülheim") only concern the number of municipalities and

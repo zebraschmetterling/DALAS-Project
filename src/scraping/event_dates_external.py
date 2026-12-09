@@ -7,7 +7,7 @@ do not date, from one outside page per event (decisions 2026-11-25).
 Each event has one fixed page (Wikipedia pages pinned to a revision id, so a
 refetch returns the same text) and one regular expression that finds the
 sentence stating the date. The matched sentence is stored in `beleg`, so every
-date can be checked against the page.
+date can be checked against the page. 
 
     event  page                                        statement parsed
     63     de.wikipedia MAN                             "Aktionärshauptversammlung vom 6. Juni 2013"

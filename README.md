@@ -19,14 +19,14 @@ share?
 
 ## Layout
 - `data/`
-    - `raw/`        untouched downloads
+    - `raw/`        untouched downloads; `not_used/` holds the downloads of dropped sources
     - `interim/`    one CSV per source; 
     
       `not_used/` holds files of sources that were evaluated and dropped.
     - `processed/`  the merged and cleaned datasets the analysis and dashboard use
 - `src/` 
-    - `scraping/`    one module per source, some cleaning and cut-offs already done at this stage to reduce unnecessary data. For some scripts: Set RELOAD flag to False to use already existing data from `data/raw`, setting the flag to True might fetch new data
-    - `preprocessing/` cleaning, date parsing, merging the data
+    - `scraping/`    one module per source, some cleaning and cut-offs already done at this stage to reduce unnecessary data. For some scripts: Set RELOAD flag to False to use already existing data from `data/raw`, setting the flag to True might fetch new data. `not_used/` holds the scrapers of dropped sources (state elections, secondary event lists); their paths point to the `not_used/` folders in `data/`
+    - `preprocessing/` cleaning, date parsing, merging the data. `not_used/` holds the set-aside text-rating scripts for the tagesschau archive (event salience, sentiment)
     - `analysis/`    creates dashboard and will be used for the analysis
 - `docs/`
     - `sources.md`   every data source with URL, scrape date, row count.
