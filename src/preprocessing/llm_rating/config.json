@@ -1,0 +1,25 @@
+{
+  "rater": {
+    "model": "claude-haiku-5-5",
+    "effort": "low",
+    "max_tokens": 4000,
+    "prompt": "src/preprocessing/prompts/event_rating_v1.md",
+    "runs": 5
+  },
+  "judge": {
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "max_tokens": 8000,
+    "prompt": "src/preprocessing/prompts/event_judge_v1.md",
+    "runs": 3,
+    "use_examples": false
+  },
+  "scale": "src/preprocessing/prompts/event_scale_v1.md",
+  "sample": {
+    "seed": 2026,
+    "per_level": 12,
+    "calibration_share": 0.34
+  },
+  "synthetic_seed": 7,
+  "concurrency": 8
+}

@@ -10,3 +10,5 @@ transformers
 numpy
 geopandas
 deep-translator
+anthropic
+scikit-learn

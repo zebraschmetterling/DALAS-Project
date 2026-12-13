@@ -25,7 +25,7 @@ and which constituency characteristics go with a high AfD share?
     - `processed/`  the merged and cleaned datasets the analysis and dashboard use; `not_used/` holds the cleaned tagesschau.de archive (dropped)
 - `src/` 
     - `scraping/`    one module per source, some cleaning and cut-offs already done at this stage to reduce unnecessary data. For some scripts: Set RELOAD flag to False to use already existing data from `data/raw`, setting the flag to True might fetch new data. `not_used/` holds the scrapers of dropped sources (state elections, secondary event lists); their paths point to the `not_used/` folders in `data/`
-    - `preprocessing/` cleaning, date parsing, merging the data. `not_used/` holds the set-aside text-rating scripts for the tagesschau archive (event salience, sentiment)
+    - `preprocessing/` cleaning, date parsing, merging the data. `llm_rating/` rates event importance with Claude Haiku through the API and checks the ratings with an LLM judge calibrated on hand-rated events (settings in `config.json`, answers cached in `data/raw/llm_runs/`). `not_used/` holds the set-aside text-rating scripts for the tagesschau archive (event salience, sentiment)
     - `analysis/`    creates dashboard and will be used for the analysis
 - `docs/`
     - `sources.md`   every data source with URL, scrape date, row count.
