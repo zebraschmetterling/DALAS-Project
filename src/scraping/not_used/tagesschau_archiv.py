@@ -11,11 +11,11 @@ Source : https://www.tagesschau.de/archiv?datum=YYYY-MM-DD[&pageIndex=N]
   The scraper asks for the 1st of the month, reads the <title> to see which
   view it got, and then walks pages or days accordingly.
 
-Raw    : data/raw/tagesschau_archiv/YYYY-MM_pN.html  (month view, one file per page)
-         data/raw/tagesschau_archiv/YYYY-MM-DD.html   (day view)
+Raw    : data/raw/not_used/tagesschau_archiv/YYYY-MM_pN.html  (month view, one file per page)
+         data/raw/not_used/tagesschau_archiv/YYYY-MM-DD.html   (day view)
          Existing raw files are reused, so a run can be interrupted and resumed
          and the parser can be re-run offline with --offline.
-Interim: data/interim/tagesschau_archiv.csv, one row per teaser:
+Interim: data/interim/not_used/tagesschau_archiv.csv, one row per teaser:
     datum       YYYY-MM-DD (Europe/Berlin, from data-teaserdate unix timestamp)
     zeit        HH:MM
     ressort     first path segment of the article URL (inland, ausland, wirtschaft, ...)
@@ -26,9 +26,9 @@ Interim: data/interim/tagesschau_archiv.csv, one row per teaser:
     url         absolute article URL (de-duplication key is url + datum + zeit)
 
 Run from the project root:
-    python -m src.scraping.tagesschau_archiv                     # 2013-01 .. current month
-    python -m src.scraping.tagesschau_archiv --from 2020-03 --to 2020-03   # one month, for testing
-    python -m src.scraping.tagesschau_archiv --offline            # re-parse data/raw only
+    python -m src.scraping.not_used.tagesschau_archiv                     # 2013-01 .. current month
+    python -m src.scraping.not_used.tagesschau_archiv --from 2020-03 --to 2020-03   # one month, for testing
+    python -m src.scraping.not_used.tagesschau_archiv --offline            # re-parse data/raw only
 Only needs `requests`; parsing uses the standard library.
 """
 
@@ -44,9 +44,9 @@ from zoneinfo import ZoneInfo
 import requests
 
 BASE = "https://www.tagesschau.de"
-ROOT = Path(__file__).resolve().parents[2]
-RAW_DIR = ROOT / "data" / "raw" / "tagesschau_archiv"
-OUT = ROOT / "data" / "interim" / "tagesschau_archiv.csv"
+ROOT = Path(__file__).resolve().parents[3]
+RAW_DIR = ROOT / "data" / "raw" / "not_used" / "tagesschau_archiv"
+OUT = ROOT / "data" / "interim" / "not_used" / "tagesschau_archiv.csv"
 HEADERS = {"User-Agent": "Mozilla/5.0 (DALAS student project)"}
 TZ = ZoneInfo("Europe/Berlin")
 SLEEP_S = 1.0          # pause between live requests; be polite

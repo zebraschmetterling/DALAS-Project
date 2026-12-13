@@ -8,7 +8,7 @@ Model : oliverguhr/german-sentiment-bert, called directly through `transformers`
         classes positive / negative / neutral). Downloads ~450 MB on first run.
         The `germansentiment` wrapper package is not used: it is incompatible
         with current transformers releases.
-Input : data/interim/tagesschau_archiv.csv (from src.scraping.tagesschau_archiv)
+Input : data/interim/not_used/tagesschau_archiv.csv (from src.scraping.not_used.tagesschau_archiv)
 Output: data/interim/not_used/tagesschau_sentiment.csv, one row per teaser in the chosen range:
     url, datum, zeit, ressort, flag, text, sentiment, p_pos, p_neg, p_neu, tone
     flag       "" for normal news; "wetter" / "markt" / "live" / "podcast" for
@@ -31,7 +31,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
-SRC = ROOT / "data" / "interim" / "tagesschau_archiv.csv"
+SRC = ROOT / "data" / "interim" / "not_used" / "tagesschau_archiv.csv"
 OUT = ROOT / "data" / "interim" / "not_used" / "tagesschau_sentiment.csv"
 MODEL = "oliverguhr/german-sentiment-bert"
 BATCH = 64

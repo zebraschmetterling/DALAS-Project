@@ -22,7 +22,7 @@ and which constituency characteristics go with a high AfD share?
     - `interim/`    one CSV per source; 
     
       `not_used/` holds files of sources that were evaluated and dropped.
-    - `processed/`  the merged and cleaned datasets the analysis and dashboard use
+    - `processed/`  the merged and cleaned datasets the analysis and dashboard use; `not_used/` holds the cleaned tagesschau.de archive (dropped)
 - `src/` 
     - `scraping/`    one module per source, some cleaning and cut-offs already done at this stage to reduce unnecessary data. For some scripts: Set RELOAD flag to False to use already existing data from `data/raw`, setting the flag to True might fetch new data. `not_used/` holds the scrapers of dropped sources (state elections, secondary event lists); their paths point to the `not_used/` folders in `data/`
     - `preprocessing/` cleaning, date parsing, merging the data. `not_used/` holds the set-aside text-rating scripts for the tagesschau archive (event salience, sentiment)
@@ -44,7 +44,7 @@ Serves `dashboard/` locally and opens the landing page in the browser (standard 
 ## Data in the submitted zip
 The submission is limited to 5 MB, so the zip contains the code, the dashboard and the processed datasets in
 `data/processed/`, but not the raw and interim data (about 865 MB, mostly the tagesschau.de article archive) and
-not `data/processed/tagesschau_archiv.csv` (20 MB, not used by the dashboard). The dashboard pages have their data
+not `data/processed/not_used/tagesschau_archiv.csv` (20 MB, not used). The dashboard pages have their data
 built in, so they work without these files; rerunning the scraping and preprocessing scripts needs them.
 
 The full project is on GitHub: https://github.com/zebraschmetterling/DALAS-Project.

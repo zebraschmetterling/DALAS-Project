@@ -8,7 +8,7 @@ Only the search terms come from the LLM (prompt: src/preprocessing/not_used/prom
 Matching and counting are deterministic and follow build_event_salience.py.
 
 Input : data/interim/events_wikipedia_jahr_clean.csv   events
-        data/interim/tagesschau_archiv.csv              teasers (via burst.load: sections
+        data/interim/not_used/tagesschau_archiv.csv              teasers (via burst.load: sections
                                                         inland, ausland, wirtschaft)
         data/raw/not_used/llm_event_terms/<file>.jsonl           LLM answers, one JSON per event:
                                                         event_id, was, wo_wer, typ, begruendung
