@@ -5,7 +5,7 @@ LLM importance rating (1-5) for every event, as a filter for the events
 dashboard.
 
 The rating comes from an LLM (Claude Haiku, run as Claude Code subagents),
-following the fixed prompt src/preprocessing/prompts/event_importance.md:
+following the fixed prompt src/preprocessing/not_used/prompts/event_importance.md:
 "how important was the event for the German public and German politics".
 It is a judgement, not a measurement: it uses the model's knowledge of the
 events (including hindsight) and is not checked by hand.

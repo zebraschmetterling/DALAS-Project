@@ -5,21 +5,18 @@ Rate every event's importance (1-5) with Claude Haiku through the API.
 
 This replaces the first rating of 2026-12-02 (Haiku run as Claude Code
 subagents, data/processed/events_rated.csv), whose exact settings were not
-recorded. Here every event is sent alone, several times ("runs", see
-config.json), with the fixed prompt src/preprocessing/prompts/event_rating_v1.md
-(+ event_scale_v1.md); answers are cached in data/raw/llm_runs/rater.jsonl
-(see llm.py). The rating of an event is the median of its runs; the
-explanation is taken from the first run that gave that median.
+recorded. Every event is sent alone and once, with the fixed prompt
+src/preprocessing/prompts/event_rating_v1.md (+ event_scale_v1.md); answers
+are cached in data/raw/llm_runs/rater.jsonl (see llm.py). Events whose answer
+is missing or invalid keep an empty rating; their count is printed.
 
 Reads : data/processed/events.csv, config.json
-Writes: data/raw/llm_runs/rater.jsonl          (every answer, cache)
-        data/interim/llm_judge/haiku_ratings.csv  event_id, haiku_rating,
-            haiku_explanation, haiku_runs ("3|3|4|3|3"), haiku_agreement
-            (share of runs equal to the median), haiku_valid_runs
+Writes: data/raw/llm_runs/rater.jsonl             (every answer, cache)
+        data/interim/llm_judge/haiku_ratings.csv  event_id, haiku_rating, haiku_explanation
 
 Run from the project root:
     python -m src.preprocessing.llm_rating.rate            # all events
-    python -m src.preprocessing.llm_rating.rate --limit 5  # first 5 events, to test
+    python -m src.preprocessing.llm_rating.rate --limit 5  # first 5 events, to test (no file written)
 """
 
 import argparse
@@ -39,35 +36,6 @@ SCHEMA = {
 }
 
 
-def valid_rating(record):
-    out = record.get("output") or {}
-    rating = out.get("rating")
-    return rating if isinstance(rating, int) and 1 <= rating <= 5 else None
-
-
-def summarise(records, runs_per_event):
-    """One row per event from all its runs."""
-    by_event = {}
-    for record in records:
-        by_event.setdefault(record["event_id"], []).append(record)
-    rows = []
-    for event_id, recs in by_event.items():
-        recs = sorted(recs, key=lambda r: r["run"])[:runs_per_event]
-        ratings = [valid_rating(r) for r in recs]
-        median = llm.median_rating(ratings)
-        valid = [r for r in ratings if r is not None]
-        explanation = next((r["output"]["explanation"] for r, v in zip(recs, ratings) if v == median), None)
-        rows.append({
-            "event_id": event_id,
-            "haiku_rating": median,
-            "haiku_explanation": explanation,
-            "haiku_runs": "|".join("" if v is None else str(v) for v in ratings),
-            "haiku_agreement": round(sum(v == median for v in valid) / len(valid), 3) if valid else None,
-            "haiku_valid_runs": len(valid),
-        })
-    return pd.DataFrame(rows).sort_values("event_id")
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, help="only the first N events (test run)")
@@ -81,17 +49,24 @@ def main():
     if args.limit:
         events = events.head(args.limit)
 
-    jobs = [{"user": llm.event_text(row), "meta": {"event_id": int(row["event_id"]), "run": run}}
-            for _, row in events.iterrows() for run in range(settings["runs"])]
+    jobs = [{"user": llm.event_text(row), "meta": {"event_id": int(row["event_id"])}}
+            for _, row in events.iterrows()]
     records = llm.run_calls("rater", settings, system, jobs, SCHEMA, config["concurrency"])
 
-    table = summarise(records, settings["runs"])
-    missing = table["haiku_rating"].isna().sum()
-    print(f"events rated: {len(table) - missing} of {len(events)}, without valid answer: {missing}")
-    print(f"all runs agree: {(table['haiku_agreement'] == 1).mean():.1%} of events")
+    table = pd.DataFrame([{
+        "event_id": r["event_id"],
+        "haiku_rating": llm.valid_rating(r),
+        "haiku_explanation": (r.get("output") or {}).get("explanation"),
+    } for r in records]).sort_values("event_id")
+    table["haiku_rating"] = table["haiku_rating"].astype("Int64")
+
+    missing = table["haiku_rating"].isna().sum() + len(events) - len(table)
+    print(f"events rated: {table['haiku_rating'].notna().sum()} of {len(events)}, without valid answer: {missing}")
     print(table["haiku_rating"].value_counts().sort_index().to_string())
 
-    if not args.limit:
+    if args.limit:
+        print(table.to_string(index=False))
+    else:
         llm.JUDGE_DIR.mkdir(parents=True, exist_ok=True)
         out = llm.JUDGE_DIR / "haiku_ratings.csv"
         table.to_csv(out, index=False)

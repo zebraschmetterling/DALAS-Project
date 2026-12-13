@@ -6,30 +6,34 @@ LLM judge: a second, different model checks the Haiku importance ratings.
 For one event and a proposed rating, the judge (config.json "judge", prompt
 src/preprocessing/prompts/event_judge_v1.md + event_scale_v1.md) answers
 verdict ("confirm" / "correct"), its own rating and a one-sentence reason.
-Every item is judged `runs` times; the judge rating is the median of the runs
-and the verdict is "confirm" if that median equals the proposed rating.
-Answers are cached in data/raw/llm_runs/judge.jsonl (see llm.py).
+Every item is judged once (a cost decision); the verdict used is "confirm" if
+the judge's rating equals the proposed rating. Answers are cached in
+data/raw/llm_runs/judge.jsonl (see llm.py).
 
 Two modes:
 
-  eval --split calibration|test
+  eval --split calibration|test|holdout
       Judge the hand-rated events of one split against the agreed human rating
-      (data/raw/human_ratings/gold.csv). Every event is judged twice:
+      (data/raw/human_ratings/gold.csv).
+      calibration, test: every event is judged twice,
         proposal_type = haiku      the Haiku API rating (right or wrong as it is)
         proposal_type = synthetic  a rating known to be wrong: the gold rating
                                    moved by -2, -1, +1 or +2 (fixed seed, kept
                                    within 1-5), to test whether the judge catches
                                    and fixes wrong ratings
+      holdout: only the Haiku rating (random events, real rating distribution);
+        this is the score reported before the judge rates all events.
       Writes data/interim/llm_judge/judge_eval_<split>.csv.
-      The test split is meant to be run once, after the prompt is final.
+      Calibration may be run as often as needed while the prompt is tuned;
+      test and holdout are run once, after the prompt is final.
 
   all
       Judge the Haiku rating of every event. If the judge disagrees, the event
       is flagged and the judge's rating is used; the Haiku rating is kept
       (decision 2026-12-13). Writes data/processed/events_judged.csv =
       events.csv + old_rating (first rating, 2026-12-02), haiku_rating,
-      haiku_explanation, haiku_agreement, judge_rating, judge_reason,
-      judge_agreement, flagged, rating (final), rating_source.
+      haiku_explanation, judge_rating, judge_reason, flagged, rating (final),
+      rating_source.
 
 With "use_examples": true in config.json, the calibration events of gold.csv
 are added to the prompt as examples with their human rating (few-shot). They
@@ -43,6 +47,7 @@ Reads : config.json, data/processed/events.csv, data/processed/events_rated.csv,
 Run from the project root:
     python -m src.preprocessing.llm_rating.judge eval --split calibration
     python -m src.preprocessing.llm_rating.judge eval --split test
+    python -m src.preprocessing.llm_rating.judge eval --split holdout
     python -m src.preprocessing.llm_rating.judge all
 """
 
@@ -96,29 +101,19 @@ def judge_items(items, events, config):
     jobs = []
     for _, item in items.iterrows():
         user = llm.event_text(events.loc[item["event_id"]]) + f"\nProposed rating: {int(item['proposed'])}"
-        for run in range(settings["runs"]):
-            jobs.append({"user": user, "meta": {"event_id": int(item["event_id"]),
-                                                "proposed": int(item["proposed"]), "run": run}})
+        jobs.append({"user": user, "meta": {"event_id": int(item["event_id"]), "proposed": int(item["proposed"])}})
     records = llm.run_calls("judge", settings, system, jobs, SCHEMA, config["concurrency"])
-
-    by_item = {}
-    for r in records:
-        by_item.setdefault((r["event_id"], r["proposed"]), []).append(r)
+    by_item = {(r["event_id"], r["proposed"]): r for r in records}
 
     rows = []
     for _, item in items.iterrows():
-        recs = sorted(by_item.get((int(item["event_id"]), int(item["proposed"])), []), key=lambda r: r["run"])
-        ratings = [(r.get("output") or {}).get("rating") for r in recs]
-        ratings = [x if isinstance(x, int) and 1 <= x <= 5 else None for x in ratings]
-        median = llm.median_rating(ratings)
-        valid = [x for x in ratings if x is not None]
-        reason = next((r["output"]["reason"] for r, x in zip(recs, ratings) if x == median), None)
+        record = by_item.get((int(item["event_id"]), int(item["proposed"])))
+        rating = llm.valid_rating(record)
         rows.append({
-            "judge_rating": median,
-            "judge_verdict": None if median is None else ("confirm" if median == item["proposed"] else "correct"),
-            "judge_runs": "|".join("" if x is None else str(x) for x in ratings),
-            "judge_agreement": round(sum(x == median for x in valid) / len(valid), 3) if valid else None,
-            "judge_reason": reason,
+            "judge_rating": rating,
+            "judge_verdict": None if rating is None else ("confirm" if rating == item["proposed"] else "correct"),
+            "judge_verdict_stated": (record.get("output") or {}).get("verdict") if record else None,
+            "judge_reason": (record.get("output") or {}).get("reason") if record else None,
         })
     return pd.concat([items.reset_index(drop=True), pd.DataFrame(rows)], axis=1)
 
@@ -136,16 +131,19 @@ def run_eval(split, config, events):
         gold_rating = int(g["rating"])
         items.append({"event_id": g["event_id"], "gold": gold_rating, "proposal_type": "haiku",
                       "proposed": int(haiku.loc[g["event_id"], "haiku_rating"])})
-        items.append({"event_id": g["event_id"], "gold": gold_rating, "proposal_type": "synthetic",
-                      "proposed": synthetic_wrong(gold_rating, rng)})
+        if split != "holdout":
+            items.append({"event_id": g["event_id"], "gold": gold_rating, "proposal_type": "synthetic",
+                          "proposed": synthetic_wrong(gold_rating, rng)})
     result = judge_items(pd.DataFrame(items), events, config)
 
     out = llm.JUDGE_DIR / f"judge_eval_{split}.csv"
     result.to_csv(out, index=False)
     right = result["proposed"] == result["gold"]
     print(f"{split}: {len(gold)} events, {len(result)} items")
-    print(f"  right proposals confirmed: {(result.loc[right, 'judge_verdict'] == 'confirm').mean():.1%} (n={right.sum()})")
-    print(f"  wrong proposals caught:    {(result.loc[~right, 'judge_verdict'] == 'correct').mean():.1%} (n={(~right).sum()})")
+    if right.any():
+        print(f"  right proposals confirmed: {(result.loc[right, 'judge_verdict'] == 'confirm').mean():.1%} (n={right.sum()})")
+    if (~right).any():
+        print(f"  wrong proposals caught:    {(result.loc[~right, 'judge_verdict'] == 'correct').mean():.1%} (n={(~right).sum()})")
     print(f"  judge rating = gold:       {(result['judge_rating'] == result['gold']).mean():.1%}")
     print(f"Wrote {out}")
 
@@ -159,8 +157,8 @@ def run_all(config, events):
     old = pd.read_csv(llm.OLD_RATINGS_PATH)[["event_id", "rating"]].rename(columns={"rating": "old_rating"})
     out = (events.reset_index(drop=True)
            .merge(old, on="event_id", how="left")
-           .merge(haiku[["event_id", "haiku_rating", "haiku_explanation", "haiku_agreement"]], on="event_id", how="left")
-           .merge(judged[["event_id", "judge_rating", "judge_reason", "judge_agreement"]], on="event_id", how="left"))
+           .merge(haiku[["event_id", "haiku_rating", "haiku_explanation"]], on="event_id", how="left")
+           .merge(judged[["event_id", "judge_rating", "judge_reason"]], on="event_id", how="left"))
     for col in ["old_rating", "haiku_rating", "judge_rating"]:
         out[col] = out[col].astype("Int64")
     out["flagged"] = out["judge_rating"].notna() & (out["judge_rating"] != out["haiku_rating"])
@@ -180,7 +178,7 @@ def run_all(config, events):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["eval", "all"])
-    parser.add_argument("--split", choices=["calibration", "test"], default="calibration")
+    parser.add_argument("--split", choices=["calibration", "test", "holdout"], default="calibration")
     args = parser.parse_args()
 
     config = llm.load_config()
