@@ -8,3 +8,4 @@ reports/**/*.out
 reports/**/*.synctex.gz
 .idea
 .venv/
+data/raw/tagesschau_archiv/

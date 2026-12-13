@@ -1,7 +1,7 @@
 # Project rules
 
 Course project for DALAS. Two students, graded on code, a dashboard, and a written report.
-Read `README.md` for the layout, `docs/data_model.md` for the target tables, `docs/decisions.md` for choices already made.
+Read `README.md` for the layout, `docs/decisions.md` for choices already made.
 
 ## Code
 - Keep code as simple as possible. Prefer plain pandas and the standard library over clever abstractions.

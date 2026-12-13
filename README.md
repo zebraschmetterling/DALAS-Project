@@ -12,9 +12,8 @@ parts of the dataset.
 
 1.  Which international and national events had a measurable effect on the AfD’s polling, and how
 does that effect compare across parties?
-2. How has the profile of AfD voters changed over the four federal elections 2013–2025 and the state
-elections since 2013, by age, gender and education, and which constituency characteristics go with a high AfD
-share?
+2. How has the profile of AfD voters changed over the four federal elections 2013–2025, by age and gender,
+and which constituency characteristics go with a high AfD share?
 
 
 ## Layout
