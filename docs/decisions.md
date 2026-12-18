@@ -214,3 +214,7 @@ Every preprocessing or modelling choice, with the reason, so it can be defended 
 - Test split: each event is judged with its Haiku rating and with a rating known to be wrong (gold ±1 or ±2, fixed seed), so that catching wrong ratings can be measured even if Haiku makes few mistakes.
 - Holdout: 100 further random events (real rating distribution), rated by hand and judged once after the prompt is final, before the judge rates all events. Its score is the one reported.
 - Exception to "no hand-entered data": the human ratings in data/raw/human_ratings/ are typed in by hand. They only calibrate and evaluate the judge; no final rating comes from them. Using our own ratings as final ratings would need a separate, explicit decision.
+
+
+## 2026-12-16
+- Holdout of 100 random events dropped for now (not enough time to rate them by hand before the deadline). The split stays 20 calibration / 40 test. The prompt is tuned on calibration only; the test split is scored once, after the prompt is final, and its score is the one reported. Limitation: the 60 events are stratified (many 4s and 5s), so the test score does not show how the judge does on the real rating distribution (mostly 1-2). sample.csv and holdout_sheet.csv still contain the 100 holdout events; they are not used.

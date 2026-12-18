@@ -7,8 +7,8 @@
 |---|---|
 | Data (results, structural data, age/gender, polls, events) | done, processed tables in `data/processed/` |
 | D2 dashboards (4 pages) | done |
-| Q1 events → AfD polls | dashboard only. Event importance: new API rating + judge pipeline built, **human ratings 0/60 (Jan) and 0/60 (Rebecca)**, holdout (100 events) not started, `llm_judge_metrics.json` empty. **No effect analysis yet** |
-| Q2 constituency profile → AfD share | descriptive dashboards only. **The DR + clustering analysis has not been started** |
+| Q1 events → AfD polls | dashboard only. Event importance: new API rating + judge pipeline built, **human ratings 60/60 (Jan) and 60/60 (Rebecca, 18.12)**, holdout (100 events) dropped for now (2026-12-16), `llm_judge_metrics.json` empty. **No effect analysis yet** |
+| Q2 constituency profile → AfD share | **Main focus (2026-12-16).** Session with Rebecca **Fri 18.12, 16:00**: finish PCA + clustering |
 | Visual report, technical report | not started (`reports/d3_final/`, `reports/technical_report/` are empty) |
 
 ## Q2 plan: dimensionality reduction → clustering → AfD share
@@ -35,7 +35,7 @@ Idea: 299 constituencies × structural variables → PCA → cluster in PC space
 - Correlation, not causation.
 
 ## Q1: scope decision needed
-Still open: 2 × 60 human ratings, 100 holdout ratings, judge evaluation, and the actual "effect of events on polls" analysis (event-window / before-after comparison). That's a lot for ~2.5 weeks with the holidays. **Ask the prof** whether a reduced Q1 is acceptable (e.g. the event-window analysis for importance 4–5 only, with the LLM rating described as a method, without full judge calibration).
+Still open: gold.csv, judge evaluation, and the actual "effect of events on polls" analysis (event-window / before-after comparison). That's a lot for ~2.5 weeks with the holidays. **Ask the prof** whether a reduced Q1 is acceptable (e.g. the event-window analysis for importance 4–5 only, with the LLM rating described as a method, without full judge calibration).
 
 ## Q1 method: event study (draft)
 1. Pick events **before** looking at the polls (e.g. importance 4–5).
