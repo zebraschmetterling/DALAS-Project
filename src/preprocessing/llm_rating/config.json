@@ -14,12 +14,11 @@
     "use_examples": false,
     "price_per_mtok": {"input": 2.00, "cache_write": 2.50, "cache_read": 0.10, "output": 10.00}
   },
-  "scale": "src/preprocessing/prompts/event_scale_v1.md",
+  "scale": "src/preprocessing/prompts/event_scale_v3.md",
   "sample": {
     "seed": 2026,
     "per_level": 12,
-    "calibration_share": 0.34,
-    "holdout_size": 100
+    "calibration_share": 0.34
   },
   "synthetic_seed": 7,
   "concurrency": 8

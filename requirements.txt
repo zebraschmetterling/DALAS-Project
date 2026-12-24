@@ -12,3 +12,4 @@ geopandas
 deep-translator
 anthropic
 scikit-learn
+matplotlib

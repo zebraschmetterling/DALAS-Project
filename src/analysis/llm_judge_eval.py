@@ -10,13 +10,13 @@ Numbers for the check of the LLM importance ratings (visual and technical report
    well any model can agree with "the humans".
 2. Raters vs the agreed human rating (gold): first Haiku rating (Claude Code
    subagents, 2026-12-02), Haiku API rating (median of runs), each rater alone.
-3. Judge per split (judge_eval_<split>.csv; calibration, test, holdout):
+3. Judge per split (judge_eval_<split>.csv; calibration, test):
    share of right proposals it confirms, share of wrong proposals it catches,
    share of caught ones it fixes to the gold rating, kappa of its own rating
-   vs gold; separately for Haiku and synthetic proposals. The holdout numbers
-   are the ones reported before the judge rates all events.
+   vs gold; separately for Haiku and synthetic proposals. The test numbers
+   are the ones reported.
 
-Reads : data/raw/human_ratings/{jan,rebecca}[_holdout].csv, gold.csv, data/interim/llm_judge/
+Reads : data/raw/human_ratings/{jan,rebecca}.csv, gold.csv, data/interim/llm_judge/
         {sample,haiku_ratings,judge_eval_<split>}.csv, data/processed/events_rated.csv
 Writes: data/processed/llm_judge_metrics.json
 Run from the project root (parts whose inputs do not exist yet are skipped):
@@ -60,10 +60,9 @@ def judge_scores(df):
 
 
 def rater_ratings(name):
-    """One rater's ratings from <name>.csv and <name>_holdout.csv (whichever exist)."""
-    paths = [HUMAN / f"{name}.csv", HUMAN / f"{name}_holdout.csv"]
-    frames = [pd.read_csv(p)[["event_id", "rating"]] for p in paths if p.exists()]
-    return pd.concat(frames) if frames else None
+    """One rater's ratings from <name>.csv, or None if the file does not exist."""
+    path = HUMAN / f"{name}.csv"
+    return pd.read_csv(path)[["event_id", "rating"]] if path.exists() else None
 
 
 def main():
@@ -92,7 +91,7 @@ def main():
                 vs[name] = agreement(r["rating"], r["gold"])
         metrics["vs_gold"] = vs
 
-    for split in ["calibration", "test", "holdout"]:
+    for split in ["calibration", "test"]:
         path = JUDGE / f"judge_eval_{split}.csv"
         if path.exists():
             df = pd.read_csv(path).dropna(subset=["judge_rating"])

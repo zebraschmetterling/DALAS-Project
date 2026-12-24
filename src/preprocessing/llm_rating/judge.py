@@ -12,20 +12,20 @@ data/raw/llm_runs/judge.jsonl (see llm.py).
 
 Two modes:
 
-  eval --split calibration|test|holdout
+  eval --split calibration|test
       Judge the hand-rated events of one split against the agreed human rating
-      (data/raw/human_ratings/gold.csv).
-      calibration, test: every event is judged twice,
+      (data/raw/human_ratings/gold.csv, with the reviewed ratings of
+      gold_revisions.csv applied; see load_gold).
+      Every event is judged twice,
         proposal_type = haiku      the Haiku API rating (right or wrong as it is)
         proposal_type = synthetic  a rating known to be wrong: the gold rating
                                    moved by -2, -1, +1 or +2 (fixed seed, kept
                                    within 1-5), to test whether the judge catches
                                    and fixes wrong ratings
-      holdout: only the Haiku rating (random events, real rating distribution);
-        this is the score reported before the judge rates all events.
       Writes data/interim/llm_judge/judge_eval_<split>.csv.
       Calibration may be run as often as needed while the prompt is tuned;
-      test and holdout are run once, after the prompt is final.
+      test is run once, after the prompt is final; its score is the one
+      reported before the judge rates all events.
 
   all
       Judge the Haiku rating of every event. If the judge disagrees, the event
@@ -41,13 +41,12 @@ must then not be used to evaluate the judge (eval --split calibration would
 be optimistic; the script warns).
 
 Reads : config.json, data/processed/events.csv, data/processed/events_rated.csv,
-        data/interim/llm_judge/haiku_ratings.csv (rate.py),
+        data/interim/llm_judge/haiku_ratings.csv (notebooks/04_llm_rating.ipynb),
         data/interim/llm_judge/sample.csv (sample.py),
         data/raw/human_ratings/gold.csv
 Run from the project root:
     python -m src.preprocessing.llm_rating.judge eval --split calibration
     python -m src.preprocessing.llm_rating.judge eval --split test
-    python -m src.preprocessing.llm_rating.judge eval --split holdout
     python -m src.preprocessing.llm_rating.judge all
 """
 
@@ -71,7 +70,13 @@ SCHEMA = {
 
 
 def load_gold():
+    """gold.csv with the reviewed ratings of gold_revisions.csv applied (if it exists).
+    gold.csv itself is never changed; the old rating stays in gold_revisions.csv."""
     gold = pd.read_csv(llm.HUMAN_DIR / "gold.csv")
+    revisions_path = llm.HUMAN_DIR / "gold_revisions.csv"
+    if revisions_path.exists():
+        revised = pd.read_csv(revisions_path).set_index("event_id")["new_rating"]
+        gold["rating"] = gold["event_id"].map(revised).fillna(gold["rating"]).astype(int)
     sample = pd.read_csv(llm.JUDGE_DIR / "sample.csv")
     return gold.merge(sample[["event_id", "split"]], on="event_id", how="left")
 
@@ -131,9 +136,8 @@ def run_eval(split, config, events):
         gold_rating = int(g["rating"])
         items.append({"event_id": g["event_id"], "gold": gold_rating, "proposal_type": "haiku",
                       "proposed": int(haiku.loc[g["event_id"], "haiku_rating"])})
-        if split != "holdout":
-            items.append({"event_id": g["event_id"], "gold": gold_rating, "proposal_type": "synthetic",
-                          "proposed": synthetic_wrong(gold_rating, rng)})
+        items.append({"event_id": g["event_id"], "gold": gold_rating, "proposal_type": "synthetic",
+                      "proposed": synthetic_wrong(gold_rating, rng)})
     result = judge_items(pd.DataFrame(items), events, config)
 
     out = llm.JUDGE_DIR / f"judge_eval_{split}.csv"
@@ -178,7 +182,7 @@ def run_all(config, events):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["eval", "all"])
-    parser.add_argument("--split", choices=["calibration", "test", "holdout"], default="calibration")
+    parser.add_argument("--split", choices=["calibration", "test"], default="calibration")
     args = parser.parse_args()
 
     config = llm.load_config()

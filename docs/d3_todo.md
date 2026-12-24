@@ -8,7 +8,7 @@
 | Data (results, structural data, age/gender, polls, events) | done, processed tables in `data/processed/` |
 | D2 dashboards (4 pages) | done |
 | Q1 events → AfD polls | dashboard only. Event importance: new API rating + judge pipeline built, **human ratings 60/60 (Jan) and 60/60 (Rebecca, 18.12)**, holdout (100 events) dropped for now (2026-12-16), `llm_judge_metrics.json` empty. **No effect analysis yet** |
-| Q2 constituency profile → AfD share | **Main focus (2026-12-16).** Session with Rebecca **Fri 18.12, 16:00**: finish PCA + clustering |
+| Q2 constituency profile → AfD share | **Main focus (2026-12-16).** Session with Rebecca Fri 18.12: K-Means done (urban/rural after merging city constituencies, see report plan below). **Next meeting with Rebecca: Tue 22.12, 12:00** |
 | Visual report, technical report | not started (`reports/d3_final/`, `reports/technical_report/` are empty) |
 
 ## Q2 plan: dimensionality reduction → clustering → AfD share
@@ -30,9 +30,25 @@ Idea: 299 constituencies × structural variables → PCA → cluster in PC space
 - **East/West:** leave it out of the features and check afterwards whether the clusters reproduce it, or put it in? East/West is the strongest known AfD factor, so it will probably dominate. Also check whether the clusters explain anything *within* East and *within* West.
 - **Correlated variables** (income ↔ GDP, unemployment ↔ SGB II): PCA handles them, but they give that topic extra weight.
 
+### Report plan: structural data (agreed 18.12)
+- General story: clustering of the structural data, then compare the clusters and their AfD share.
+    - How? Comparison between clustering with PCA and clustering without PCA.
+        - Our finding: PCA doesn't find better clusters, it just finds the same clusters with fewer dimensions.
+        - Show:
+            - Our clustering moves from metropolitan/rest to urban/rural when we merge the city constituencies.
+                - Mention that the silhouette score dropped with the merge (K-Means k = 2, no PCA: 0.367 → 0.319; PCA: 0.421 → 0.373), but we prefer the new clusters. Possible reason for the drop: before merging, a city's constituencies were near-identical points (zero distance to each other), which made the clusters look tighter than they are.
+            - Result without PCA and the silhouette scores across different k.
+            - Result with PCA and the silhouette scores across different k.
+                - Show the explained variance.
+                - Show that PCA doesn't actually improve the silhouette score, and explain why: the higher score with PCA is measured in fewer dimensions; the same clusters (ARI = 1) measured on all 14 features give the same score (see `notebooks/01_kmeans.ipynb`, Step 11).
+                - Don't show plots of with-PCA silhouette vs. without-PCA silhouette, because that makes the reader think PCA is better, though that's not true.
+- Optional: explain why we chose K-Means instead of GMM or DBSCAN (`notebooks/02_gmm.ipynb`, `03_dbscan.ipynb`; e.g. DBSCAN only finds one dense cloud plus outliers).
+
 ### Limits to state in the report
 - **Ecological fallacy:** constituency-level results ("AfD is low in rich urban constituencies") don't tell us how *individuals* vote.
 - Correlation, not causation.
+- **LLM rating, judge leniency (noted 24.12):** both Haiku and Sonnet rate about one level higher than our gold rating. LLM judges are reported to be lenient (to rate too high); *find and cite a source before using this*.
+- **LLM rating, human gold is not ground truth (noted 24.12):** we rated events from up to 13 years ago (2013 onwards) without researching how much media coverage or political effect they had at the time; our ratings rely on memory and today's view, so the gold rating is itself uncertain (our own agreement: kappa 0.835).
 
 ## Q1: scope decision needed
 Still open: gold.csv, judge evaluation, and the actual "effect of events on polls" analysis (event-window / before-after comparison). That's a lot for ~2.5 weeks with the holidays. **Ask the prof** whether a reduced Q1 is acceptable (e.g. the event-window analysis for importance 4–5 only, with the LLM rating described as a method, without full judge calibration).
