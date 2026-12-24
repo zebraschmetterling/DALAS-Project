@@ -1,0 +1,300 @@
+Constituency number,Constituency,unit,cluster_no_pca,cluster_pca,cluster_units_no_pca,cluster_units_pca,cluster_name
+1,Flensburg – Schleswig,Flensburg – Schleswig,0,0,1,0,rural
+2,Nordfriesland – Dithmarschen Nord,Nordfriesland – Dithmarschen Nord,0,0,1,0,rural
+3,Steinburg – Dithmarschen Süd,Steinburg – Dithmarschen Süd,0,0,1,0,rural
+4,Rendsburg-Eckernförde,Rendsburg-Eckernförde,0,0,1,0,rural
+5,Kiel,Kiel,1,1,0,1,urban
+6,Plön – Neumünster,Plön – Neumünster,0,0,1,0,rural
+7,Pinneberg,Pinneberg,0,0,1,0,rural
+8,Segeberg – Stormarn-Mitte,Segeberg – Stormarn-Mitte,0,0,1,0,rural
+9,Ostholstein – Stormarn-Nord,Ostholstein – Stormarn-Nord,0,0,1,0,rural
+10,Herzogtum Lauenburg – Stormarn-Süd,Herzogtum Lauenburg – Stormarn-Süd,0,0,1,0,rural
+11,Lübeck,Lübeck,1,1,0,1,urban
+12,Schwerin – Ludwigslust-Parchim I – Nordwestmecklenburg I,Schwerin – Ludwigslust-Parchim I – Nordwestmecklenburg I,0,0,1,0,rural
+13,Ludwigslust-Parchim II – Nordwestmecklenburg II – Landkreis Rostock I,Ludwigslust-Parchim II – Nordwestmecklenburg II – Landkreis Rostock I,0,0,1,0,rural
+14,Rostock – Landkreis Rostock II,Rostock – Landkreis Rostock II,0,0,1,0,rural
+15,Vorpommern-Rügen – Vorpommern-Greifswald I,Vorpommern-Rügen – Vorpommern-Greifswald I,0,0,1,0,rural
+16,Mecklenburgische Seenplatte I – Vorpommern-Greifswald II,Mecklenburgische Seenplatte I – Vorpommern-Greifswald II,0,0,1,0,rural
+17,Mecklenburgische Seenplatte II – Landkreis Rostock III,Mecklenburgische Seenplatte II – Landkreis Rostock III,0,0,1,0,rural
+18,Hamburg-Mitte,Die Stadt Hamburg bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Hamburg insgesamt ausgewiesen.,1,1,0,1,urban
+19,Hamburg-Altona,Die Stadt Hamburg bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Hamburg insgesamt ausgewiesen.,1,1,0,1,urban
+20,Hamburg-Eimsbüttel,Die Stadt Hamburg bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Hamburg insgesamt ausgewiesen.,1,1,0,1,urban
+21,Hamburg-Nord,Die Stadt Hamburg bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Hamburg insgesamt ausgewiesen.,1,1,0,1,urban
+22,Hamburg-Wandsbek,Die Stadt Hamburg bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Hamburg insgesamt ausgewiesen.,1,1,0,1,urban
+23,Hamburg-Bergedorf – Harburg,Die Stadt Hamburg bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Hamburg insgesamt ausgewiesen.,1,1,0,1,urban
+24,Aurich – Emden,Aurich – Emden,0,0,1,0,rural
+25,Unterems,Unterems,0,0,1,0,rural
+26,Friesland – Wilhelmshaven – Wittmund,Friesland – Wilhelmshaven – Wittmund,0,0,1,0,rural
+27,Oldenburg – Ammerland,Oldenburg – Ammerland,0,0,0,1,urban
+28,Delmenhorst – Wesermarsch – Oldenburg-Land,Delmenhorst – Wesermarsch – Oldenburg-Land,0,0,1,0,rural
+29,Cuxhaven – Stade II,Cuxhaven – Stade II,0,0,1,0,rural
+30,Stade I – Rotenburg II,Stade I – Rotenburg II,0,0,1,0,rural
+31,Mittelems,Mittelems,0,0,1,0,rural
+32,Cloppenburg – Vechta,Cloppenburg – Vechta,0,0,1,0,rural
+33,Diepholz – Nienburg I,Diepholz – Nienburg I,0,0,1,0,rural
+34,Osterholz – Verden,Osterholz – Verden,0,0,1,0,rural
+35,Rotenburg I – Heidekreis,Rotenburg I – Heidekreis,0,0,1,0,rural
+36,Harburg,Harburg,0,0,1,0,rural
+37,Lüchow-Dannenberg – Lüneburg,Lüchow-Dannenberg – Lüneburg,0,0,1,0,rural
+38,Osnabrück-Land,Osnabrück-Land,0,0,1,0,rural
+39,Stadt Osnabrück,Stadt Osnabrück,1,1,0,1,urban
+40,Nienburg II – Schaumburg,Nienburg II – Schaumburg,0,0,1,0,rural
+41,Stadt Hannover I,Die Stadt Hannover bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Hannover insgesamt ausgewiesen.,1,1,0,1,urban
+42,Stadt Hannover II,Die Stadt Hannover bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Hannover insgesamt ausgewiesen.,1,1,0,1,urban
+43,Hannover-Land I,"Die Werte in den Spalten 21 bis 48 gelten für die komplette Region Hannover, daher sind in den Wahlkreisen 41 bis 43 und 47 die gleichen Werte ausgewiesen.",0,0,1,0,rural
+44,Celle – Uelzen,Celle – Uelzen,0,0,1,0,rural
+45,Gifhorn – Peine,Gifhorn – Peine,0,0,1,0,rural
+46,Hameln-Pyrmont – Holzminden,Hameln-Pyrmont – Holzminden,0,0,1,0,rural
+47,Hannover-Land II,"Die Werte in den Spalten 21 bis 48 gelten für die komplette Region Hannover, daher sind in den Wahlkreisen 41 bis 43 und 47 die gleichen Werte ausgewiesen.",0,0,1,0,rural
+48,Hildesheim,Hildesheim,0,0,1,0,rural
+49,Salzgitter – Wolfenbüttel,Salzgitter – Wolfenbüttel,0,0,1,0,rural
+50,Braunschweig,Braunschweig,1,1,0,1,urban
+51,Helmstedt – Wolfsburg,Helmstedt – Wolfsburg,0,0,1,0,rural
+52,Goslar – Northeim – Göttingen II,Goslar – Northeim – Göttingen II,0,0,1,0,rural
+53,Göttingen I,Göttingen I,0,0,0,1,urban
+54,Bremen I,Bremen I,1,1,0,1,urban
+55,Bremen II – Bremerhaven,Bremen II – Bremerhaven,1,1,0,1,urban
+56,Prignitz – Ostprignitz-Ruppin – Havelland I,Prignitz – Ostprignitz-Ruppin – Havelland I,0,0,1,0,rural
+57,Uckermark – Barnim I,Uckermark – Barnim I,0,0,1,0,rural
+58,Oberhavel – Havelland II,Oberhavel – Havelland II,0,0,1,0,rural
+59,Märkisch-Oderland – Barnim II,Märkisch-Oderland – Barnim II,0,0,1,0,rural
+60,Brandenburg an der Havel – Potsdam-Mittelmark I – Havelland III – Teltow-Fläming I,Brandenburg an der Havel – Potsdam-Mittelmark I – Havelland III – Teltow-Fläming I,0,0,1,0,rural
+61,Potsdam – Potsdam-Mittelmark II – Teltow-Fläming II,Potsdam – Potsdam-Mittelmark II – Teltow-Fläming II,0,0,1,0,rural
+62,Dahme-Spreewald – Teltow-Fläming III,Dahme-Spreewald – Teltow-Fläming III,0,0,1,0,rural
+63,Frankfurt (Oder) – Oder-Spree,Frankfurt (Oder) – Oder-Spree,0,0,1,0,rural
+64,Cottbus – Spree-Neiße,Cottbus – Spree-Neiße,0,0,1,0,rural
+65,Elbe-Elster – Oberspreewald-Lausitz,Elbe-Elster – Oberspreewald-Lausitz,0,0,1,0,rural
+66,Altmark – Jerichower Land,Altmark – Jerichower Land,0,0,1,0,rural
+67,Börde – Salzlandkreis,Börde – Salzlandkreis,0,0,1,0,rural
+68,Harz,Harz,0,0,1,0,rural
+69,Magdeburg,Magdeburg,0,0,0,1,urban
+70,Anhalt – Dessau – Wittenberg,Anhalt – Dessau – Wittenberg,0,0,1,0,rural
+71,Halle,Halle,1,1,0,1,urban
+72,Burgenland – Saalekreis,Burgenland – Saalekreis,0,0,1,0,rural
+73,Mansfeld,Mansfeld,0,0,1,0,rural
+74,Berlin-Mitte,"Die Stadt Berlin bildet mehrere Wahlkreise. In den Spalten 1, 7 bis 14 und 17 bis 48 sind die Werte für Berlin insgesamt ausgewiesen.",1,1,0,1,urban
+75,Berlin-Pankow,"Die Stadt Berlin bildet mehrere Wahlkreise. In den Spalten 1, 7 bis 14 und 17 bis 48 sind die Werte für Berlin insgesamt ausgewiesen.",1,1,0,1,urban
+76,Berlin-Reinickendorf,"Die Stadt Berlin bildet mehrere Wahlkreise. In den Spalten 1, 7 bis 14 und 17 bis 48 sind die Werte für Berlin insgesamt ausgewiesen.",1,1,0,1,urban
+77,Berlin-Spandau – Charlottenburg Nord,"Die Stadt Berlin bildet mehrere Wahlkreise. In den Spalten 1, 7 bis 14 und 17 bis 48 sind die Werte für Berlin insgesamt ausgewiesen.",1,1,0,1,urban
+78,Berlin-Steglitz-Zehlendorf,"Die Stadt Berlin bildet mehrere Wahlkreise. In den Spalten 1, 7 bis 14 und 17 bis 48 sind die Werte für Berlin insgesamt ausgewiesen.",1,1,0,1,urban
+79,Berlin-Charlottenburg-Wilmersdorf,"Die Stadt Berlin bildet mehrere Wahlkreise. In den Spalten 1, 7 bis 14 und 17 bis 48 sind die Werte für Berlin insgesamt ausgewiesen.",1,1,0,1,urban
+80,Berlin-Tempelhof-Schöneberg,"Die Stadt Berlin bildet mehrere Wahlkreise. In den Spalten 1, 7 bis 14 und 17 bis 48 sind die Werte für Berlin insgesamt ausgewiesen.",1,1,0,1,urban
+81,Berlin-Neukölln,"Die Stadt Berlin bildet mehrere Wahlkreise. In den Spalten 1, 7 bis 14 und 17 bis 48 sind die Werte für Berlin insgesamt ausgewiesen.",1,1,0,1,urban
+82,Berlin-Friedrichshain-Kreuzberg – Prenzlauer Berg Ost,"Die Stadt Berlin bildet mehrere Wahlkreise. In den Spalten 1, 7 bis 14 und 17 bis 48 sind die Werte für Berlin insgesamt ausgewiesen.",1,1,0,1,urban
+83,Berlin-Treptow-Köpenick,"Die Stadt Berlin bildet mehrere Wahlkreise. In den Spalten 1, 7 bis 14 und 17 bis 48 sind die Werte für Berlin insgesamt ausgewiesen.",1,1,0,1,urban
+84,Berlin-Marzahn-Hellersdorf,"Die Stadt Berlin bildet mehrere Wahlkreise. In den Spalten 1, 7 bis 14 und 17 bis 48 sind die Werte für Berlin insgesamt ausgewiesen.",1,1,0,1,urban
+85,Berlin-Lichtenberg,"Die Stadt Berlin bildet mehrere Wahlkreise. In den Spalten 1, 7 bis 14 und 17 bis 48 sind die Werte für Berlin insgesamt ausgewiesen.",1,1,0,1,urban
+86,Aachen I,"Die Werte in den Spalten 21 bis 48 gelten für die komplette Städteregion Aachen, daher sind in den Wahlkreisen 86 und 87 die gleichen Werte ausgewiesen.",1,1,0,1,urban
+87,Aachen II,"Die Werte in den Spalten 21 bis 48 gelten für die komplette Städteregion Aachen, daher sind in den Wahlkreisen 86 und 87 die gleichen Werte ausgewiesen.",0,0,0,1,urban
+88,Heinsberg,Heinsberg,0,0,1,0,rural
+89,Düren,Düren,0,0,1,0,rural
+90,Rhein-Erft-Kreis I,Rhein-Erft-Kreis I,0,0,1,0,rural
+91,Euskirchen – Rhein-Erft-Kreis II,Euskirchen – Rhein-Erft-Kreis II,0,0,1,0,rural
+92,Köln I,Die Stadt Köln bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Köln insgesamt ausgewiesen.,1,1,0,1,urban
+93,Köln II,Die Stadt Köln bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Köln insgesamt ausgewiesen.,1,1,0,1,urban
+94,Köln III,Die Stadt Köln bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Köln insgesamt ausgewiesen.,1,1,0,1,urban
+95,Bonn,Bonn,1,1,0,1,urban
+96,Rhein-Sieg-Kreis I,"Die Werte in den Spalten 21 bis 48 gelten für den kompletten Rhein-Sieg-Kreis, daher sind in den Wahlkreisen 96 und 97 die gleichen Werte ausgewiesen.",0,0,1,0,rural
+97,Rhein-Sieg-Kreis II,"Die Werte in den Spalten 21 bis 48 gelten für den kompletten Rhein-Sieg-Kreis, daher sind in den Wahlkreisen 96 und 97 die gleichen Werte ausgewiesen.",0,0,1,0,rural
+98,Oberbergischer Kreis,Oberbergischer Kreis,0,0,1,0,rural
+99,Rheinisch-Bergischer Kreis,Rheinisch-Bergischer Kreis,0,0,1,0,rural
+100,Leverkusen – Köln IV,Leverkusen – Köln IV,1,1,0,1,urban
+101,Wuppertal I,Wuppertal I,1,1,0,1,urban
+102,Solingen – Remscheid – Wuppertal II,Solingen – Remscheid – Wuppertal II,0,0,0,1,urban
+103,Mettmann I,"Die Werte in den Spalten 21 bis 48 gelten für den kompletten Kreis Mettmann, daher sind in den Wahlkreisen 103 und 104 die gleichen Werte ausgewiesen.",0,0,1,0,rural
+104,Mettmann II,"Die Werte in den Spalten 21 bis 48 gelten für den kompletten Kreis Mettmann, daher sind in den Wahlkreisen 103 und 104 die gleichen Werte ausgewiesen.",0,0,1,0,rural
+105,Düsseldorf I,Die Stadt Düsseldorf bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Düsseldorf insgesamt ausgewiesen.,1,1,0,1,urban
+106,Düsseldorf II,Die Stadt Düsseldorf bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Düsseldorf insgesamt ausgewiesen.,1,1,0,1,urban
+107,Neuss I,Neuss I,0,0,1,0,rural
+108,Mönchengladbach,Mönchengladbach,1,1,0,1,urban
+109,Krefeld I – Neuss II,Krefeld I – Neuss II,0,0,1,0,rural
+110,Viersen,Viersen,0,0,1,0,rural
+111,Kleve,Kleve,0,0,1,0,rural
+112,Wesel I,Wesel I,0,0,1,0,rural
+113,Krefeld II – Wesel II,Krefeld II – Wesel II,0,0,0,1,urban
+114,Duisburg I,Die Stadt Duisburg bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Duisburg insgesamt ausgewiesen.,1,1,0,1,urban
+115,Duisburg II,Die Stadt Duisburg bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Duisburg insgesamt ausgewiesen.,1,1,0,1,urban
+116,Oberhausen – Wesel III,Oberhausen – Wesel III,0,0,0,1,urban
+117,Mülheim – Essen I,Mülheim – Essen I,1,1,0,1,urban
+118,Essen II,Die Stadt Essen bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Essen insgesamt ausgewiesen.,1,1,0,1,urban
+119,Essen III,Die Stadt Essen bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Essen insgesamt ausgewiesen.,1,1,0,1,urban
+120,Recklinghausen I,"Die Werte in den Spalten 21 bis 48 gelten für den kompletten Kreis Recklinghausen, daher sind in den Wahlkreisen 120 und 121 die gleichen Werte ausgewiesen.",0,0,1,0,rural
+121,Recklinghausen II,"Die Werte in den Spalten 21 bis 48 gelten für den kompletten Kreis Recklinghausen, daher sind in den Wahlkreisen 120 und 121 die gleichen Werte ausgewiesen.",0,0,1,0,rural
+122,Gelsenkirchen,Gelsenkirchen,1,1,0,1,urban
+123,Steinfurt I – Borken I,Steinfurt I – Borken I,0,0,1,0,rural
+124,Bottrop – Recklinghausen III,Bottrop – Recklinghausen III,0,0,1,0,rural
+125,Borken II,Borken II,0,0,1,0,rural
+126,Coesfeld – Steinfurt II,Coesfeld – Steinfurt II,0,0,1,0,rural
+127,Steinfurt III,Steinfurt III,0,0,1,0,rural
+128,Münster,Münster,1,1,0,1,urban
+129,Warendorf,Warendorf,0,0,1,0,rural
+130,Gütersloh I,Gütersloh I,0,0,1,0,rural
+131,Bielefeld – Gütersloh II,Bielefeld – Gütersloh II,1,1,0,1,urban
+132,Herford – Minden-Lübbecke II,Herford – Minden-Lübbecke II,0,0,1,0,rural
+133,Minden-Lübbecke I,Minden-Lübbecke I,0,0,1,0,rural
+134,Lippe I,Lippe I,0,0,1,0,rural
+135,Höxter – Gütersloh III – Lippe II,Höxter – Gütersloh III – Lippe II,0,0,1,0,rural
+136,Paderborn,Paderborn,0,0,0,1,urban
+137,Hagen – Ennepe-Ruhr-Kreis I,Hagen – Ennepe-Ruhr-Kreis I,1,1,0,1,urban
+138,Ennepe-Ruhr-Kreis II,Ennepe-Ruhr-Kreis II,0,0,1,0,rural
+139,Bochum I,Bochum I,1,1,0,1,urban
+140,Herne – Bochum II,Herne – Bochum II,1,1,0,1,urban
+141,Dortmund I,Die Stadt Dortmund bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Dortmund insgesamt ausgewiesen.,1,1,0,1,urban
+142,Dortmund II,Die Stadt Dortmund bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Dortmund insgesamt ausgewiesen.,1,1,0,1,urban
+143,Unna I,Unna I,0,0,1,0,rural
+144,Hamm – Unna II,Hamm – Unna II,0,0,0,1,urban
+145,Soest,Soest,0,0,1,0,rural
+146,Hochsauerlandkreis,Hochsauerlandkreis,0,0,1,0,rural
+147,Siegen-Wittgenstein,Siegen-Wittgenstein,0,0,1,0,rural
+148,Olpe – Märkischer Kreis I,Olpe – Märkischer Kreis I,0,0,1,0,rural
+149,Märkischer Kreis II,Märkischer Kreis II,0,0,1,0,rural
+150,Nordsachsen,Nordsachsen,0,0,1,0,rural
+151,Leipzig I,Die Stadt Leipzig bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Leipzig insgesamt ausgewiesen.,1,1,0,1,urban
+152,Leipzig II,Die Stadt Leipzig bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Leipzig insgesamt ausgewiesen.,1,1,0,1,urban
+153,Leipzig-Land,Leipzig-Land,0,0,1,0,rural
+154,Meißen,Meißen,0,0,1,0,rural
+155,Bautzen I,Bautzen I,0,0,1,0,rural
+156,Görlitz,Görlitz,0,0,1,0,rural
+157,Sächsische Schweiz-Osterzgebirge,Sächsische Schweiz-Osterzgebirge,0,0,1,0,rural
+158,Dresden I,Dresden I,1,1,0,1,urban
+159,Dresden II – Bautzen II,Dresden II – Bautzen II,0,0,0,1,urban
+160,Mittelsachsen,Mittelsachsen,0,0,1,0,rural
+161,Chemnitz,Chemnitz,0,0,0,1,urban
+162,Chemnitzer Umland – Erzgebirgskreis II,Chemnitzer Umland – Erzgebirgskreis II,0,0,1,0,rural
+163,Erzgebirgskreis I,Erzgebirgskreis I,0,0,1,0,rural
+164,Zwickau,Zwickau,0,0,1,0,rural
+165,Vogtlandkreis,Vogtlandkreis,0,0,1,0,rural
+166,Waldeck,Waldeck,0,0,1,0,rural
+167,Kassel,Kassel,1,1,0,1,urban
+168,Werra-Meißner – Hersfeld-Rotenburg,Werra-Meißner – Hersfeld-Rotenburg,0,0,1,0,rural
+169,Schwalm-Eder,Schwalm-Eder,0,0,1,0,rural
+170,Marburg,Marburg,0,0,0,1,urban
+171,Lahn-Dill,Lahn-Dill,0,0,1,0,rural
+172,Gießen,Gießen,0,0,0,1,urban
+173,Fulda,Fulda,0,0,1,0,rural
+174,Main-Kinzig – Wetterau II – Schotten,Main-Kinzig – Wetterau II – Schotten,0,0,1,0,rural
+175,Hochtaunus,Hochtaunus,0,0,1,0,rural
+176,Wetterau I,Wetterau I,0,0,1,0,rural
+177,Rheingau-Taunus – Limburg,Rheingau-Taunus – Limburg,0,0,1,0,rural
+178,Wiesbaden,Wiesbaden,1,1,0,1,urban
+179,Hanau,Hanau,0,0,1,0,rural
+180,Main-Taunus,Main-Taunus,0,0,1,0,rural
+181,Frankfurt am Main I,Die Stadt Frankfurt am Main bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Frankfurt am Main insgesamt ausgewiesen.,1,1,0,1,urban
+182,Frankfurt am Main II,Die Stadt Frankfurt am Main bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Frankfurt am Main insgesamt ausgewiesen.,1,1,0,1,urban
+183,Groß-Gerau,Groß-Gerau,1,1,0,1,urban
+184,Offenbach,Offenbach,1,1,0,1,urban
+185,Darmstadt,Darmstadt,1,1,0,1,urban
+186,Odenwald,Odenwald,0,0,1,0,rural
+187,Bergstraße,Bergstraße,0,0,1,0,rural
+188,Eichsfeld – Nordhausen – Kyffhäuserkreis,Eichsfeld – Nordhausen – Kyffhäuserkreis,0,0,1,0,rural
+189,Eisenach – Wartburgkreis – Unstrut-Hainich-Kreis,Eisenach – Wartburgkreis – Unstrut-Hainich-Kreis,0,0,1,0,rural
+190,Jena – Sömmerda – Weimarer Land I,Jena – Sömmerda – Weimarer Land I,0,0,1,0,rural
+191,Gotha – Ilm-Kreis,Gotha – Ilm-Kreis,0,0,1,0,rural
+192,Erfurt – Weimar – Weimarer Land II,Erfurt – Weimar – Weimarer Land II,0,0,0,1,urban
+193,Gera – Greiz – Altenburger Land,Gera – Greiz – Altenburger Land,0,0,1,0,rural
+194,Saalfeld-Rudolstadt – Saale-Holzland-Kreis – Saale-Orla-Kreis,Saalfeld-Rudolstadt – Saale-Holzland-Kreis – Saale-Orla-Kreis,0,0,1,0,rural
+195,Suhl – Schmalkalden-Meiningen – Hildburghausen – Sonneberg,Suhl – Schmalkalden-Meiningen – Hildburghausen – Sonneberg,0,0,1,0,rural
+196,Neuwied,Neuwied,0,0,1,0,rural
+197,Ahrweiler,Ahrweiler,0,0,1,0,rural
+198,Koblenz,Koblenz,0,0,0,1,urban
+199,Mosel/Rhein-Hunsrück,Mosel/Rhein-Hunsrück,0,0,1,0,rural
+200,Kreuznach,Kreuznach,0,0,1,0,rural
+201,Bitburg,Bitburg,0,0,1,0,rural
+202,Trier,Trier,0,0,1,0,rural
+203,Montabaur,Montabaur,0,0,1,0,rural
+204,Mainz,Mainz,1,1,0,1,urban
+205,Worms,Worms,0,0,1,0,rural
+206,Ludwigshafen/Frankenthal,Ludwigshafen/Frankenthal,1,1,0,1,urban
+207,Neustadt – Speyer,Neustadt – Speyer,0,0,1,0,rural
+208,Kaiserslautern,Kaiserslautern,0,0,1,0,rural
+209,Pirmasens,Pirmasens,0,0,1,0,rural
+210,Südpfalz,Südpfalz,0,0,1,0,rural
+211,Altötting,Altötting,0,0,1,0,rural
+212,Erding – Ebersberg,Erding – Ebersberg,0,0,1,0,rural
+213,Freising,Freising,0,0,1,0,rural
+214,Fürstenfeldbruck,Fürstenfeldbruck,0,0,1,0,rural
+215,Ingolstadt,Ingolstadt,0,0,1,0,rural
+216,München-Nord,Die Stadt München bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für München insgesamt ausgewiesen.,1,1,0,1,urban
+217,München-Ost,Die Stadt München bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für München insgesamt ausgewiesen.,1,1,0,1,urban
+218,München-Süd,Die Stadt München bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für München insgesamt ausgewiesen.,1,1,0,1,urban
+219,München-West/Mitte,Die Stadt München bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für München insgesamt ausgewiesen.,1,1,0,1,urban
+220,München-Land,München-Land,1,1,0,1,urban
+221,Rosenheim,Rosenheim,0,0,1,0,rural
+222,Bad Tölz-Wolfratshausen – Miesbach,Bad Tölz-Wolfratshausen – Miesbach,0,0,1,0,rural
+223,Starnberg – Landsberg am Lech,Starnberg – Landsberg am Lech,0,0,1,0,rural
+224,Traunstein,Traunstein,0,0,1,0,rural
+225,Weilheim,Weilheim,0,0,1,0,rural
+226,Deggendorf,Deggendorf,0,0,1,0,rural
+227,Landshut,Landshut,0,0,1,0,rural
+228,Passau,Passau,0,0,1,0,rural
+229,Rottal-Inn,Rottal-Inn,0,0,1,0,rural
+230,Straubing,Straubing,0,0,1,0,rural
+231,Amberg,Amberg,0,0,1,0,rural
+232,Regensburg,Regensburg,0,0,0,1,urban
+233,Schwandorf,Schwandorf,0,0,1,0,rural
+234,Weiden,Weiden,0,0,1,0,rural
+235,Bamberg,Bamberg,0,0,1,0,rural
+236,Bayreuth,Bayreuth,0,0,1,0,rural
+237,Coburg,Coburg,0,0,1,0,rural
+238,Hof,Hof,0,0,1,0,rural
+239,Kulmbach,Kulmbach,0,0,1,0,rural
+240,Ansbach,Ansbach,0,0,1,0,rural
+241,Erlangen,Erlangen,0,0,0,1,urban
+242,Fürth,Fürth,0,0,1,0,rural
+243,Nürnberg-Nord,Nürnberg-Nord,1,1,0,1,urban
+244,Nürnberg-Süd,Nürnberg-Süd,1,1,0,1,urban
+245,Roth,Roth,0,0,1,0,rural
+246,Aschaffenburg,Aschaffenburg,0,0,1,0,rural
+247,Bad Kissingen,Bad Kissingen,0,0,1,0,rural
+248,Main-Spessart,Main-Spessart,0,0,1,0,rural
+249,Schweinfurt,Schweinfurt,0,0,1,0,rural
+250,Würzburg,Würzburg,0,0,0,1,urban
+251,Augsburg-Stadt,Augsburg-Stadt,1,1,0,1,urban
+252,Augsburg-Land,Augsburg-Land,0,0,1,0,rural
+253,Donau-Ries,Donau-Ries,0,0,1,0,rural
+254,Neu-Ulm,Neu-Ulm,0,0,1,0,rural
+255,Memmingen – Unterallgäu,Memmingen – Unterallgäu,0,0,1,0,rural
+256,Oberallgäu,Oberallgäu,0,0,1,0,rural
+257,Ostallgäu,Ostallgäu,0,0,1,0,rural
+258,Stuttgart I,Die Stadt Stuttgart bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Stuttgart insgesamt ausgewiesen.,1,1,0,1,urban
+259,Stuttgart II,Die Stadt Stuttgart bildet mehrere Wahlkreise. In den Spalten 1 und 7 bis 48 sind die Werte für Stuttgart insgesamt ausgewiesen.,1,1,0,1,urban
+260,Böblingen,Böblingen,0,0,1,0,rural
+261,Esslingen,Esslingen,0,0,1,0,rural
+262,Nürtingen,Nürtingen,0,0,1,0,rural
+263,Göppingen,Göppingen,0,0,1,0,rural
+264,Waiblingen,Waiblingen,0,0,1,0,rural
+265,Ludwigsburg,Ludwigsburg,0,0,1,0,rural
+266,Neckar-Zaber,Neckar-Zaber,0,0,1,0,rural
+267,Heilbronn,Heilbronn,0,0,0,1,urban
+268,Schwäbisch Hall – Hohenlohe,Schwäbisch Hall – Hohenlohe,0,0,1,0,rural
+269,Backnang – Schwäbisch Gmünd,Backnang – Schwäbisch Gmünd,0,0,1,0,rural
+270,Aalen – Heidenheim,Aalen – Heidenheim,0,0,1,0,rural
+271,Karlsruhe-Stadt,Karlsruhe-Stadt,1,1,0,1,urban
+272,Karlsruhe-Land,Karlsruhe-Land,0,0,1,0,rural
+273,Rastatt,Rastatt,0,0,1,0,rural
+274,Heidelberg,Heidelberg,1,1,0,1,urban
+275,Mannheim,Mannheim,1,1,0,1,urban
+276,Odenwald – Tauber,Odenwald – Tauber,0,0,1,0,rural
+277,Rhein-Neckar,Rhein-Neckar,0,0,1,0,rural
+278,Bruchsal – Schwetzingen,Bruchsal – Schwetzingen,0,0,1,0,rural
+279,Pforzheim,Pforzheim,0,0,1,0,rural
+280,Calw,Calw,0,0,1,0,rural
+281,Freiburg,Freiburg,1,1,0,1,urban
+282,Lörrach – Müllheim,Lörrach – Müllheim,0,0,1,0,rural
+283,Emmendingen – Lahr,Emmendingen – Lahr,0,0,1,0,rural
+284,Offenburg,Offenburg,0,0,1,0,rural
+285,Rottweil – Tuttlingen,Rottweil – Tuttlingen,0,0,1,0,rural
+286,Schwarzwald-Baar,Schwarzwald-Baar,0,0,1,0,rural
+287,Konstanz,Konstanz,0,0,1,0,rural
+288,Waldshut,Waldshut,0,0,1,0,rural
+289,Reutlingen,Reutlingen,0,0,1,0,rural
+290,Tübingen,Tübingen,0,0,0,1,urban
+291,Ulm,Ulm,0,0,0,1,urban
+292,Biberach,Biberach,0,0,1,0,rural
+293,Bodensee,Bodensee,0,0,1,0,rural
+294,Ravensburg,Ravensburg,0,0,1,0,rural
+295,Zollernalb – Sigmaringen,Zollernalb – Sigmaringen,0,0,1,0,rural
+296,Saarbrücken,Saarbrücken,1,1,0,1,urban
+297,Saarlouis,Saarlouis,0,0,1,0,rural
+298,St. Wendel,St. Wendel,0,0,1,0,rural
+299,Homburg,Homburg,0,0,1,0,rural

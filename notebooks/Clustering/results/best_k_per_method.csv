@@ -1,0 +1,11 @@
+method,version,k,score,value
+K-Means,PCA 2,2,silhouette,0.499
+K-Means,PCA 3,2,silhouette,0.448
+K-Means,PCA 4,2,silhouette,0.421
+K-Means,PCA 5,2,silhouette,0.402
+K-Means,no PCA,2,silhouette,0.367
+GMM,PCA 2,3,BIC,2468.474
+GMM,PCA 3,6,BIC,3318.567
+GMM,PCA 4,5,BIC,4031.085
+GMM,PCA 5,8,BIC,4622.721
+GMM,no PCA,5,BIC,4710.493
