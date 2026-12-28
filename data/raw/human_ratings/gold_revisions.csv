@@ -1,0 +1,17 @@
+event_id,old_rating,new_rating,reason
+121,3,4,explicit level-4 example: state election in an eastern state with a strong AfD result
+241,3,4,level 4: top story for several days and clear political debate
+983,3,4,level 4: top story for several days and clear political debate
+551,3,4,"level 4: top story for several days, debate on succession; federal government does not change"
+1293,4,5,"level 5: dominated German news for weeks, lasting effects on security and energy prices"
+88,2,3,"level 3: event abroad with direct effect in Germany (sanctions on Russia, security policy)"
+276,2,3,"level 3: event abroad with direct effect in Germany (trade, Germany part of the E3+3)"
+542,2,3,level 3: event abroad with direct effect in Germany (German arms export stop)
+615,2,3,level 3: event abroad with direct effect in Germany (security policy)
+111,3,2,level 2: wide coverage alone does not make an event abroad more than a 2
+839,3,2,level 2: wide coverage alone does not make an event abroad more than a 2
+223,1,2,level-2 example: terror attack abroad
+475,1,2,level-2 example: large disaster abroad
+724,1,2,level-2 example: large disaster abroad
+87,1,2,level 2: event abroad covered in German news without direct effect
+624,1,2,level 2: smaller national event
