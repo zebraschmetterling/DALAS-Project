@@ -11,7 +11,11 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{amsmath}
 \usepackage{booktabs}
+\usepackage{makecell}
 \usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
 \usepackage[hidelinks]{hyperref}
 
 
@@ -57,8 +61,6 @@ Table~\ref{tab:data} shows the datasets used in this report.
 
 \begin{table}[!htb]
   \centering
-  \caption{Datasets used in this report.}
-  \label{tab:data}
   \begin{tabular}{lll}
     \toprule
     Dataset & Source & Size \\
@@ -69,38 +71,290 @@ Table~\ref{tab:data} shows the datasets used in this report.
     Events           & German Wikipedia          & 1,346 events, 2013--2026 \\
     \bottomrule
   \end{tabular}
+  \caption{Datasets used in this report.}
+  \label{tab:data}
 \end{table}
 
 \paragraph{Constituencies.}
-The structural data describe the people and the economy of every constituency.
-We use 14 indicators, for example population density, age structure, income, unemployment and the share of foreign nationals.
-Because constituencies are redrawn between elections, we do not compare single constituencies over time.
-For some large cities and districts, many indicators are only published for the whole area.
-The 51 constituencies concerned therefore share some of their values with their neighbours.
+For every constituency, the Federal Returning Officer publishes structural data.
+We use 14 of these indicators, which describe the people and the economy of a constituency, for example the population density, the age structure and the income.
+Because constituencies are redrawn between elections, a single constituency cannot always be compared exactly across elections.
+For large cities with several constituencies, such as Berlin, Hamburg, Munich and Cologne, many indicators are only published for the whole city, so all constituencies of such a city share the same values.
 
 \paragraph{Polls.}
 Every poll is assigned to the calendar week in which most of its survey period lies.
-We do not correct for differences between the institutes.
 
 \paragraph{Events.}
 The events come from the yearly overview pages of the German Wikipedia.
 We only keep the sections on politics, the economy and disasters.
-Language models rated the importance of every event from 1 to 5.
-The list is a selection made by the Wikipedia authors and has gaps: the first COVID-19 lockdown in Germany, for example, is missing.
+The result is a non-exhaustive list of events since the founding of the AfD, selected by the Wikipedia authors.
 
 % ---------------------------------------------------------------------------
-\section{Constituencies Clustering}
+\section{Six Types of Constituencies: Where the AfD Is Strong}
 \label{sec:clusters}
 
+In this section, we aim to answer the first research question: where is the AfD strong?
+We do so by looking at the structural data of all 299 constituencies in Germany, which include key features like income, the share of foreign nationals and GDP.
+First, we cluster the constituencies of 2025, the latest election and the one with the strongest AfD result.
+Second, we compare these clusters with the results of 2013, 2017 and 2021 to find out whether the differences between them have always been this clear, and if not, how they developed over time.
+Our procedure is to cluster our data into groups, characterise them based on their most dominant features and connect each group to its AfD share by averaging the AfD result across all constituencies in that cluster.
 
+\subsection{Six Clusters Say More About the AfD Than Two}
+\label{sec:clusters-method}
 
+We cluster the constituencies on all 14 structural indicators, which we standardise beforehand because they have different units.
+In a first attempt, we used K-Means and chose the number of clusters with the silhouette score, which measures how clearly the clusters are separated.
+The silhouette score was highest for two clusters (0.37).
+However, these two clusters only separate the large cities from the rest of the country.
+When we predict the AfD share of every constituency with the mean of its cluster, the error is 5.8 points, barely better than the 6.1 points of simply using the mean of all constituencies.
+Thus, a clear separation did not lead to clusters that are meaningful for our question.
+
+\vspace{0.5em}
+
+We therefore went back to the choice of the method and changed the objective.
+Instead of the separation, we chose the method and the number of clusters by two criteria.
+Firstly, how well the clusters predict the AfD share, measured as the mean absolute error (MAE) of the prediction above in a five-fold cross-validation.
+Secondly, how stable the clusters are: we clustered random subsets of 80\,\% of the constituencies 30 times and compared each result with the clustering of all constituencies, using the adjusted Rand index (ARI, 1 means identical clusters).
+We compared three methods: K-Means, Gaussian mixture models (GMM) and DBSCAN.
+DBSCAN did not produce a meaningful grouping, as it places 287 constituencies in one large cluster and only four in a second one.
+Table~\ref{tab:methods} compares the other two.
+
+\begin{table}[!htb]
+  \centering
+  \begin{tabular}{lrrrr}
+    \toprule
+    & \multicolumn{2}{c}{MAE (points)} & \multicolumn{2}{c}{Stability (ARI)} \\
+    \cmidrule(lr){2-3} \cmidrule(lr){4-5}
+    Clusters & K-Means & GMM & K-Means & GMM \\
+    \midrule
+    2 & 5.8 & 5.8 & 0.96 & 0.89 \\
+    3 & 4.7 & 4.8 & 0.89 & 0.64 \\
+    4 & 4.5 & 4.7 & 0.91 & 0.72 \\
+    5 & 3.5 & 4.8 & 0.75 & 0.64 \\
+    6 & 3.6 & 4.5 & \textbf{0.96} & 0.39 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Mean absolute error (MAE) of the cross-validated AfD prediction in percentage points and stability (ARI) of K-Means and GMM. Predicting every constituency with the overall mean gives an MAE of 6.1 points.}
+  \label{tab:methods}
+\end{table}
+
+K-Means predicts the AfD share as well as GMM or better, and it is more stable for every number of clusters.
+With six clusters, K-Means reaches an MAE of 3.6 points and an ARI of 0.96, whilst GMM only reaches an ARI of 0.39.
+Five clusters predict the AfD share about as well, but they are clearly less stable (ARI 0.75).
+We therefore chose K-Means with six clusters.
+Their silhouette score is lower (0.23), so the clusters overlap at their borders and are best read as typical profiles rather than sharply separated groups.
+A principal component analysis (PCA) before clustering did not improve the results: with five components it led to almost the same clusters (ARI 0.99), and with fewer components the clusters predicted the AfD share worse, so we kept all 14 indicators.
+
+\subsection{Three Rural and Three Urban Types of Constituencies}
+\label{sec:clusters-profiles}
+
+We named the clusters by their mean values of the structural indicators.
+Table~\ref{tab:profiles} shows the most characteristic indicators.
+
+\begin{table}[!htb]
+  \centering
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+    \toprule
+    Cluster & n & \makecell[r]{Inhab.\\per km$^2$} & \makecell[r]{Foreign-\\ers \%} & \makecell[r]{Aged\\60+ \%} & \makecell[r]{Income\\(EUR)} & \makecell[r]{Unem-\\ployed \%} & \makecell[r]{Manu-\\fact. \%} \\
+    \midrule
+    Ageing, low-income    & 37 &   110 &  6.2 & 37.7 & 22,400 &  6.5 & 31.1 \\
+    Prosperous industrial & 86 &   222 & 14.8 & 29.2 & 25,800 &  4.0 & 37.8 \\
+    Rural average         & 88 &   224 & 11.4 & 31.7 & 24,100 &  5.8 & 28.9 \\
+    University towns      & 34 &   816 & 14.8 & 28.0 & 22,800 &  6.6 & 19.9 \\
+    Poor cities           & 29 & 2,420 & 21.4 & 27.0 & 22,100 & 10.3 & 17.4 \\
+    Rich metropoles       & 25 & 3,031 & 23.1 & 24.2 & 27,300 &  6.9 & 15.5 \\
+    \midrule
+    All constituencies    & 299 & 269 & 14.1 & 30.2 & 24,300 &  6.0 & 28.5 \\
+    \bottomrule
+  \end{tabular*}
+  \caption{Mean values of selected indicators per cluster (density: median). n gives the number of constituencies.}
+  \label{tab:profiles}
+\end{table}
+
+Three clusters are mostly rural.
+The \emph{ageing, low-income} constituencies have the oldest population, the lowest income and few foreign nationals.
+The \emph{prosperous industrial} constituencies have the lowest unemployment and the most jobs in manufacturing, while the \emph{rural average} constituencies lie close to the German average in most indicators.
+The other three clusters are urban.
+The \emph{university towns} stand out by their large share of 18 to 24 year olds (9.0\,\% compared to 7.2\,\% on average), the \emph{poor cities} by the highest unemployment, and the \emph{rich metropoles} by the highest income and the youngest population.
+
+\vspace{0.5em}
+
+Figure~\ref{fig:clusters-tsne} shows the clusters in a two-dimensional t-SNE map, in which constituencies with similar structural data lie close to each other.
+The ageing, low-income constituencies form an island of their own, so they differ clearly from all other constituencies.
+The three urban clusters lie next to each other in one region of the map, whereas the prosperous industrial and the rural average constituencies form the large centre and border each other.
+Figure~\ref{fig:clusters-map} shows where the clusters lie in Germany.
+The ageing, low-income cluster covers almost the entire East apart from its cities, while the prosperous industrial constituencies dominate the south.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=\textwidth]{figures/clusters_tsne.png}
+  \caption{t-SNE map of the 299 constituencies, computed from the 14 structural indicators and coloured by cluster (number of constituencies in brackets). Distances within a region of the map are meaningful, distances between separate regions are not.}
+  \label{fig:clusters-tsne}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/clusters_map.png}
+  \caption{The six clusters of the 2025 constituencies.}
+  \label{fig:clusters-map}
+\end{figure}
+
+\subsection{Linking the Clusters to the AfD: Twice as Strong in Ageing, Low-Income Constituencies}
+\label{sec:clusters-afd}
+
+Figure~\ref{fig:clusters-afd} compares the AfD share of the six clusters.
+The ageing, low-income constituencies have by far the highest AfD share with 38.6\,\% on average, almost twice the share of all constituencies (21.1\,\%).
+The rich metropoles have the lowest share with 11.3\,\%.
+The remaining four clusters lie between 17 and 20\,\%.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/clusters_afd.png}
+  \caption{AfD second votes in the 2025 federal election per cluster. Each dot is one constituency, the black lines show the cluster means.}
+  \label{fig:clusters-afd}
+\end{figure}
+
+\vspace{0.5em}
+
+However, the colours in Figure~\ref{fig:clusters-afd} show that the clusters cannot be separated from the region.
+34 of the 37 ageing, low-income constituencies lie in East Germany.
+Moreover, within the same cluster, the East German constituencies mostly have a higher AfD share than the West German ones, which is clearly visible for the university towns.
+
+\subsection{The Gap Between the Clusters Opened in 2017 and Has Widened Since}
+\label{sec:clusters-years}
+
+Building on the clusters of 2025, we now compare them across the four elections to find out whether the AfD has always been strong in the same types of constituencies or whether this changed over time.
+Since the constituency boundaries change between elections, we clustered 2017 and 2021 separately with the same procedure.
+In both years, we obtain the same six clusters again, with an ARI of 0.76 (2017) and 0.88 (2021) compared to the clusters of 2025.
+For 2013, this check is not possible, because income and GDP are not published for this election.
+To follow the 2025 clusters back in time, we assign the older results to the 2025 constituencies, weighted by the area they share.
+Table~\ref{tab:clusters-years} shows the AfD share of every cluster in the four elections.
+
+\begin{table}[!htb]
+  \centering
+  \begin{tabular}{lrrrr}
+    \toprule
+    Cluster & 2013 & 2017 & 2021 & 2025 \\
+    \midrule
+    Ageing, low-income    & 5.9 & 23.0 & 22.8 & 38.6 \\
+    Prosperous industrial & 4.6 & 12.0 &  9.4 & 20.2 \\
+    Rural average         & 4.5 & 10.9 &  9.0 & 20.0 \\
+    University towns      & 4.6 & 11.8 &  9.1 & 17.3 \\
+    Poor cities           & 4.6 & 12.0 &  9.0 & 17.2 \\
+    Rich metropoles       & 4.4 &  8.8 &  5.5 & 11.3 \\
+    \midrule
+    All constituencies    & 4.7 & 12.7 & 10.6 & 21.1 \\
+    Gap: ageing, low-income vs.\ the other clusters & $+1.3$ & $+11.7$ & $+14.0$ & $+20.0$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{Mean AfD second votes per cluster in percent. Results before 2025 are assigned to the 2025 constituencies by shared area. The gap compares the ageing, low-income cluster with the mean of all other constituencies, in percentage points.}
+  \label{tab:clusters-years}
+\end{table}
+
+In 2013, the AfD was weak in all types of constituencies, with shares between 4.4 and 5.9\,\%.
+Only the ageing, low-income constituencies were already slightly above the others.
+This makes sense, as the AfD had only been founded in February of the same year.
+This changed in 2017.
+In this election, the AfD reached 23.0\,\% in the ageing, low-income constituencies, twice its share in the other clusters (11.3\,\%).
+Since then, the order has stayed the same: the AfD has been strongest in ageing, low-income constituencies and weakest in the rich metropoles.
+
+\vspace{0.5em}
+
+The election of 2021 underlines this.
+While the AfD lost votes in all other clusters, it held its share in the ageing, low-income constituencies (22.8\,\%).
+In 2025, the AfD then gained between 6 and 16 points in every cluster.
+Thus, its growth is no longer limited to one type of constituency.
+However, the gap to the ageing, low-income constituencies kept widening, from 1.3 points in 2013 to 20.0 points in 2025, and the AfD is still about twice as strong there as in the rest of the country.
+
+\vspace{0.5em}
+
+\subsection{Structure Explains More Than the East--West Divide}
+\label{sec:clusters-conclusion}
+
+Our clustering gives a clear answer to the question where the AfD is strong.
+In 2025, the AfD is strongest in ageing, low-income constituencies with few foreign nationals (38.6\,\%) and weakest in the rich metropoles (11.3\,\%).
+This has not always been the case.
+In 2013, the AfD was equally weak in all types of constituencies, and the differences between them only emerged in 2017.
+Since then, the AfD has grown in every type of constituency, but the gap to the ageing, low-income constituencies has kept widening.
+
+\vspace{0.5em}
+
+However, 34 of these 37 constituencies lie in the East, so the structure of a constituency and its region overlap.
+To separate the two, we compared how much of the variance of the AfD share in 2025 each of them explains.
+The region alone (East or West) explains 45\,\%, the six clusters 69\,\% and both together 82\,\%.
+Thus, the structure of a constituency explains more of where the AfD is strong than its location in the East or West, but the region still adds to it.
+
+% Notes (not printed):
+% - decide between k-means, gmm and DBSCAN
+% - eliminate dbscan because of bad clustering result -> nothing meaningful to work with from one big blob and a small cluster beside it
+% - choose between k-means and gmm by doing cross-validation on the afd prediction
+% - while k-means and gmm produced similarly good results on the MAE for afd prediction, the stability of k-means was on average better and for k=6 significantly better with an ARI of 0.96 compared to GMM's 0.39
+% meaning that k-means reliably produced the same cluster subsets over multiple runs while GMM did not => so we chose k-means k=6 with no pca
+% - we did look at the silhouette score, k-means k=2 produced a better score than k=6 however the CV showed us that k=6 produces a more meaningful clustering result
+% - table showing some exemplary results for each cluster group to make it clear how we characterize them
+% - t-sne visualization (what can be said to that? like 1-2 sentences before i get to the next bullet point)
+% - connection to the afd result by taking their afd result averages
+% - conclusion on first iteration 
+% 
+%
+% 
+%
+% For clustering, we use K-Means with 6 clusters. We chose K-Means because it performed the best in comparison with GMM and DBSCAN when running cross-validation
 
 % ---------------------------------------------------------------------------
 
-\section{Which Events Matter? Rating Their Importance}
+\section{Language Models Rate Event Importance About as Consistently as We Do}
 \label{sec:rating}
 
+To connect the events with other data, every event needs a numeric value for its importance.
+We rate each event on a written scale from 1 (little or no relevance for Germany) to 5 (a turning point for Germany, such as a federal election or the start of the COVID-19 pandemic).
+We rate the events with a large language model (LLM).
+This section shows the procedure we took to make the LLM ratings reliable, which is summarised in Figure~\ref{fig:rating-pipeline}.
 
+\begin{figure}[!htb]
+  \centering
+  \begin{tikzpicture}[
+      box/.style={draw=blue!40, fill=blue!8, rounded corners=3pt, align=center, font=\footnotesize,
+                  text width=2.45cm, minimum height=2.55cm, inner sep=3pt},
+      arr/.style={-{Stealth[length=2mm]}, black!55, thick}]
+    \node[box] (a) {\textbf{1. Rater}\\Claude Haiku rates all 1,346 events};
+    \node[box, right=0.42cm of a] (b) {\textbf{2. Gold rating}\\We both rate 60 events blind ($\kappa = 0.835$) and agree on one rating};
+    \node[box, right=0.42cm of b] (c) {\textbf{3. Judge}\\Claude Sonnet checks a rating; tuned on 20 gold events};
+    \node[box, right=0.42cm of c] (d) {\textbf{4. Test}\\Judge tested once on the other 40 gold events ($\kappa = 0.87$)};
+    \node[box, right=0.42cm of d] (e) {\textbf{5. Final rating}\\Judge checks all 1,346 Haiku ratings};
+    \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (e);
+  \end{tikzpicture}
+  \caption{Procedure of the importance rating. $\kappa$: quadratically weighted Cohen's kappa against our ratings.}
+  \label{fig:rating-pipeline}
+\end{figure}
+
+First, Claude Haiku rated every event.
+To measure how good these ratings are, we both rated a sample of 60 events blind and agreed on one rating per event, the gold rating.
+Our own agreement reached a weighted kappa of 0.835, which counts as almost perfect agreement \cite{landis1977}.
+Secondly, a different model, Claude Sonnet, acts as a judge: it checks each Haiku rating and either confirms or corrects it.
+We tuned the judge on 20 of the gold events by sharpening the scale it uses to rate the events twice.
+For example, at the boundary between the two highest levels, the scale first placed the election of a new chancellor and the collapse of the governing coalition at level 4, although, like a federal election, they change who governs Germany.
+After the sharpening, every event that changes or questions the federal government counts as level 5, and level 4 covers top stories that leave the government unchanged.
+As a result, events such as the collapse of the coalition in November 2024 and the lost vote of confidence of Chancellor Scholz in December 2024 are rated 5.
+In this step, we also noticed that we had not applied our own scale consistently, so we reviewed all 60 gold ratings against the final scale, which changed 16 of them.
+
+\vspace{0.5em}
+
+The remaining 40 gold events were never used for tuning and were judged only once.
+On these events, the final ratings reach a kappa of 0.87 against our gold rating, which is comparable to the agreement between the two of us (0.835).
+Only 60\,\% of the ratings match ours exactly, but all of them lie within one level.
+For our analysis, the important boundary lies between levels 3 and 4, because only events rated 4 or 5 are used in the further analysis.
+Here, the final ratings agree with ours in 95\,\% of the cases (Haiku alone: 88\,\%): all nine events we rated 4 or 5 also end up at 4 or 5, and only two of our 3s were rated 4.
+Finally, the judge checked all 1,346 Haiku ratings.
+This results in 24 events with rating 5 and 84 with rating 4, which we use in Section~\ref{sec:events-polls}.
+
+\vspace{0.5em}
+
+These results have limits.
+The models tend to rate higher than we do: on the test events, the final ratings lie on average 0.4 levels above ours, which fits the leniency reported for language models as judges \cite{thakur2025}.
+Moreover, our gold rating is not a ground truth.
+We are not experts, and we rated events from up to 13 years ago from memory and with today's view.
+The review of our gold ratings was also assisted by a language model, so the kappa of 0.87 is probably somewhat optimistic.
 
 
 % ---------------------------------------------------------------------------
@@ -140,8 +394,6 @@ Figure~\ref{fig:events-histogram} shows the same picture for the single events: 
 
 \begin{table}[!htb]
   \centering
-  \caption{Mean change of the AfD poll numbers in percentage points. The attacks are discussed in Section~\ref{sec:attacks}.}
-  \label{tab:mean-changes}
   \begin{tabular}{lrr}
     \toprule
     Group & Number & Mean change \\
@@ -157,6 +409,8 @@ Figure~\ref{fig:events-histogram} shows the same picture for the single events: 
     \quad Other attacks         &   6 & $+0.16$ \\
     \bottomrule
   \end{tabular}
+  \caption{Mean change of the AfD poll numbers in percentage points. The attacks are discussed in Section~\ref{sec:attacks}.}
+  \label{tab:mean-changes}
 \end{table}
 
 \begin{figure}[!htb]
@@ -228,5 +482,10 @@ Because of the limitations above, we see these results as indications and not as
 \label{sec:conclusion}
 
 
+
+\begin{thebibliography}{9}
+\bibitem{landis1977} J.\,R. Landis and G.\,G. Koch. The measurement of observer agreement for categorical data. \emph{Biometrics}, 33(1):159--174, 1977.
+\bibitem{thakur2025} A.\,S. Thakur, K. Choudhary, V.\,S. Ramayapally, S. Vaidyanathan and D. Hupkes. Judging the judges: Evaluating alignment and vulnerabilities in LLMs-as-judges. In \emph{Proceedings of the Fourth Workshop on Generation, Evaluation and Metrics (GEM$^2$)}, pages 404--430. ACL, 2025.
+\end{thebibliography}
 
 \end{document}
