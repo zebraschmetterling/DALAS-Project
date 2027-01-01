@@ -13,3 +13,4 @@ deep-translator
 anthropic
 scikit-learn
 matplotlib
+hdbscan

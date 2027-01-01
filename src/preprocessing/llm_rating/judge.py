@@ -41,7 +41,7 @@ must then not be used to evaluate the judge (eval --split calibration would
 be optimistic; the script warns).
 
 Reads : config.json, data/processed/events.csv, data/processed/events_rated.csv,
-        data/interim/llm_judge/haiku_ratings.csv (notebooks/04_llm_rating.ipynb),
+        data/interim/llm_judge/haiku_ratings.csv (rate.py),
         data/interim/llm_judge/sample.csv (sample.py),
         data/raw/human_ratings/gold.csv
 Run from the project root:
