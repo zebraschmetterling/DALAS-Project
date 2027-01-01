@@ -316,35 +316,32 @@ Against our original gold ratings, the kappa is only 0.77, so the 0.87 is an opt
 \label{sec:events-polls}
 
 In this part we ask whether events changed the poll numbers of the AfD.
-We first look at all events with a high rating and then at one specific group of events, attacks in Germany.
+We first look at all events with a high rating and then at attacks in Germany.
 
 \subsection{How We Measure a Change in the Polls}
 \label{sec:events-method}
 
-Several institutes can publish a poll in the same week.
-We take the mean of all AfD values of a week, so that we have one value per poll week.
-The AfD grows from about 3\,\% in 2013 to about 28\,\% in 2026, but not steadily: there are also longer periods in which it loses support or stays at the same level.
-
+Several institutes can publish a poll in the same week, so we take the mean of all AfD values of a week.
 For every event we compare the mean of the four poll weeks after the event with the mean of the four poll weeks before it.
 The week of the event itself is left out.
-A positive change means that the AfD polled higher after the event than before it.
+This shows how the polls changed around an event, but not whether the event caused this change.
 
-A positive change alone does not tell us much.
-Because the AfD grows over the observed period, a small positive change can simply be its normal growth and not the impact of the event.
-We therefore calculate the same change for all weeks and use this distribution as our reference for what is normal.
+Because the AfD grew from about 3\,\% in 2013 to about 28\,\% in 2026, a small positive change can simply be its normal growth and not the impact of the event.
+We therefore calculate the same change for all weeks and use this distribution as our reference.
 The mean change of all weeks is $+0.18$ points with a standard deviation of $0.97$ points.
 
 \subsection{Polls Move Only Slightly More Around Important Events}
 \label{sec:events-rated}
 
-We only use events with a rating of 4 or 5, because these are the events that were most probably the key to a change in the polls.
+We only use events with a rating of 4 or 5, because these are the most likely to influence the polls.
 This leaves 108 events between May 2013 and September 2026, 84 with rating 4 and 24 with rating 5.
 
-Table~\ref{tab:mean-changes} summarises the mean changes.
-After the 108 events the AfD changed by $+0.32$ points on average, which is only slightly more than the $+0.18$ points of all weeks.
+After these events the AfD changed by $+0.32$ points on average, which is only slightly more than the $+0.18$ points of all weeks (Table~\ref{tab:mean-changes}).
 Events with rating 5 show a larger mean change ($+0.66$) than events with rating 4 ($+0.23$).
-Compared with the standard deviation of $0.97$ points, these differences are small.
-Figure~\ref{fig:events-histogram} shows the same picture for the single events: most of them lie in the middle of the distribution of all weeks, and they occur on both sides of zero.
+However, six of the 24 events with rating 5 lie between December 2024 and April 2025, when the AfD was rising quickly.
+Without them, their mean change is only about $+0.29$.
+Most of the single events also lie in the middle of the distribution of all weeks, on both sides of zero (Figure~\ref{fig:events-histogram}).
+Events that are only a few weeks apart share a part of their poll weeks, so the 108 events are not 108 independent observations.
 
 \begin{table}[!htb]
   \centering
@@ -363,7 +360,7 @@ Figure~\ref{fig:events-histogram} shows the same picture for the single events: 
     \quad Other attacks         &   6 & $+0.16$ \\
     \bottomrule
   \end{tabular}
-  \caption{Mean change of the AfD poll numbers in percentage points. The attacks are discussed in Section~\ref{sec:attacks}.}
+  \caption{Mean change of the AfD poll numbers in percentage points.}
   \label{tab:mean-changes}
 \end{table}
 
@@ -377,36 +374,36 @@ Figure~\ref{fig:events-histogram} shows the same picture for the single events: 
 \subsection{Most Big Changes Belong to a Few Periods}
 \label{sec:events-periods}
 
-To find the most noticeable events, we extract all events with an absolute change of more than one point (Figure~\ref{fig:events-extrema}).
-This applies to 32 of the 108 events, 22 with a gain and 10 with a loss.
-The 32 events are not spread evenly over time.
-21 of them lie in only five short periods, and within each period all of these big changes go in the same direction.
+Around 32 of the 108 events the AfD changed by more than one point, 22 times with a gain and 10 times with a loss.
+21 of these events lie in only five short periods, and within each period all of these big changes go in the same direction (Figure~\ref{fig:events-periods}).
 Three of these periods are:
 \begin{itemize}
-  \item \textbf{August to December 2015} (6 events, gains): In this period the refugee debate played a large role. The AfD rose from 3.5\,\% before the first of these events to 10.7\,\% after the last one. This fits the assumption that the AfD benefited from the debate as a whole, and not from one single event.
-  \item \textbf{January and February 2020} (3 events, losses): The lockdown of Wuhan, the exit of the United Kingdom from the EU and the attack in Hanau happened when the COVID-19 pandemic began. A possible explanation is that the pandemic pushed the topics of the AfD into the background.
-  \item \textbf{December 2024 to April 2025} (7 events, gains): Chancellor Scholz lost the vote of confidence, the Bundestag was dissolved and newly elected, the debt brake was relaxed and a new coalition was formed. The attack in Magdeburg and the car attack in Mannheim also fall into this period. The AfD rose from 18.5\,\% to 24.6\,\%, but so many important events happened at once that we cannot say which of them was decisive.
+  \item \textbf{August to December 2015} (6 events, gains): In this period the refugee debate played a large role, and the AfD rose from 3.5\,\% to 10.7\,\%. This fits the assumption that the AfD benefited from the debate as a whole, and not from one single event.
+  \item \textbf{January and February 2020} (3 events, losses): The lockdown of Wuhan, the exit of the United Kingdom from the EU and the attack in Hanau fall into this period. The AfD continued to lose support until April. A possible explanation is that the COVID-19 pandemic pushed its topics into the background, but the first lockdown in Germany is missing from our event list.
+  \item \textbf{December 2024 to April 2025} (7 events, gains): Chancellor Scholz lost the vote of confidence, a new Bundestag was elected and a new coalition was formed. The attacks in Magdeburg and Mannheim also fall into this period. The AfD rose from 18.5\,\% to 24.6\,\%, but so many important events happened at once that we cannot say which of them was decisive.
 \end{itemize}
 
 \begin{figure}[!htb]
   \centering
-  \includegraphics[width=\textwidth]{figures/events_extrema.png}
-  \caption{Events with an absolute change of more than one percentage point, coloured by the size of the change.}
-  \label{fig:events-extrema}
+  \includegraphics[width=\textwidth]{figures/events_periods.png}
+  \caption{AfD in the polls and the five periods with 21 of the 32 big changes. Each mark at the bottom is one event. The values are the means of the four poll weeks before the first and after the last event of a period.}
+  \label{fig:events-periods}
 \end{figure}
 
 \subsection{Attacks in Germany: No Robust Difference Between the Groups}
 \label{sec:attacks}
 
-We look at attacks separately, because we assume that they have a high impact and because they form a mostly well-defined group of events that we can compare with each other.
-We include terror attacks and amok attacks that were directed at arbitrary people.
+We look at attacks separately, because we assume that they have a high impact and because we can compare them with each other.
+From the 108 events we include the 14 terror and amok attacks that were directed at arbitrary people.
 An attack counts as an attack by an immigrant if the attacker was not a German citizen.
 
 The mean change is $+0.61$ points after attacks by immigrants and $+0.16$ points after other attacks.
-With eight and six attacks the two groups are small, so single attacks have a strong influence on the mean.
-The mean of the other attacks is $+0.16$, but it would be about $-0.25$ without Mannheim 2025.
-Five of the eight attacks by immigrants took place between May 2024 and February 2025, when the AfD was rising in the polls, while five of the six other attacks took place before 2024 (Figure~\ref{fig:attacks-timeline}).
-A part of the difference between the two groups may therefore come from the period and not from the attacks.
+Both groups are small, so single attacks have a strong influence on the mean.
+The mean of the other attacks would be $-0.25$ without Mannheim 2025, but $+0.46$ without Hanau.
+Five of the eight attacks by immigrants took place between May 2024 and February 2025, when the AfD was rising in the polls (Figure~\ref{fig:attacks-timeline}).
+In this period the mean change of all weeks was already $+0.62$ points, compared with $+0.81$ points around these five attacks.
+A large part of the difference between the two groups may therefore come from the period and not from the attacks.
+We see these results as indications and not as proof that single events changed the poll numbers.
 
 \begin{figure}[!htb]
   \centering
@@ -414,21 +411,6 @@ A part of the difference between the two groups may therefore come from the peri
   \caption{AfD in the polls and attacks by immigrants (red) and other attacks (black). The three attacks of July 2016 lie on the same line.}
   \label{fig:attacks-timeline}
 \end{figure}
-
-\subsection{What We Can and Cannot Conclude}
-\label{sec:events-summary}
-
-The results have to be interpreted with care, because an event never stands on its own.
-We measure how the polls changed around an event, not whether the event caused this change.
-Events in the same week always get the same change, because they share the same poll weeks before and after.
-Events that are only a few weeks apart share a part of their poll weeks as well.
-Because of these overlaps, the 108 events are not 108 independent observations.
-
-On average, the AfD poll numbers change only slightly more around highly rated events than in any other week.
-Some events coincide with large changes, but most of these belong to a few longer periods, such as the refugee debate in 2015 or the political crisis in the winter of 2024/25.
-In our selection the AfD gained more around attacks by immigrants than around other attacks.
-Because of the limitations above, we see these results as indications and not as proof that single events changed the poll numbers.
-
 
 % ---------------------------------------------------------------------------
 \section{Conclusion}
